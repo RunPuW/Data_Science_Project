@@ -1,0 +1,109 @@
+{
+  "seq_len": 128,
+  "batch_size": 64,
+  "num_texts": 2048,
+  "export_info": {
+    "fp16_l12": {
+      "nodes": 982,
+      "QuantizeLinear": 0,
+      "DequantizeLinear": 0
+    },
+    "fp16_l10": {
+      "nodes": 826,
+      "QuantizeLinear": 0,
+      "DequantizeLinear": 0
+    },
+    "int8_l12": {
+      "nodes": 1375,
+      "QuantizeLinear": 108,
+      "DequantizeLinear": 108
+    },
+    "int8_l10": {
+      "nodes": 1131,
+      "QuantizeLinear": 84,
+      "DequantizeLinear": 84
+    }
+  },
+  "benchmarks": [
+    {
+      "mode": "torch_bf16_l12",
+      "batch_size": 64,
+      "num_texts": 2048,
+      "texts_per_second": 1523.8311794448946,
+      "ms_per_text": 0.6562406738286342,
+      "mean_batch_ms": 41.98858749981582,
+      "p50_batch_ms": 41.24489999958314,
+      "p95_batch_ms": 48.79396999922392
+    },
+    {
+      "mode": "torch_bf16_l10",
+      "batch_size": 64,
+      "num_texts": 2048,
+      "texts_per_second": 1723.163806155186,
+      "ms_per_text": 0.5803278808595991,
+      "mean_batch_ms": 37.13207500010185,
+      "p50_batch_ms": 36.87944999910542,
+      "p95_batch_ms": 40.77439000002414
+    },
+    {
+      "mode": "trt_fp16_l12",
+      "batch_size": 64,
+      "num_texts": 2048,
+      "texts_per_second": 2656.331186391975,
+      "ms_per_text": 0.3764590820312108,
+      "mean_batch_ms": 24.084143750087605,
+      "p50_batch_ms": 23.92169999984617,
+      "p95_batch_ms": 27.134665000630775,
+      "providers": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    {
+      "mode": "trt_fp16_l10",
+      "batch_size": 64,
+      "num_texts": 2048,
+      "texts_per_second": 2862.0208298665234,
+      "ms_per_text": 0.3494034667967938,
+      "mean_batch_ms": 22.353493750017606,
+      "p50_batch_ms": 22.36235000054876,
+      "p95_batch_ms": 24.688859999787383,
+      "providers": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    {
+      "mode": "trt_int8_l12",
+      "batch_size": 64,
+      "num_texts": 2048,
+      "texts_per_second": 2992.3072281322916,
+      "ms_per_text": 0.33419028320302857,
+      "mean_batch_ms": 21.38007187494395,
+      "p50_batch_ms": 21.17634999922302,
+      "p95_batch_ms": 23.634864999439742,
+      "providers": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    {
+      "mode": "trt_int8_l10",
+      "batch_size": 64,
+      "num_texts": 2048,
+      "texts_per_second": 3156.374952682082,
+      "ms_per_text": 0.3168191406253129,
+      "mean_batch_ms": 20.266890624952794,
+      "p50_batch_ms": 20.178499999929045,
+      "p95_batch_ms": 21.5741450000678,
+      "providers": [
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    }
+  ]
+}

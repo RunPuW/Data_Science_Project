@@ -1,0 +1,73 @@
+{
+  "runtime_estimate": {
+    "exact_768_seconds": 328.3812892999995,
+    "exact_256_seconds": 147.77158018499978,
+    "hnsw_768_seconds": 120.0,
+    "hnsw_256_seconds": 90.0,
+    "notes": [],
+    "total_seconds": 686.1528694849992
+  },
+  "time_budget_minutes": 240.0,
+  "inputs": {
+    "corpus_emb": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_corpus_768_f16.memmap",
+    "corpus_ids": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_corpus_ids.u64.memmap",
+    "query_emb": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_query_768_f16.memmap",
+    "query_meta": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_query_meta.json",
+    "qrels": "F:\\bge_qat\\hotpotqa\\qrels\\test.tsv",
+    "hnsw_768_index": "F:\\bge_qat\\eval_cache\\v6_hnsw_768d.index",
+    "hnsw_256_index": "F:\\bge_qat\\eval_cache\\v6_hnsw_256d.index"
+  },
+  "results": [
+    {
+      "method": "exact_gpu",
+      "dim": 768,
+      "search_seconds": 2.6123593000002074,
+      "metrics": {
+        "NDCG@10": 0.7086043737589609,
+        "NDCG@100": 0.7395332297895715,
+        "Recall@100": 0.8608372721134369,
+        "MRR": 0.8487319765405397,
+        "queries": 7405.0
+      }
+    },
+    {
+      "method": "exact_gpu",
+      "dim": 256,
+      "search_seconds": 1.335146800000075,
+      "metrics": {
+        "NDCG@10": 0.6375270342216818,
+        "NDCG@100": 0.6709174137503899,
+        "Recall@100": 0.8038487508440243,
+        "MRR": 0.7846908248958809,
+        "queries": 7405.0
+      }
+    },
+    {
+      "method": "hnsw_existing_index",
+      "dim": 768,
+      "search_seconds": 7.215726699999323,
+      "metrics": {
+        "NDCG@10": 0.590213867283099,
+        "NDCG@100": 0.6160398068084987,
+        "Recall@100": 0.712626603646185,
+        "MRR": 0.7275507219575686,
+        "queries": 7405.0
+      },
+      "index_source_assumption": "Existing v6_hnsw indexes use row-position keys and are mapped through v6_mixed_5000_g8_corpus_ids.u64.memmap."
+    },
+    {
+      "method": "hnsw_existing_index",
+      "dim": 256,
+      "search_seconds": 2.9283316000000923,
+      "metrics": {
+        "NDCG@10": 0.5214036744694125,
+        "NDCG@100": 0.5476378202755625,
+        "Recall@100": 0.6480081026333558,
+        "MRR": 0.6574209838966846,
+        "queries": 7405.0
+      },
+      "index_source_assumption": "Existing v6_hnsw indexes use row-position keys and are mapped through v6_mixed_5000_g8_corpus_ids.u64.memmap."
+    }
+  ],
+  "skipped": []
+}

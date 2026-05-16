@@ -1,0 +1,13 @@
+model,layer,documented_high_risk,action,source
+mixed-precisision INT8 BGE,0,0,quantize_int8_qdq,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,1,0,quantize_int8_qdq,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,2,1,protect_fp16_bf16,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,3,0,quantize_int8_qdq,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,4,0,quantize_int8_qdq,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,5,0,quantize_int8_qdq,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,6,0,quantize_int8_qdq,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,7,0,quantize_int8_qdq,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,8,1,protect_fp16_bf16,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,9,1,protect_fp16_bf16,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,10,0,quantize_int8_qdq,saved reports: layers 2/8/9 identified as quantization-sensitive
+mixed-precisision INT8 BGE,11,0,quantize_int8_qdq,saved reports: layers 2/8/9 identified as quantization-sensitive

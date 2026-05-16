@@ -1,0 +1,88 @@
+{
+  "base_model_dir": "F:\\bge_qat\\probe_L10_vcr_uni",
+  "checkpoint_dir": "F:\\bge_qat\\train_res\\probe_l10_qat_pilot_3000\\v6_top3_3000_l10_nce025\\checkpoint_3000",
+  "cache_prefix": "probe_l10_qat_v6_top3_3000_l10nce025_full_seq256",
+  "paths": {
+    "corpus_ids": "F:\\bge_qat\\eval_cache\\probe_l10_qat_v6_top3_3000_l10nce025_full_seq256_corpus_ids.u64.memmap",
+    "corpus_final": "F:\\bge_qat\\eval_cache\\probe_l10_qat_v6_top3_3000_l10nce025_full_seq256_final_corpus_768_f16.memmap",
+    "corpus_l10": "F:\\bge_qat\\eval_cache\\probe_l10_qat_v6_top3_3000_l10nce025_full_seq256_l10_corpus_768_f16.memmap",
+    "corpus_meta": "F:\\bge_qat\\eval_cache\\probe_l10_qat_v6_top3_3000_l10nce025_full_seq256_corpus_meta.json",
+    "query_final": "F:\\bge_qat\\eval_cache\\probe_l10_qat_v6_top3_3000_l10nce025_full_seq256_final_query_768_f16.memmap",
+    "query_l10": "F:\\bge_qat\\eval_cache\\probe_l10_qat_v6_top3_3000_l10nce025_full_seq256_l10_query_768_f16.memmap",
+    "query_meta": "F:\\bge_qat\\eval_cache\\probe_l10_qat_v6_top3_3000_l10nce025_full_seq256_query_meta.json",
+    "metrics": "F:\\bge_qat\\eval_cache\\probe_l10_qat_v6_top3_3000_l10nce025_full_seq256_hotpotqa_test_metrics.json"
+  },
+  "corpus_meta": {
+    "count": 5233329,
+    "dim": 768,
+    "encoder": "probe_l10_qat_fakequant_dual",
+    "base_model_dir": "F:\\bge_qat\\probe_L10_vcr_uni",
+    "checkpoint_dir": "F:\\bge_qat\\train_res\\probe_l10_qat_pilot_3000\\v6_top3_3000_l10_nce025\\checkpoint_3000",
+    "skip_layers": [
+      2,
+      8,
+      9
+    ],
+    "replaced_linear_modules": 54,
+    "precision": "bf16",
+    "max_seq_length": 256,
+    "pooling": "cls",
+    "final_head_mode": "none",
+    "l10_head_mode": "probe",
+    "final_hidden_index": 12,
+    "l10_hidden_index": 10,
+    "l10_transformer_layer_zero_based": 9,
+    "l10_probe_head": "F:\\bge_qat\\probe_L10_vcr_uni\\probe_head_L10.pt",
+    "resumed_from_partial_cache": false
+  },
+  "query_meta": {
+    "count": 7405,
+    "dim": 768,
+    "encoder": "probe_l10_bf16_dual",
+    "queries_per_second": 1464.4282371821841,
+    "max_seq_length": 256,
+    "use_probe_heads": true,
+    "final_head_mode": "none",
+    "l10_head_mode": "probe",
+    "l10_hidden_index": 10
+  },
+  "skip_layers": [
+    2,
+    8,
+    9
+  ],
+  "replaced_linear_modules": 54,
+  "notes": [
+    "QAT fake-quant checkpoint evaluation for probe_L10_vcr_uni.",
+    "Model was reconstructed with TRTQATLinear wrappers before loading model.safetensors.",
+    "final uses raw hidden_states[12]; L10 uses hidden_states[10] plus frozen probe_head_L10.pt."
+  ],
+  "final": {
+    "metrics": {
+      "NDCG@10": 0.6448845389902227,
+      "NDCG@100": 0.6752433009958579,
+      "Recall@100": 0.7848750844024308,
+      "MRR": 0.8105304276386355,
+      "queries": 7405.0
+    },
+    "exact_search": {
+      "seconds": 156.61125520000132,
+      "queries_per_second": 47.28268086826455,
+      "ms_per_query": 21.149393004726715
+    }
+  },
+  "l10": {
+    "metrics": {
+      "NDCG@10": 0.45297949661150705,
+      "NDCG@100": 0.4848045516121716,
+      "Recall@100": 0.5920324105334234,
+      "MRR": 0.6166158881764052,
+      "queries": 7405.0
+    },
+    "exact_search": {
+      "seconds": 157.2558704999974,
+      "queries_per_second": 47.08886209752101,
+      "ms_per_query": 21.236444361917272
+    }
+  }
+}

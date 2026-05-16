@@ -1,0 +1,72 @@
+{
+  "model_dir": "F:\\bge_qat\\probe_L10_vcr_uni",
+  "cache_prefix": "probe_l10_vcr_uni_bf16_dual_seq256",
+  "paths": {
+    "corpus_ids": "F:\\bge_qat\\eval_cache\\probe_l10_vcr_uni_bf16_dual_seq256_corpus_ids.u64.memmap",
+    "corpus_final": "F:\\bge_qat\\eval_cache\\probe_l10_vcr_uni_bf16_dual_seq256_final_corpus_768_f16.memmap",
+    "corpus_l10": "F:\\bge_qat\\eval_cache\\probe_l10_vcr_uni_bf16_dual_seq256_l10_corpus_768_f16.memmap",
+    "corpus_meta": "F:\\bge_qat\\eval_cache\\probe_l10_vcr_uni_bf16_dual_seq256_corpus_meta.json",
+    "query_final": "F:\\bge_qat\\eval_cache\\probe_l10_vcr_uni_bf16_dual_seq256_final_query_768_f16.memmap",
+    "query_l10": "F:\\bge_qat\\eval_cache\\probe_l10_vcr_uni_bf16_dual_seq256_l10_query_768_f16.memmap",
+    "query_meta": "F:\\bge_qat\\eval_cache\\probe_l10_vcr_uni_bf16_dual_seq256_query_meta.json",
+    "metrics": "F:\\bge_qat\\eval_cache\\probe_l10_vcr_uni_bf16_dual_seq256_hotpotqa_test_metrics.json"
+  },
+  "corpus_meta": {
+    "count": 5233329,
+    "dim": 768,
+    "model_dir": "F:\\bge_qat\\probe_L10_vcr_uni",
+    "encoder": "probe_l10_bf16_dual",
+    "precision": "bf16",
+    "max_seq_length": 256,
+    "pooling": "cls",
+    "use_probe_heads": true,
+    "head_arch": "Linear(768,768)+LayerNorm(768)",
+    "final_hidden_index": 12,
+    "l10_hidden_index": 10,
+    "l10_transformer_layer_zero_based": 9,
+    "final_probe_head": "F:\\bge_qat\\probe_L10_vcr_uni\\probe_head.pt",
+    "l10_probe_head": "F:\\bge_qat\\probe_L10_vcr_uni\\probe_head_L10.pt"
+  },
+  "query_meta": {
+    "count": 7405,
+    "dim": 768,
+    "encoder": "probe_l10_bf16_dual",
+    "queries_per_second": 2252.5302028425044,
+    "max_seq_length": 256,
+    "use_probe_heads": true,
+    "l10_hidden_index": 10
+  },
+  "notes": [
+    "BF16 baseline for probe_L10_vcr_uni.",
+    "final uses hidden_states[12]; L10 uses hidden_states[10], i.e. encoder.layer.9 output.",
+    "Default uses saved probe heads: final=probe_head.pt, l10=probe_head_L10.pt."
+  ],
+  "final": {
+    "metrics": {
+      "NDCG@10": 0.6390725444976666,
+      "NDCG@100": 0.6692403847490382,
+      "Recall@100": 0.7729912221471978,
+      "MRR": 0.8107829166002357,
+      "queries": 7405.0
+    },
+    "exact_search": {
+      "seconds": 340.9831062000012,
+      "queries_per_second": 21.71661840530202,
+      "ms_per_query": 46.0476848345714
+    }
+  },
+  "l10": {
+    "metrics": {
+      "NDCG@10": 0.4731126519234175,
+      "NDCG@100": 0.503631599028292,
+      "Recall@100": 0.6037812288993923,
+      "MRR": 0.6420999851448494,
+      "queries": 7405.0
+    },
+    "exact_search": {
+      "seconds": 341.09570919999896,
+      "queries_per_second": 21.70944928438878,
+      "ms_per_query": 46.062891181633894
+    }
+  }
+}

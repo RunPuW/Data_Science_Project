@@ -1,0 +1,62 @@
+{
+  "cache_prefix": "probe_l10_qat_v6_top3_1000_full_seq256",
+  "qrels_split": "test",
+  "seed": 20260501,
+  "mini_corpus": {
+    "target_docs": 100000,
+    "selected_docs": 100000,
+    "relevant_docs_included": 13783,
+    "distractors_included": 86217,
+    "query_at_least_one_relevant_coverage": 1.0,
+    "query_all_relevant_coverage": 1.0,
+    "construction": "all qrels-positive docs + fixed hash-selected distractors"
+  },
+  "full_metrics_anchor": {
+    "final": {
+      "NDCG@10": 0.6452178722602232,
+      "NDCG@100": 0.6758678971671953,
+      "Recall@100": 0.7854827819041188,
+      "MRR": 0.8127096626572774,
+      "queries": 7405.0
+    },
+    "l10": {
+      "NDCG@10": 0.4561793101387632,
+      "NDCG@100": 0.4881281430286488,
+      "Recall@100": 0.5954760297096556,
+      "MRR": 0.6194728467512529,
+      "queries": 7405.0
+    }
+  },
+  "final": {
+    "metrics": {
+      "NDCG@10": 0.81881343054614,
+      "NDCG@100": 0.8424263017130011,
+      "Recall@100": 0.9230925050641459,
+      "MRR": 0.9416451702198514,
+      "queries": 7405.0
+    },
+    "exact_search": {
+      "seconds": 4.059557799999311,
+      "queries_per_second": 1824.0902987023012,
+      "ms_per_query": 0.5482184740039583
+    }
+  },
+  "l10": {
+    "metrics": {
+      "NDCG@10": 0.6517423239224949,
+      "NDCG@100": 0.6845449572988896,
+      "Recall@100": 0.7904118838622552,
+      "MRR": 0.8194447097175696,
+      "queries": 7405.0
+    },
+    "exact_search": {
+      "seconds": 3.4293473999987327,
+      "queries_per_second": 2159.302962424494,
+      "ms_per_query": 0.46311241053325225
+    }
+  },
+  "notes": [
+    "Mini-NDCG is a ranking-aware pilot calibration signal, not formal full-corpus HotpotQA quality.",
+    "Relevant docs are forced into the mini corpus to avoid coverage-driven zero metrics."
+  ]
+}

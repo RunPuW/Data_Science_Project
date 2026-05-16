@@ -1,0 +1,41 @@
+{
+  "encoder": "onnx_qdq_trt",
+  "model_dir": "F:\\models\\bge\\bge-base-en-v1.5-qat-v6-mixed-5000",
+  "cache_prefix": "v6_trt_int8_full_g8_seq512",
+  "paths": {
+    "corpus_emb": "F:\\bge_qat\\eval_cache\\v6_trt_int8_full_g8_seq512_corpus_768_f16.memmap",
+    "corpus_ids": "F:\\bge_qat\\eval_cache\\v6_trt_int8_full_g8_seq512_corpus_ids.u64.memmap",
+    "corpus_meta": "F:\\bge_qat\\eval_cache\\v6_trt_int8_full_g8_seq512_corpus_meta.json",
+    "query_emb": "F:\\bge_qat\\eval_cache\\v6_trt_int8_full_g8_seq512_query_768_f16.memmap",
+    "query_meta": "F:\\bge_qat\\eval_cache\\v6_trt_int8_full_g8_seq512_query_meta.json",
+    "metrics": "F:\\bge_qat\\eval_cache\\v6_trt_int8_full_g8_seq512_hotpotqa_test_metrics.json"
+  },
+  "corpus_meta": {
+    "count": 5233329,
+    "dim": 768,
+    "encoder": "onnx_qdq_trt",
+    "model_dir": "F:\\models\\bge\\bge-base-en-v1.5-qat-v6-mixed-5000",
+    "onnx_qdq": "F:\\models\\bge\\bge-base-en-v1.5-qat-v6-mixed-5000\\onnx\\model_qdq_sim.onnx",
+    "engine_cache_dir": "F:\\bge_qat\\eval_cache\\v6_full_hotpotqa_trt_cache\\full_b64_s512",
+    "trt_profile_batch_size": 64,
+    "max_seq_length": 512
+  },
+  "query_meta": {
+    "count": 7405,
+    "dim": 768,
+    "encoder": "onnx_qdq_trt",
+    "queries_per_second": 606.0334844098643
+  },
+  "exact_search": {
+    "seconds": 435.780516800005,
+    "queries_per_second": 16.99249900930843,
+    "ms_per_query": 58.849495854153275
+  },
+  "metrics": {
+    "NDCG@10": 0.7077319574666068,
+    "NDCG@100": 0.738307620759811,
+    "Recall@100": 0.861917623227549,
+    "MRR": 0.847172315706473,
+    "queries": 7405.0
+  }
+}

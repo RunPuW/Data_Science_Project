@@ -1,0 +1,38 @@
+{
+  "encoder": "pytorch_v6_fakequant",
+  "model_dir": "F:\\models\\bge\\bge-base-en-v1.5-qat-v6-mixed-5000",
+  "cache_prefix": "v6_mixed_5000_g8",
+  "paths": {
+    "corpus_emb": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_corpus_768_f16.memmap",
+    "corpus_ids": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_corpus_ids.u64.memmap",
+    "corpus_meta": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_corpus_meta.json",
+    "query_emb": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_query_768_f16.memmap",
+    "query_meta": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_query_meta.json",
+    "metrics": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_hotpotqa_test_metrics.json"
+  },
+  "corpus_meta": {
+    "count": 5233329,
+    "dim": 768,
+    "encoder": "pytorch_v6_fakequant",
+    "model_dir": "F:\\models\\bge\\bge-base-en-v1.5-qat-v6-mixed-5000",
+    "max_seq_length": 512
+  },
+  "query_meta": {
+    "count": 7405,
+    "dim": 768,
+    "encoder": "pytorch_v6_fakequant",
+    "queries_per_second": 770.9708255164047
+  },
+  "exact_search": {
+    "seconds": 328.3812892999995,
+    "queries_per_second": 22.550005866001122,
+    "ms_per_query": 44.345886468602224
+  },
+  "metrics": {
+    "NDCG@10": 0.7085935325421004,
+    "NDCG@100": 0.7395224307195681,
+    "Recall@100": 0.8608372721134369,
+    "MRR": 0.8487094692256624,
+    "queries": 7405.0
+  }
+}

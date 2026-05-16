@@ -1,0 +1,22 @@
+{
+  "runtime_estimate": {
+    "exact_768_seconds": 0.0,
+    "exact_256_seconds": 147.77158018499978,
+    "hnsw_768_seconds": 120.0,
+    "hnsw_256_seconds": 90.0,
+    "notes": [],
+    "total_seconds": 357.7715801849998
+  },
+  "time_budget_minutes": 60.0,
+  "inputs": {
+    "corpus_emb": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_corpus_768_f16.memmap",
+    "corpus_ids": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_corpus_ids.u64.memmap",
+    "query_emb": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_query_768_f16.memmap",
+    "query_meta": "F:\\bge_qat\\eval_cache\\v6_mixed_5000_g8_query_meta.json",
+    "qrels": "F:\\bge_qat\\hotpotqa\\qrels\\test.tsv",
+    "hnsw_768_index": "F:\\bge_qat\\eval_cache\\v6_hnsw_768d.index",
+    "hnsw_256_index": "F:\\bge_qat\\eval_cache\\v6_hnsw_256d.index"
+  },
+  "results": [],
+  "skipped": []
+}

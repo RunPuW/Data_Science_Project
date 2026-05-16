@@ -1,0 +1,27 @@
+# Heavy model and deployment artifacts
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
+*.engine
+*.plan
+*.timing
+
+# Generated arrays, embeddings, and local datasets
+*.memmap
+*.npy
+*.npz
+*.jsonl
+/data/
+/eval_cache/
+/train_res/
+/probe_L10_vcr_uni/
+/latency_probe_l10_int8/onnx/
+/latency_probe_l10_int8/trt_cache/
+
+# Runtime noise
+__pycache__/
+*.pyc
+*.log
+.pytest_cache/

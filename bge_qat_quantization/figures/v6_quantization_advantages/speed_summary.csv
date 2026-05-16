@@ -1,0 +1,5 @@
+case,trt_fp16_texts_per_second,trt_int8_v6_texts_per_second,int8_over_fp16_ratio,int8_over_fp16_percent
+queries b1,243.4162,231.571939,0.951342,-4.8658
+queries b8,1085.284358,1146.196176,1.056125,5.6125
+corpus b32,1650.283205,1740.16061,1.054462,5.4462
+corpus b64,1865.088454,2093.933874,1.122699,12.2699

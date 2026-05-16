@@ -1,0 +1,598 @@
+{
+  "config": {
+    "model_dir": "F:\\bge_qat\\probe_L10_vcr_uni",
+    "sample_queries": 128,
+    "sample_docs_requested": 1024,
+    "actual_sample_docs": 1024,
+    "max_seq_length": 256,
+    "precision": "bf16",
+    "final_hidden_index": 12,
+    "l10_hidden_index": 10,
+    "final_head_mode": "none",
+    "l10_head_mode": "probe",
+    "qrels_split": "test",
+    "elapsed_seconds": 43.8573860999968
+  },
+  "baseline": {
+    "final": {
+      "mean_cosine_queries": 1.0,
+      "mean_cosine_docs": 1.0,
+      "spearman_to_bf16": 1.0,
+      "topk_overlap_to_bf16": 1.0,
+      "candidate_metrics": {
+        "NDCG@10": 0.9207356939303222,
+        "NDCG@100": 0.924109081601184,
+        "Recall@100": 1.0,
+        "MRR": 0.9006944444444444,
+        "queries": 128.0
+      }
+    },
+    "l10": {
+      "mean_cosine_queries": 1.0,
+      "mean_cosine_docs": 1.0,
+      "spearman_to_bf16": 1.0,
+      "topk_overlap_to_bf16": 1.0,
+      "candidate_metrics": {
+        "NDCG@10": 0.7672748537413782,
+        "NDCG@100": 0.7936523891009448,
+        "Recall@100": 0.984375,
+        "MRR": 0.7436504852528324,
+        "queries": 128.0
+      }
+    }
+  },
+  "layers": [
+    {
+      "final": {
+        "mean_cosine_queries": 0.9993712306022644,
+        "mean_cosine_docs": 0.99949711561203,
+        "spearman_to_bf16": 0.9987335229950309,
+        "topk_overlap_to_bf16": 0.9617187500000002,
+        "candidate_metrics": {
+          "NDCG@10": 0.9237586525473234,
+          "NDCG@100": 0.9271021728037311,
+          "Recall@100": 1.0,
+          "MRR": 0.9047293526785714,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 0.999072253704071,
+        "mean_cosine_docs": 0.9991976022720337,
+        "spearman_to_bf16": 0.9980784220308295,
+        "topk_overlap_to_bf16": 0.94453125,
+        "candidate_metrics": {
+          "NDCG@10": 0.7675379388505865,
+          "NDCG@100": 0.7961904392627026,
+          "Recall@100": 0.984375,
+          "MRR": 0.747294278562071,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.0,
+        "l10_relative_drop": 0.0,
+        "final_spearman_drop": 0.0012664770049690688,
+        "l10_spearman_drop": 0.0019215779691704737,
+        "normalized_ranking_drop": 0.0015940274870697713,
+        "risk_score": 0.0015940274870697713,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 0,
+      "replaced_modules": [
+        "encoder.layer.0.attention.self.query",
+        "encoder.layer.0.attention.self.key",
+        "encoder.layer.0.attention.self.value",
+        "encoder.layer.0.attention.output.dense",
+        "encoder.layer.0.intermediate.dense",
+        "encoder.layer.0.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.9988589286804199,
+        "mean_cosine_docs": 0.9990256428718567,
+        "spearman_to_bf16": 0.9977864216286986,
+        "topk_overlap_to_bf16": 0.9414062500000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.922340374590766,
+          "NDCG@100": 0.9257137622616278,
+          "Recall@100": 1.0,
+          "MRR": 0.9026475694444445,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 0.9981768131256104,
+        "mean_cosine_docs": 0.9981791377067566,
+        "spearman_to_bf16": 0.9962838101690008,
+        "topk_overlap_to_bf16": 0.9273437500000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.7654510243115203,
+          "NDCG@100": 0.7921618925393611,
+          "Recall@100": 0.984375,
+          "MRR": 0.7418711323668098,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.0,
+        "l10_relative_drop": 0.002377022289945351,
+        "final_spearman_drop": 0.002213578371301428,
+        "l10_spearman_drop": 0.0037161898309991948,
+        "normalized_ranking_drop": 0.0029648841011503113,
+        "risk_score": 0.004153395246122987,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 1,
+      "replaced_modules": [
+        "encoder.layer.1.attention.self.query",
+        "encoder.layer.1.attention.self.key",
+        "encoder.layer.1.attention.self.value",
+        "encoder.layer.1.attention.output.dense",
+        "encoder.layer.1.intermediate.dense",
+        "encoder.layer.1.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.9916706085205078,
+        "mean_cosine_docs": 0.9905966520309448,
+        "spearman_to_bf16": 0.9792275589370393,
+        "topk_overlap_to_bf16": 0.8570312500000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.9213316039968842,
+          "NDCG@100": 0.9243533218063421,
+          "Recall@100": 1.0,
+          "MRR": 0.9015500992063493,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 0.9842315316200256,
+        "mean_cosine_docs": 0.9811732172966003,
+        "spearman_to_bf16": 0.9642415911515116,
+        "topk_overlap_to_bf16": 0.7945312500000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.76154712061719,
+          "NDCG@100": 0.7892069115327242,
+          "Recall@100": 0.984375,
+          "MRR": 0.7376873830560022,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.0,
+        "l10_relative_drop": 0.007465034330603507,
+        "final_spearman_drop": 0.020772441062960723,
+        "l10_spearman_drop": 0.035758408848488354,
+        "normalized_ranking_drop": 0.02826542495572454,
+        "risk_score": 0.031997942121026295,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 2,
+      "replaced_modules": [
+        "encoder.layer.2.attention.self.query",
+        "encoder.layer.2.attention.self.key",
+        "encoder.layer.2.attention.self.value",
+        "encoder.layer.2.attention.output.dense",
+        "encoder.layer.2.intermediate.dense",
+        "encoder.layer.2.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.9985568523406982,
+        "mean_cosine_docs": 0.998671293258667,
+        "spearman_to_bf16": 0.9969045447536661,
+        "topk_overlap_to_bf16": 0.9304687500000002,
+        "candidate_metrics": {
+          "NDCG@10": 0.9139467536905804,
+          "NDCG@100": 0.9194953933142905,
+          "Recall@100": 1.0,
+          "MRR": 0.8947718609159105,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 0.9974352717399597,
+        "mean_cosine_docs": 0.9973165988922119,
+        "spearman_to_bf16": 0.9944656286781328,
+        "topk_overlap_to_bf16": 0.9125000000000002,
+        "candidate_metrics": {
+          "NDCG@10": 0.7670430175620765,
+          "NDCG@100": 0.792705889322061,
+          "Recall@100": 0.984375,
+          "MRR": 0.742890068375018,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.007373386613005044,
+        "l10_relative_drop": 0.00030215532044506943,
+        "final_spearman_drop": 0.0030954552463339224,
+        "l10_spearman_drop": 0.005534371321867182,
+        "normalized_ranking_drop": 0.004314913284100552,
+        "risk_score": 0.008152684250825609,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 3,
+      "replaced_modules": [
+        "encoder.layer.3.attention.self.query",
+        "encoder.layer.3.attention.self.key",
+        "encoder.layer.3.attention.self.value",
+        "encoder.layer.3.attention.output.dense",
+        "encoder.layer.3.intermediate.dense",
+        "encoder.layer.3.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.9980703592300415,
+        "mean_cosine_docs": 0.9981707334518433,
+        "spearman_to_bf16": 0.9958560511607505,
+        "topk_overlap_to_bf16": 0.9265625000000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.9181092224748799,
+          "NDCG@100": 0.9214493115512616,
+          "Recall@100": 1.0,
+          "MRR": 0.8973806768077601,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 0.9961805939674377,
+        "mean_cosine_docs": 0.9958232641220093,
+        "spearman_to_bf16": 0.9918836989355705,
+        "topk_overlap_to_bf16": 0.8945312500000002,
+        "candidate_metrics": {
+          "NDCG@10": 0.7605881965873452,
+          "NDCG@100": 0.7905566533403984,
+          "Recall@100": 0.984375,
+          "MRR": 0.7406545466404862,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.0028525791633326426,
+        "l10_relative_drop": 0.00871481337023822,
+        "final_spearman_drop": 0.004143948839249512,
+        "l10_spearman_drop": 0.00811630106442951,
+        "normalized_ranking_drop": 0.006130124951839511,
+        "risk_score": 0.011913821218624943,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 4,
+      "replaced_modules": [
+        "encoder.layer.4.attention.self.query",
+        "encoder.layer.4.attention.self.key",
+        "encoder.layer.4.attention.self.value",
+        "encoder.layer.4.attention.output.dense",
+        "encoder.layer.4.intermediate.dense",
+        "encoder.layer.4.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.9981207847595215,
+        "mean_cosine_docs": 0.998084545135498,
+        "spearman_to_bf16": 0.9955603569651723,
+        "topk_overlap_to_bf16": 0.9195312500000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.9247424365812638,
+          "NDCG@100": 0.9281461921152199,
+          "Recall@100": 1.0,
+          "MRR": 0.9059144631410255,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 0.9956990480422974,
+        "mean_cosine_docs": 0.9952239990234375,
+        "spearman_to_bf16": 0.9910599631904039,
+        "topk_overlap_to_bf16": 0.8945312500000002,
+        "candidate_metrics": {
+          "NDCG@10": 0.7737643745522856,
+          "NDCG@100": 0.7970034060624803,
+          "Recall@100": 0.9765625,
+          "MRR": 0.749156388583556,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.0,
+        "l10_relative_drop": 0.0,
+        "final_spearman_drop": 0.004439643034827689,
+        "l10_spearman_drop": 0.008940036809596097,
+        "normalized_ranking_drop": 0.006689839922211893,
+        "risk_score": 0.006689839922211893,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 5,
+      "replaced_modules": [
+        "encoder.layer.5.attention.self.query",
+        "encoder.layer.5.attention.self.key",
+        "encoder.layer.5.attention.self.value",
+        "encoder.layer.5.attention.output.dense",
+        "encoder.layer.5.intermediate.dense",
+        "encoder.layer.5.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.996982216835022,
+        "mean_cosine_docs": 0.9969120025634766,
+        "spearman_to_bf16": 0.9924400550483132,
+        "topk_overlap_to_bf16": 0.9062500000000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.9261004244574947,
+          "NDCG@100": 0.9294906104721239,
+          "Recall@100": 1.0,
+          "MRR": 0.9080017944677872,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 0.9914538860321045,
+        "mean_cosine_docs": 0.9906427264213562,
+        "spearman_to_bf16": 0.9831152557288312,
+        "topk_overlap_to_bf16": 0.8843750000000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.7648667448052899,
+          "NDCG@100": 0.7926001409007805,
+          "Recall@100": 0.9921875,
+          "MRR": 0.7403609559169904,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.0,
+        "l10_relative_drop": 0.0031385219056063542,
+        "final_spearman_drop": 0.00755994495168677,
+        "l10_spearman_drop": 0.016884744271168817,
+        "normalized_ranking_drop": 0.012222344611427793,
+        "risk_score": 0.013791605564230971,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 6,
+      "replaced_modules": [
+        "encoder.layer.6.attention.self.query",
+        "encoder.layer.6.attention.self.key",
+        "encoder.layer.6.attention.self.value",
+        "encoder.layer.6.attention.output.dense",
+        "encoder.layer.6.intermediate.dense",
+        "encoder.layer.6.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.9973401427268982,
+        "mean_cosine_docs": 0.9975125789642334,
+        "spearman_to_bf16": 0.9937613713991286,
+        "topk_overlap_to_bf16": 0.9203125000000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.9246943738155902,
+          "NDCG@100": 0.9259689927193676,
+          "Recall@100": 1.0,
+          "MRR": 0.9033126293995859,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 0.9918693900108337,
+        "mean_cosine_docs": 0.9918439388275146,
+        "spearman_to_bf16": 0.9857411892666597,
+        "topk_overlap_to_bf16": 0.8757812500000002,
+        "candidate_metrics": {
+          "NDCG@10": 0.7638688528309563,
+          "NDCG@100": 0.7903878345996601,
+          "Recall@100": 0.984375,
+          "MRR": 0.7398130141272495,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.0,
+        "l10_relative_drop": 0.004439088409861943,
+        "final_spearman_drop": 0.006238628600871432,
+        "l10_spearman_drop": 0.014258810733340344,
+        "normalized_ranking_drop": 0.010248719667105888,
+        "risk_score": 0.01246826387203686,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 7,
+      "replaced_modules": [
+        "encoder.layer.7.attention.self.query",
+        "encoder.layer.7.attention.self.key",
+        "encoder.layer.7.attention.self.value",
+        "encoder.layer.7.attention.output.dense",
+        "encoder.layer.7.intermediate.dense",
+        "encoder.layer.7.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.9972242116928101,
+        "mean_cosine_docs": 0.9975224137306213,
+        "spearman_to_bf16": 0.9930334253886719,
+        "topk_overlap_to_bf16": 0.9226562500000002,
+        "candidate_metrics": {
+          "NDCG@10": 0.917931639866551,
+          "NDCG@100": 0.9213174943517919,
+          "Recall@100": 1.0,
+          "MRR": 0.8969324210662525,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 0.9886242151260376,
+        "mean_cosine_docs": 0.987625002861023,
+        "spearman_to_bf16": 0.9795762287394125,
+        "topk_overlap_to_bf16": 0.8585937500000002,
+        "candidate_metrics": {
+          "NDCG@10": 0.7623052350038643,
+          "NDCG@100": 0.7894278644283295,
+          "Recall@100": 0.9765625,
+          "MRR": 0.7402911263654801,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.0030454495054944137,
+        "l10_relative_drop": 0.00647697329487743,
+        "final_spearman_drop": 0.006966574611328102,
+        "l10_spearman_drop": 0.020423771260587475,
+        "normalized_ranking_drop": 0.013695172935957789,
+        "risk_score": 0.01845638433614371,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 8,
+      "replaced_modules": [
+        "encoder.layer.8.attention.self.query",
+        "encoder.layer.8.attention.self.key",
+        "encoder.layer.8.attention.self.value",
+        "encoder.layer.8.attention.output.dense",
+        "encoder.layer.8.intermediate.dense",
+        "encoder.layer.8.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.9960740804672241,
+        "mean_cosine_docs": 0.9963981509208679,
+        "spearman_to_bf16": 0.9917884416029031,
+        "topk_overlap_to_bf16": 0.9140625000000002,
+        "candidate_metrics": {
+          "NDCG@10": 0.9189094921444796,
+          "NDCG@100": 0.9244878668069842,
+          "Recall@100": 1.0,
+          "MRR": 0.901479640151515,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 0.9794918298721313,
+        "mean_cosine_docs": 0.977880597114563,
+        "spearman_to_bf16": 0.9557386221443871,
+        "topk_overlap_to_bf16": 0.8250000000000002,
+        "candidate_metrics": {
+          "NDCG@10": 0.747865730120614,
+          "NDCG@100": 0.7752913824240715,
+          "Recall@100": 0.984375,
+          "MRR": 0.7206233048542209,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.0019834158682901946,
+        "l10_relative_drop": 0.02529618105705095,
+        "final_spearman_drop": 0.008211558397096863,
+        "l10_spearman_drop": 0.044261377855612904,
+        "normalized_ranking_drop": 0.026236468126354884,
+        "risk_score": 0.03987626658902546,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 9,
+      "replaced_modules": [
+        "encoder.layer.9.attention.self.query",
+        "encoder.layer.9.attention.self.key",
+        "encoder.layer.9.attention.self.value",
+        "encoder.layer.9.attention.output.dense",
+        "encoder.layer.9.intermediate.dense",
+        "encoder.layer.9.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.9963037967681885,
+        "mean_cosine_docs": 0.9957988858222961,
+        "spearman_to_bf16": 0.9838373390212165,
+        "topk_overlap_to_bf16": 0.8804687500000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.9112459433317299,
+          "NDCG@100": 0.9146038305981148,
+          "Recall@100": 1.0,
+          "MRR": 0.8882104349415205,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 1.0,
+        "mean_cosine_docs": 1.0,
+        "spearman_to_bf16": 1.0,
+        "topk_overlap_to_bf16": 1.0,
+        "candidate_metrics": {
+          "NDCG@10": 0.7672748537413782,
+          "NDCG@100": 0.7936523891009448,
+          "Recall@100": 0.984375,
+          "MRR": 0.7436504852528324,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.010306704368203193,
+        "l10_relative_drop": 0.0,
+        "final_spearman_drop": 0.016162660978783494,
+        "l10_spearman_drop": 0.0,
+        "normalized_ranking_drop": 0.008081330489391747,
+        "risk_score": 0.013234682673493344,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 10,
+      "replaced_modules": [
+        "encoder.layer.10.attention.self.query",
+        "encoder.layer.10.attention.self.key",
+        "encoder.layer.10.attention.self.value",
+        "encoder.layer.10.attention.output.dense",
+        "encoder.layer.10.intermediate.dense",
+        "encoder.layer.10.output.dense"
+      ]
+    },
+    {
+      "final": {
+        "mean_cosine_queries": 0.9988027215003967,
+        "mean_cosine_docs": 0.9989819526672363,
+        "spearman_to_bf16": 0.9976651560546985,
+        "topk_overlap_to_bf16": 0.9500000000000001,
+        "candidate_metrics": {
+          "NDCG@10": 0.9240239356433644,
+          "NDCG@100": 0.9273745068413559,
+          "Recall@100": 1.0,
+          "MRR": 0.9046574519230769,
+          "queries": 128.0
+        }
+      },
+      "l10": {
+        "mean_cosine_queries": 1.0,
+        "mean_cosine_docs": 1.0,
+        "spearman_to_bf16": 1.0,
+        "topk_overlap_to_bf16": 1.0,
+        "candidate_metrics": {
+          "NDCG@10": 0.7672748537413782,
+          "NDCG@100": 0.7936523891009448,
+          "Recall@100": 0.984375,
+          "MRR": 0.7436504852528324,
+          "queries": 128.0
+        }
+      },
+      "risk": {
+        "final_relative_drop": 0.0,
+        "l10_relative_drop": 0.0,
+        "final_spearman_drop": 0.002334843945301479,
+        "l10_spearman_drop": 0.0,
+        "normalized_ranking_drop": 0.0011674219726507395,
+        "risk_score": 0.0011674219726507395,
+        "formula": "0.5*final_relative_drop + 0.5*l10_relative_drop + normalized_ranking_drop"
+      },
+      "layer": 11,
+      "replaced_modules": [
+        "encoder.layer.11.attention.self.query",
+        "encoder.layer.11.attention.self.key",
+        "encoder.layer.11.attention.self.value",
+        "encoder.layer.11.attention.output.dense",
+        "encoder.layer.11.intermediate.dense",
+        "encoder.layer.11.output.dense"
+      ]
+    }
+  ]
+}
