@@ -1,0 +1,2131 @@
+{
+  "config": {
+    "llm": "gpt-4o-mini",
+    "n": 179,
+    "unmatched": 0
+  },
+  "results": {
+    "ORACLE": {
+      "agg": {
+        "n": 179,
+        "em_mean": 0.664804469273743,
+        "em_std": 0.47338292548128175,
+        "em_ci95": 0.06934931011959977,
+        "f1_mean": 0.7987750610655638,
+        "f1_std": 0.33935175176920007,
+        "f1_ci95": 0.04971410797959221
+      },
+      "records": [
+        {
+          "question": "who was the main character in their eyes were watching god",
+          "answer": "Janie Crawford",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Janie Crawford"
+          ],
+          "gold_doc_id": "doc112481",
+          "total_ms": 1946.956599999794
+        },
+        {
+          "question": "where are haploid cells found in the human body",
+          "answer": "Gonads.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "sperm",
+            "sperm or egg cells",
+            "ova"
+          ],
+          "gold_doc_id": "doc79246",
+          "total_ms": 524.6354000000792
+        },
+        {
+          "question": "when did the ship hector arrived in pictou",
+          "answer": "1773",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "1773"
+          ],
+          "gold_doc_id": "doc90332",
+          "total_ms": 581.8537999998625
+        },
+        {
+          "question": "who came up with the idea of the transcontinental railroad",
+          "answer": "Dr. Hartwell Carver",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Dr. Hartwell Carver"
+          ],
+          "gold_doc_id": "doc108892",
+          "total_ms": 682.0787999999993
+        },
+        {
+          "question": "where was a hologram for the king filmed",
+          "answer": "Morocco, Egypt, Germany.",
+          "em": 0.0,
+          "f1": 0.5,
+          "ground_truths": [
+            "Morocco",
+            "Berlin and Düsseldorf in Germany",
+            "Berlin",
+            "Hurghada in Egypt",
+            "Düsseldorf in Germany",
+            "Egypt",
+            "Germany"
+          ],
+          "gold_doc_id": "doc20544",
+          "total_ms": 709.7684000000299
+        },
+        {
+          "question": "which battle ended britain's support for the south",
+          "answer": "Battle of Antietam",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Battle of Antietam",
+            "the Battle of Antietam"
+          ],
+          "gold_doc_id": "doc38615",
+          "total_ms": 672.9856000001746
+        },
+        {
+          "question": "which body system differentiates a male from a female",
+          "answer": "Reproductive system.",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "the external genitalia",
+            "the sex hormones",
+            "reproductive",
+            "the type of gonads"
+          ],
+          "gold_doc_id": "doc100061",
+          "total_ms": 550.5657000003339
+        },
+        {
+          "question": "who sing say you won't let go",
+          "answer": "James Arthur",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "James Arthur"
+          ],
+          "gold_doc_id": "doc106777",
+          "total_ms": 617.6201000002948
+        },
+        {
+          "question": "when was the first documented case of tool mark identification",
+          "answer": "1835",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "1835"
+          ],
+          "gold_doc_id": "doc55379",
+          "total_ms": 614.8060999998961
+        },
+        {
+          "question": "book series about the end of the world",
+          "answer": "Left Behind",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Left Behind"
+          ],
+          "gold_doc_id": "doc14284",
+          "total_ms": 849.4141999999556
+        },
+        {
+          "question": "who plays the dad in girl meets world",
+          "answer": "Ben Savage",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Ben Savage",
+            "Cory Matthews"
+          ],
+          "gold_doc_id": "doc71482",
+          "total_ms": 605.1310000002559
+        },
+        {
+          "question": "what is the value of the currency in paraguay",
+          "answer": "Guaraní.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "126 PYG to 1 USD"
+          ],
+          "gold_doc_id": "doc28431",
+          "total_ms": 570.3491999997823
+        },
+        {
+          "question": "who sings the song i want to go outside in the rain",
+          "answer": "Milira",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Milira"
+          ],
+          "gold_doc_id": "doc110251",
+          "total_ms": 824.5653999997558
+        },
+        {
+          "question": "where are the mitochondria located in the sperm",
+          "answer": "Midpiece",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "midpiece"
+          ],
+          "gold_doc_id": "doc565",
+          "total_ms": 531.0163999997712
+        },
+        {
+          "question": "who sang the song tell me something good",
+          "answer": "Rufus and Chaka Khan.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Rufus and Chaka Khan"
+          ],
+          "gold_doc_id": "doc23573",
+          "total_ms": 574.780699999792
+        },
+        {
+          "question": "a country having an island location and a country having continental location",
+          "answer": "Island: Nauru; Continental: Taiwan",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "Australia"
+          ],
+          "gold_doc_id": "doc112577",
+          "total_ms": 645.0505000002522
+        },
+        {
+          "question": "the fellowship of the ring director's cut length",
+          "answer": "228 minutes",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "228 minutes"
+          ],
+          "gold_doc_id": "doc89324",
+          "total_ms": 554.1960000000472
+        },
+        {
+          "question": "who played mark on the show the rifleman",
+          "answer": "John Ernest Crawford",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "John Ernest Crawford"
+          ],
+          "gold_doc_id": "doc58443",
+          "total_ms": 725.6164000000354
+        },
+        {
+          "question": "when did david akers kick the 63 yard field goal",
+          "answer": "September 9, 2012",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "September 9, 2012"
+          ],
+          "gold_doc_id": "doc72033",
+          "total_ms": 572.4785000002157
+        },
+        {
+          "question": "where is simple squamous epithelium found in the body",
+          "answer": "Capillaries, alveoli, glomeruli, outer layer of skin.",
+          "em": 0.0,
+          "f1": 0.7272727272727273,
+          "ground_truths": [
+            "alveoli",
+            "outer layer of skin",
+            "capillaries",
+            "glomeruli"
+          ],
+          "gold_doc_id": "doc26059",
+          "total_ms": 697.656399999687
+        },
+        {
+          "question": "what is the definition of the word hosanna",
+          "answer": "\"Save, rescue, savior.\"",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "save, rescue, savior",
+            "rescue",
+            "savior",
+            "save"
+          ],
+          "gold_doc_id": "doc45168",
+          "total_ms": 679.2006000000583
+        },
+        {
+          "question": "where is the tibia and fibula bone located",
+          "answer": "In the leg.",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "leg"
+          ],
+          "gold_doc_id": "doc102543",
+          "total_ms": 654.6810999998343
+        },
+        {
+          "question": "when did the sims 4 toddlers come out",
+          "answer": "January 2017",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "January 2017",
+            "January 12, 2017",
+            "the January 2017 patch"
+          ],
+          "gold_doc_id": "doc21340",
+          "total_ms": 686.1850999998751
+        },
+        {
+          "question": "where does cleavage of the peptide bond by chymotrypsin occur",
+          "answer": "Digestive systems.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "digestive systems"
+          ],
+          "gold_doc_id": "doc82163",
+          "total_ms": 631.8537999995897
+        },
+        {
+          "question": "who has won the most world series in baseball",
+          "answer": "New York Yankees",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "the New York Yankees",
+            "New York Yankees"
+          ],
+          "gold_doc_id": "doc107897",
+          "total_ms": 627.9383000000962
+        },
+        {
+          "question": "when does wonder woman come out on blue ray",
+          "answer": "September 19, 2017",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "September 19, 2017"
+          ],
+          "gold_doc_id": "doc74884",
+          "total_ms": 584.7760999999991
+        },
+        {
+          "question": "who took the first steps on the moon in 1969",
+          "answer": "Neil Armstrong",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Neil Armstrong"
+          ],
+          "gold_doc_id": "doc30933",
+          "total_ms": 1063.6355999999978
+        },
+        {
+          "question": "who won the mvp for the national league",
+          "answer": "Giancarlo Stanton",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Stanton, Giancarlo",
+            "Giancarlo Stanton"
+          ],
+          "gold_doc_id": "doc62430",
+          "total_ms": 614.4973000000391
+        },
+        {
+          "question": "who inaugurated 'world teachers' day'",
+          "answer": "UNESCO",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "UNESCO",
+            "ILO"
+          ],
+          "gold_doc_id": "doc20547",
+          "total_ms": 542.5277999997888
+        },
+        {
+          "question": "when did rob dyrdek's fantasy factory end",
+          "answer": "March 5, 2015.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "March 5, 2015"
+          ],
+          "gold_doc_id": "doc113756",
+          "total_ms": 652.1673000002011
+        },
+        {
+          "question": "which layer of the meninges is connected to the brain",
+          "answer": "Pia mater",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "pia mater",
+            "The pia mater"
+          ],
+          "gold_doc_id": "doc36661",
+          "total_ms": 594.6248000000196
+        },
+        {
+          "question": "who played the wicked witch in wicked on broadway",
+          "answer": "Rachel Kelly Tucker",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Rachel Kelly Tucker"
+          ],
+          "gold_doc_id": "doc12211",
+          "total_ms": 653.5948000000644
+        },
+        {
+          "question": "when does the new gotham season come out",
+          "answer": "September 21, 2017",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "September 21, 2017",
+            "September 21, 2017"
+          ],
+          "gold_doc_id": "doc2134",
+          "total_ms": 650.4475000001548
+        },
+        {
+          "question": "who sang the song one of these nights",
+          "answer": "Eagles",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "American rock band Eagles",
+            "the American rock band Eagles",
+            "Eagles"
+          ],
+          "gold_doc_id": "doc43761",
+          "total_ms": 658.8329000001067
+        },
+        {
+          "question": "when were the words under god added to the pledge",
+          "answer": "1954",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "on Flag Day in 1954",
+            "1954",
+            "Flag Day in 1954"
+          ],
+          "gold_doc_id": "doc50543",
+          "total_ms": 631.6941999998562
+        },
+        {
+          "question": "who played big enos in smokey and the bandit",
+          "answer": "Pat McCormick",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Pat McCormick"
+          ],
+          "gold_doc_id": "doc5395",
+          "total_ms": 521.4519999999538
+        },
+        {
+          "question": "which mirror is used in vehicles for rear view",
+          "answer": "Rear-view mirror",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "rear-view mirror"
+          ],
+          "gold_doc_id": "doc96418",
+          "total_ms": 564.6468999998433
+        },
+        {
+          "question": "where does the red wolf live in the world",
+          "answer": "Southeastern United States.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "the southeastern United States",
+            "southeastern United States"
+          ],
+          "gold_doc_id": "doc81441",
+          "total_ms": 585.5742999997346
+        },
+        {
+          "question": "how many episodes of touching evil are there",
+          "answer": "16 episodes",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "16"
+          ],
+          "gold_doc_id": "doc65324",
+          "total_ms": 690.1017000000138
+        },
+        {
+          "question": "when did men's curling start in the olympics",
+          "answer": "1998",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "1924",
+            "1998",
+            "1998 Nagano Games"
+          ],
+          "gold_doc_id": "doc90921",
+          "total_ms": 700.880700000198
+        },
+        {
+          "question": "when did the last volcano erupt in iceland",
+          "answer": "October 2021.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "2010"
+          ],
+          "gold_doc_id": "doc37322",
+          "total_ms": 575.6523999998535
+        },
+        {
+          "question": "when boy meets girl waiting for a star to fall",
+          "answer": "1988",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "1988"
+          ],
+          "gold_doc_id": "doc95515",
+          "total_ms": 612.6288999998906
+        },
+        {
+          "question": "who was an early advocate for using scientific methods based on inductive reasoning",
+          "answer": "Isaac Newton",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "Aristotle",
+            "René Descartes"
+          ],
+          "gold_doc_id": "doc80067",
+          "total_ms": 654.3910000000324
+        },
+        {
+          "question": "when did lionel messi play his first game for barcelona",
+          "answer": "October 2004",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "2002",
+            "2001",
+            "October 2004"
+          ],
+          "gold_doc_id": "doc44178",
+          "total_ms": 628.8919999997233
+        },
+        {
+          "question": "region of antarctica where march of the penguins filmed",
+          "answer": "Adélie Land",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Dumont d'Urville in Adélie Land",
+            "Dumont d'Urville Station",
+            "Adélie Land"
+          ],
+          "gold_doc_id": "doc47180",
+          "total_ms": 740.1821999997082
+        },
+        {
+          "question": "who did america declare war on in ww1",
+          "answer": "Austria-Hungary",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Austria-Hungary"
+          ],
+          "gold_doc_id": "doc15455",
+          "total_ms": 583.4065000003648
+        },
+        {
+          "question": "who painted the ceiling of the florence cathedral",
+          "answer": "Giorgio Vasari and Federico Zuccari.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Giorgio Vasari",
+            "Federico Zuccari",
+            "Giorgio Vasari and Federico Zuccari"
+          ],
+          "gold_doc_id": "doc59696",
+          "total_ms": 842.2896000001856
+        },
+        {
+          "question": "who did johnny manziel play college football for",
+          "answer": "Texas A&M Aggies",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Texas A&M",
+            "Texas A&M University",
+            "Texas A&M Aggies"
+          ],
+          "gold_doc_id": "doc28475",
+          "total_ms": 845.8958000001076
+        },
+        {
+          "question": "where did the battle of corinth take place",
+          "answer": "Corinth, Mississippi.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "in Corinth, Mississippi",
+            "Corinth, Mississippi"
+          ],
+          "gold_doc_id": "doc10222",
+          "total_ms": 689.2880999998852
+        },
+        {
+          "question": "why does cooling water run through the condenser",
+          "answer": "To condense steam.",
+          "em": 0.0,
+          "f1": 0.8,
+          "ground_truths": [
+            "condense the steam"
+          ],
+          "gold_doc_id": "doc90702",
+          "total_ms": 606.2392999997428
+        },
+        {
+          "question": "what is the purpose of a jake brake",
+          "answer": "To slow the vehicle.",
+          "em": 0.0,
+          "f1": 0.4,
+          "ground_truths": [
+            "slowing the vehicle"
+          ],
+          "gold_doc_id": "doc9603",
+          "total_ms": 781.2036000000262
+        },
+        {
+          "question": "who was the aztec ruler when the spanish arrived",
+          "answer": "Moctezuma II",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Moctezuma II",
+            "emperor Cuauhtemoc"
+          ],
+          "gold_doc_id": "doc44660",
+          "total_ms": 563.7303000003158
+        },
+        {
+          "question": "what's the average lifespan of a basset hound",
+          "answer": "10.8 years",
+          "em": 0.0,
+          "f1": 0.5,
+          "ground_truths": [
+            "Median 10–12 years",
+            "10–12 years"
+          ],
+          "gold_doc_id": "doc96633",
+          "total_ms": 553.9469999998801
+        },
+        {
+          "question": "how many terms can a mayor serve in texas",
+          "answer": "Two consecutive terms.",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "two four-year terms"
+          ],
+          "gold_doc_id": "doc10079",
+          "total_ms": 895.8226000004288
+        },
+        {
+          "question": "mention the chemical change that proinsulin undergo to be able to act as mature insulin",
+          "answer": "Cleavage of C-peptide.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "post translational modification"
+          ],
+          "gold_doc_id": "doc74636",
+          "total_ms": 684.1008000001239
+        },
+        {
+          "question": "the witch and the hundred knight 2 us release",
+          "answer": "March 2018",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "March 27, 2018",
+            "March 2018"
+          ],
+          "gold_doc_id": "doc65860",
+          "total_ms": 573.7350999997943
+        },
+        {
+          "question": "who discovered the atom and in what year",
+          "answer": "John Dalton, early 1800s.",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "early 1800s",
+            "John Dalton"
+          ],
+          "gold_doc_id": "doc78048",
+          "total_ms": 720.6777000001239
+        },
+        {
+          "question": "who was the original host of what's my line",
+          "answer": "John Daly",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "John Daly"
+          ],
+          "gold_doc_id": "doc5295",
+          "total_ms": 635.6526999998096
+        },
+        {
+          "question": "when was the suite life of zack and cody made",
+          "answer": "2005",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "March 18, 2005",
+            "September 1, 2008",
+            "2005"
+          ],
+          "gold_doc_id": "doc46221",
+          "total_ms": 544.6117999999842
+        },
+        {
+          "question": "who gets first pick of fa cup games",
+          "answer": "BBC",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "BBC",
+            "the BBC"
+          ],
+          "gold_doc_id": "doc93814",
+          "total_ms": 572.9852999998002
+        },
+        {
+          "question": "who did dwight howard play for last year",
+          "answer": "Charlotte Hornets",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Atlanta Hawks",
+            "Charlotte Hornets"
+          ],
+          "gold_doc_id": "doc30785",
+          "total_ms": 648.3903000003011
+        },
+        {
+          "question": "who does the voice of nelson on simpsons",
+          "answer": "Nancy Cartwright",
+          "em": 0.0,
+          "f1": 0.8,
+          "ground_truths": [
+            "Nancy Jean Cartwright"
+          ],
+          "gold_doc_id": "doc104324",
+          "total_ms": 591.2035000001197
+        },
+        {
+          "question": "another name for the torso is the blank region of the body",
+          "answer": "trunk",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "trunk"
+          ],
+          "gold_doc_id": "doc64312",
+          "total_ms": 554.237600000306
+        },
+        {
+          "question": "when did the word of wisdom become mandatory",
+          "answer": "February 1834",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "February 1834"
+          ],
+          "gold_doc_id": "doc110911",
+          "total_ms": 612.7275999997437
+        },
+        {
+          "question": "when is the running of the bulls held in spain",
+          "answer": "7–14 July",
+          "em": 0.0,
+          "f1": 0.5,
+          "ground_truths": [
+            "6–14 July"
+          ],
+          "gold_doc_id": "doc39565",
+          "total_ms": 547.6050000002033
+        },
+        {
+          "question": "when did the nba start playing zone defense",
+          "answer": "2001–2002 season",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "2002",
+            "the 2001–2002 season"
+          ],
+          "gold_doc_id": "doc110464",
+          "total_ms": 558.8503000003584
+        },
+        {
+          "question": "where does the pulmonary trunk receive blood from",
+          "answer": "Right side of the heart.",
+          "em": 0.0,
+          "f1": 0.4,
+          "ground_truths": [
+            "the right ventricle",
+            "from the heart",
+            "the heart"
+          ],
+          "gold_doc_id": "doc41344",
+          "total_ms": 613.9023999999154
+        },
+        {
+          "question": "who scored the most points in a game nba history",
+          "answer": "Wilt Chamberlain",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Wilt Chamberlain"
+          ],
+          "gold_doc_id": "doc23018",
+          "total_ms": 639.3444000000272
+        },
+        {
+          "question": "what is the meaning of the name comanche",
+          "answer": "Enemy",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "enemy"
+          ],
+          "gold_doc_id": "doc824",
+          "total_ms": 546.3909000000058
+        },
+        {
+          "question": "who won an oscar for schindler's list",
+          "answer": "Steven Spielberg",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Steven Zaillian",
+            "Michael Kahn",
+            "Steven Spielberg",
+            "Janusz Kamiński",
+            "John Williams",
+            "Ewa Braun",
+            "Gerald R. Molen",
+            "Branko Lustig",
+            "Allan Starski"
+          ],
+          "gold_doc_id": "doc87895",
+          "total_ms": 623.1148000001667
+        },
+        {
+          "question": "the duluth model is an intervention program that emphasizes",
+          "answer": "Power and control.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "re-education"
+          ],
+          "gold_doc_id": "doc104417",
+          "total_ms": 614.009299999907
+        },
+        {
+          "question": "who sings the rap in baby by justin bieber",
+          "answer": "Ludacris",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Ludacris"
+          ],
+          "gold_doc_id": "doc86497",
+          "total_ms": 692.6773000000139
+        },
+        {
+          "question": "how many books are in the one piece series",
+          "answer": "83 volumes",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "83",
+            "more than 80"
+          ],
+          "gold_doc_id": "doc35438",
+          "total_ms": 690.2851999998347
+        },
+        {
+          "question": "when did sweet caroline start at red sox games",
+          "answer": "1997",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "1997",
+            "at least 1997"
+          ],
+          "gold_doc_id": "doc86800",
+          "total_ms": 640.275599999768
+        },
+        {
+          "question": "what was the lowest barometric pressure for hurricane irma",
+          "answer": "914 mbar",
+          "em": 0.0,
+          "f1": 0.8,
+          "ground_truths": [
+            "914 mbar (hPa)"
+          ],
+          "gold_doc_id": "doc90691",
+          "total_ms": 1065.1128000004064
+        },
+        {
+          "question": "who performed the halftime show at super bowl 51",
+          "answer": "Lady Gaga",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Lady Gaga"
+          ],
+          "gold_doc_id": "doc58920",
+          "total_ms": 783.8397999998961
+        },
+        {
+          "question": "where was because i could not stop for death published",
+          "answer": "Poems: Series 1",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "1890",
+            "Poems: Series 1"
+          ],
+          "gold_doc_id": "doc115338",
+          "total_ms": 747.4609999999302
+        },
+        {
+          "question": "who was the buccaneers qb when they won the superbowl",
+          "answer": "Brad Johnson",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Brad Johnson"
+          ],
+          "gold_doc_id": "doc59861",
+          "total_ms": 615.1756999997815
+        },
+        {
+          "question": "who played alex cross in along came a spider",
+          "answer": "Morgan Freeman",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Morgan Freeman"
+          ],
+          "gold_doc_id": "doc81845",
+          "total_ms": 541.4761000001818
+        },
+        {
+          "question": "authorities involved in formulating accounting standard in india",
+          "answer": "Accounting Standards Board (ASB) and Institute of Chartered Accountants of India (ICAI).",
+          "em": 0.0,
+          "f1": 0.4,
+          "ground_truths": [
+            "government department",
+            "FICCI",
+            "other professional bodies",
+            "ASSOCHAM",
+            "CII",
+            "Accounting Standards Board",
+            "ICAI",
+            "academicians"
+          ],
+          "gold_doc_id": "doc114950",
+          "total_ms": 673.7677000000986
+        },
+        {
+          "question": "when did the first movie of harry potter come out",
+          "answer": "2001",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "16 November 2001",
+            "2001"
+          ],
+          "gold_doc_id": "doc91536",
+          "total_ms": 601.2019999998302
+        },
+        {
+          "question": "when did the prr first begin its passenger service between pittsburgh and philadelphia",
+          "answer": "1854",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "by 1854",
+            "1854"
+          ],
+          "gold_doc_id": "doc4644",
+          "total_ms": 633.1383000001551
+        },
+        {
+          "question": "who is tinker air force base named after",
+          "answer": "Major General Clarence L. Tinker",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Major General Clarence L. Tinker"
+          ],
+          "gold_doc_id": "doc86242",
+          "total_ms": 611.6225999999187
+        },
+        {
+          "question": "who plays poppy in the beat goes on",
+          "answer": "Amanda Leighton",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Amanda Leighton"
+          ],
+          "gold_doc_id": "doc96520",
+          "total_ms": 941.0416999999143
+        },
+        {
+          "question": "when did response to state of the union start",
+          "answer": "1966",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "in 1966",
+            "1966"
+          ],
+          "gold_doc_id": "doc106545",
+          "total_ms": 516.5216000000328
+        },
+        {
+          "question": "what are the names of the hunger games",
+          "answer": "The Hunger Games, The Hunger Games: Catching Fire, The Hunger Games: Mockingjay – Part 1, The Hunger Games: Mockingjay – Part 2.",
+          "em": 0.0,
+          "f1": 0.19999999999999998,
+          "ground_truths": [
+            "The Hunger Games"
+          ],
+          "gold_doc_id": "doc17523",
+          "total_ms": 770.8473000002414
+        },
+        {
+          "question": "where is the inscription on the statue of liberty",
+          "answer": "Inside the pedestal's lower level.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "The New Colossus"
+          ],
+          "gold_doc_id": "doc30643",
+          "total_ms": 631.4320000001317
+        },
+        {
+          "question": "who is the young man in hawthorne's my kinsman major molineux",
+          "answer": "Robin",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Robin",
+            "Robin, a youth"
+          ],
+          "gold_doc_id": "doc88804",
+          "total_ms": 546.5291999998954
+        },
+        {
+          "question": "how did leo dalton die in silent witness",
+          "answer": "Explosion.",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "in an explosion"
+          ],
+          "gold_doc_id": "doc46102",
+          "total_ms": 703.0362000000423
+        },
+        {
+          "question": "when does thomas rhett's new album come out",
+          "answer": "September 8, 2017",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "September 8, 2017"
+          ],
+          "gold_doc_id": "doc97656",
+          "total_ms": 583.792099999755
+        },
+        {
+          "question": "what is the central idea of the poem the rime of ancient mariner",
+          "answer": "Violation of nature and its psychological effects.",
+          "em": 0.0,
+          "f1": 0.6,
+          "ground_truths": [
+            "a violation of nature"
+          ],
+          "gold_doc_id": "doc15000",
+          "total_ms": 643.8522999997076
+        },
+        {
+          "question": "when was south african youth day first celebrated",
+          "answer": "16 June 1976",
+          "em": 0.0,
+          "f1": 0.8,
+          "ground_truths": [
+            "1976",
+            "June 16"
+          ],
+          "gold_doc_id": "doc41378",
+          "total_ms": 629.6197000001484
+        },
+        {
+          "question": "when was child benefit paid for the first child",
+          "answer": "1975",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "1975"
+          ],
+          "gold_doc_id": "doc71625",
+          "total_ms": 517.888899999889
+        },
+        {
+          "question": "who is the lead singer of depeche mode",
+          "answer": "David Gahan",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "David Gahan"
+          ],
+          "gold_doc_id": "doc108253",
+          "total_ms": 545.6245000000308
+        },
+        {
+          "question": "which animal is the carrier of the h1n1 virus",
+          "answer": "Pigs",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Pig",
+            "pigs"
+          ],
+          "gold_doc_id": "doc67059",
+          "total_ms": 625.3943999995499
+        },
+        {
+          "question": "architectural elements forming rib vaults eg wells cathedral",
+          "answer": "Barrel vaults.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "an armature of piped masonry",
+            "barrel vaults",
+            "two to three barrel vaults"
+          ],
+          "gold_doc_id": "doc106209",
+          "total_ms": 861.4601999997831
+        },
+        {
+          "question": "where does the last name baca come from",
+          "answer": "Vaca",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "New Mexico"
+          ],
+          "gold_doc_id": "doc96599",
+          "total_ms": 539.1597000002548
+        },
+        {
+          "question": "where was thomas and the magic railroad filmed",
+          "answer": "Strasburg Rail Road, Toronto, Isle of Man.",
+          "em": 0.0,
+          "f1": 0.6,
+          "ground_truths": [
+            "the Isle of Man",
+            "Isle of Man",
+            "Toronto, Ontario, Canada"
+          ],
+          "gold_doc_id": "doc107055",
+          "total_ms": 637.3951000000488
+        },
+        {
+          "question": "the rule of the three rightly guided caliphs was called",
+          "answer": "Rashidun Caliphate",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "Rashidun",
+            "the Rashidun",
+            "The Rashidun Caliphs"
+          ],
+          "gold_doc_id": "doc105029",
+          "total_ms": 742.634299999736
+        },
+        {
+          "question": "created propaganda to support the war effort & encourage the sale of war bonds",
+          "answer": "Government",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "the government"
+          ],
+          "gold_doc_id": "doc25371",
+          "total_ms": 530.0357999999505
+        },
+        {
+          "question": "who is dylan's father in bates motel",
+          "answer": "Caleb.",
+          "em": 0.0,
+          "f1": 0.5,
+          "ground_truths": [
+            "Norma's brother, Caleb"
+          ],
+          "gold_doc_id": "doc23087",
+          "total_ms": 861.0603000001902
+        },
+        {
+          "question": "when did lord howe island became a world heritage site",
+          "answer": "1982",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "in 1982",
+            "1982"
+          ],
+          "gold_doc_id": "doc88108",
+          "total_ms": 670.2456000002712
+        },
+        {
+          "question": "when was harry potter and the philosophers stone published",
+          "answer": "1997",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "in 1997",
+            "1997"
+          ],
+          "gold_doc_id": "doc69138",
+          "total_ms": 768.4908000001087
+        },
+        {
+          "question": "who destroyed the first temple and exiled the two tribes of judah to babylon",
+          "answer": "Nebuchadnezzar.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Nebuchadnezzar"
+          ],
+          "gold_doc_id": "doc71583",
+          "total_ms": 589.6450999998706
+        },
+        {
+          "question": "who is the actor that plays sneaky pete",
+          "answer": "Giovanni Ribisi",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Giovanni Ribisi"
+          ],
+          "gold_doc_id": "doc73719",
+          "total_ms": 784.3544000002112
+        },
+        {
+          "question": "who sang smoke gets in your eyes first",
+          "answer": "Tamara Drasin",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Gertrude Niesen",
+            "Tamara Drasin"
+          ],
+          "gold_doc_id": "doc26672",
+          "total_ms": 525.1488000003519
+        },
+        {
+          "question": "which president supported the creation of the environmental protection agency (epa)",
+          "answer": "Richard Nixon",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Richard Nixon",
+            "President Richard Nixon"
+          ],
+          "gold_doc_id": "doc31692",
+          "total_ms": 528.8961999999628
+        },
+        {
+          "question": "where does the phrase dressed to the nines",
+          "answer": "Scotland",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "Scots in origin"
+          ],
+          "gold_doc_id": "doc19901",
+          "total_ms": 654.3434000000161
+        },
+        {
+          "question": "when was the r10+20 summit in rio de janeiro held",
+          "answer": "June 13 to 22, 2012",
+          "em": 0.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "June 2012",
+            "13 to 22 June 2012"
+          ],
+          "gold_doc_id": "doc68279",
+          "total_ms": 638.0595999999059
+        },
+        {
+          "question": "where does the coral sea meet the pacific ocean",
+          "answer": "Northeast coast of Australia.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "in the east",
+            "South Pacific"
+          ],
+          "gold_doc_id": "doc31535",
+          "total_ms": 665.872500000205
+        },
+        {
+          "question": "when did hollywood become the centre of the film industry",
+          "answer": "By 1912.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "1912",
+            "By 1912"
+          ],
+          "gold_doc_id": "doc6026",
+          "total_ms": 677.1757999999863
+        },
+        {
+          "question": "who was assassinated during a visit to sarajevo in bosnia",
+          "answer": "Archduke Franz Ferdinand.",
+          "em": 0.0,
+          "f1": 0.7499999999999999,
+          "ground_truths": [
+            "Archduke Franz Ferdinand of Austria"
+          ],
+          "gold_doc_id": "doc97700",
+          "total_ms": 730.86289999992
+        },
+        {
+          "question": "what is the main industry in the canadian shield",
+          "answer": "Mining",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "mining"
+          ],
+          "gold_doc_id": "doc13860",
+          "total_ms": 523.6377999999604
+        },
+        {
+          "question": "where is the country music hall of fame located",
+          "answer": "Nashville, Tennessee",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Nashville, Tennessee"
+          ],
+          "gold_doc_id": "doc57207",
+          "total_ms": 538.9475000001767
+        },
+        {
+          "question": "what does the msc in msc cruises stand for",
+          "answer": "Mediterranean Shipping Company",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Mediterranean Shipping Company S.A.",
+            "Mediterranean Shipping Company"
+          ],
+          "gold_doc_id": "doc108205",
+          "total_ms": 561.5305999999691
+        },
+        {
+          "question": "who played jennifer in back to the future",
+          "answer": "Claudia Wells",
+          "em": 0.0,
+          "f1": 0.8,
+          "ground_truths": [
+            "Claudia Grace Wells"
+          ],
+          "gold_doc_id": "doc30158",
+          "total_ms": 674.4689000001927
+        },
+        {
+          "question": "where did the idea of a unicorn come from",
+          "answer": "Accounts of natural history.",
+          "em": 0.0,
+          "f1": 0.6666666666666665,
+          "ground_truths": [
+            "Greek writers of natural history"
+          ],
+          "gold_doc_id": "doc38533",
+          "total_ms": 675.9726999998747
+        },
+        {
+          "question": "who sings two pints of lager and a packet of crisps",
+          "answer": "Splodgenessabounds",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Christian Henson",
+            "Splodgenessabounds"
+          ],
+          "gold_doc_id": "doc2479",
+          "total_ms": 699.0305999997872
+        },
+        {
+          "question": "most home runs by 2 teammates in a season",
+          "answer": "115",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "115",
+            "a combined 115 home runs",
+            "Roger Maris",
+            "Mickey Mantle"
+          ],
+          "gold_doc_id": "doc91417",
+          "total_ms": 699.2444000002251
+        },
+        {
+          "question": "who formed and first came to the colony of maryland",
+          "answer": "English settlers",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "the English"
+          ],
+          "gold_doc_id": "doc95733",
+          "total_ms": 696.4242999997623
+        },
+        {
+          "question": "who introduced the first chrismas tree to the uk",
+          "answer": "Charlotte of Mecklenburg-Strelitz",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Charlotte of Mecklenburg-Strelitz"
+          ],
+          "gold_doc_id": "doc40236",
+          "total_ms": 611.6218999995908
+        },
+        {
+          "question": "who represents the insured in the investigation of a claim",
+          "answer": "Claims adjuster.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Public adjusters",
+            "Claims adjuster"
+          ],
+          "gold_doc_id": "doc83124",
+          "total_ms": 554.7541999999339
+        },
+        {
+          "question": "how much is a 72 oz steak at the big texan",
+          "answer": "$72",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "$72"
+          ],
+          "gold_doc_id": "doc85013",
+          "total_ms": 808.6506999998164
+        },
+        {
+          "question": "who were the judges on dancing on ice 2014",
+          "answer": "Robin Cousins, Jason Gardiner, Karen Barber, Ashley Roberts.",
+          "em": 0.0,
+          "f1": 0.4,
+          "ground_truths": [
+            "Jason Gardiner",
+            "Ashley Roberts",
+            "Robin Cousins",
+            "Karen Barber"
+          ],
+          "gold_doc_id": "doc21533",
+          "total_ms": 687.480599999617
+        },
+        {
+          "question": "when did the lion king start on broadway",
+          "answer": "October 15, 1997",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Broadway",
+            "October 15, 1997",
+            "July 8, 1997",
+            "November 13, 1997"
+          ],
+          "gold_doc_id": "doc50664",
+          "total_ms": 580.6838000003154
+        },
+        {
+          "question": "when does jo come in grey's anatomy",
+          "answer": "Season 9",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "season 9",
+            "2012",
+            "July 2012"
+          ],
+          "gold_doc_id": "doc20344",
+          "total_ms": 1045.969199999945
+        },
+        {
+          "question": "who is edmund on days of our lives",
+          "answer": "Susan's boyfriend.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "Adam Caine"
+          ],
+          "gold_doc_id": "doc1010",
+          "total_ms": 539.7973999997703
+        },
+        {
+          "question": "where did the crown of thorns starfish come from",
+          "answer": "Indo-Pacific.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Indo-Pacific"
+          ],
+          "gold_doc_id": "doc51556",
+          "total_ms": 542.6674000000276
+        },
+        {
+          "question": "who did the voiceover in michael jackson's thriller",
+          "answer": "Vincent Price",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Vincent Price",
+            "actor Vincent Price"
+          ],
+          "gold_doc_id": "doc108758",
+          "total_ms": 1676.9987000002402
+        },
+        {
+          "question": "where is the suez canal located on a map",
+          "answer": "Egypt",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Egypt"
+          ],
+          "gold_doc_id": "doc16973",
+          "total_ms": 589.5669000001362
+        },
+        {
+          "question": "when does the next apollo book come out",
+          "answer": "May 1, 2018.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "May 1, 2018"
+          ],
+          "gold_doc_id": "doc50829",
+          "total_ms": 658.1938000003902
+        },
+        {
+          "question": "what is cain and abel software used for",
+          "answer": "Password recovery.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "password recovery"
+          ],
+          "gold_doc_id": "doc30155",
+          "total_ms": 813.1676000002699
+        },
+        {
+          "question": "what episode of pll does jenna get her sight back",
+          "answer": "Season 2, Episode 25.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "If These Dolls Could Talk",
+            "Blood is the New Black"
+          ],
+          "gold_doc_id": "doc13731",
+          "total_ms": 598.3782000002975
+        },
+        {
+          "question": "what is the meaning of lord shiva lingam",
+          "answer": "Symbol of Lord Shiva.",
+          "em": 0.0,
+          "f1": 0.5,
+          "ground_truths": [
+            "reminds of the Omnipotent Lord"
+          ],
+          "gold_doc_id": "doc16678",
+          "total_ms": 569.3360000000212
+        },
+        {
+          "question": "how many players on the line of scrimmage in american football",
+          "answer": "At least seven.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "at least seven players",
+            "at least seven",
+            "seven"
+          ],
+          "gold_doc_id": "doc42023",
+          "total_ms": 744.1281999999774
+        },
+        {
+          "question": "what is the setting of a dolls house",
+          "answer": "Norwegian town, circa 1879.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "a Norwegian town circa 1879",
+            "a Norwegian town"
+          ],
+          "gold_doc_id": "doc84341",
+          "total_ms": 822.853699999996
+        },
+        {
+          "question": "what are the active materials of a lead acid battery",
+          "answer": "",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "Lead",
+            "sulfuric acid",
+            "Lead and lead dioxide",
+            "lead dioxide"
+          ],
+          "gold_doc_id": "doc99625",
+          "total_ms": 581.1364999999569
+        },
+        {
+          "question": "yo la tengo theres a riot going on release date",
+          "answer": "March 16, 2018",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "March 16, 2018"
+          ],
+          "gold_doc_id": "doc82930",
+          "total_ms": 564.578800000163
+        },
+        {
+          "question": "how many strong verbs are there in german",
+          "answer": "More than 200.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "more than 200",
+            "more than 200 strong"
+          ],
+          "gold_doc_id": "doc60640",
+          "total_ms": 648.9239000002271
+        },
+        {
+          "question": "when was the first nuclear power plant opened",
+          "answer": "1956",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "December 20, 1951",
+            "June 27, 1954",
+            "On June 27, 1954",
+            "the USSR",
+            "December 2, 1942"
+          ],
+          "gold_doc_id": "doc83477",
+          "total_ms": 878.8411000000451
+        },
+        {
+          "question": "all the motor neurons that control the skeletal muscles are",
+          "answer": "Lower motor neurons.",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "efferent nerves",
+            "Somatic motor neurons",
+            "Somatic"
+          ],
+          "gold_doc_id": "doc56845",
+          "total_ms": 534.7459999998136
+        },
+        {
+          "question": "product-market fit means being in a good market with a product that can satisfy that market",
+          "answer": "True",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "Mark Andreessen"
+          ],
+          "gold_doc_id": "doc5423",
+          "total_ms": 631.0771999997087
+        },
+        {
+          "question": "the chinese dragons are protectors of how many seas diggy",
+          "answer": "Four seas.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Four Seas",
+            "Four"
+          ],
+          "gold_doc_id": "doc68016",
+          "total_ms": 560.5099999997947
+        },
+        {
+          "question": "what was the real name of saudi arabia",
+          "answer": "al-Mamlakah al-ʻArabīyah as-Suʻūdīyah",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "the Saudi Arab kingdom"
+          ],
+          "gold_doc_id": "doc100429",
+          "total_ms": 734.2711000001145
+        },
+        {
+          "question": "how many champions league trophies does arsenal have",
+          "answer": "None.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "13"
+          ],
+          "gold_doc_id": "doc111300",
+          "total_ms": 607.1133000000373
+        },
+        {
+          "question": "who did the central powers defeat on the eastern front before concentrating back on france",
+          "answer": "Russian army",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "the Russian army"
+          ],
+          "gold_doc_id": "doc60052",
+          "total_ms": 575.3596999998081
+        },
+        {
+          "question": "who is the actor who plays king joffrey",
+          "answer": "Jack Gleeson",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Jack Gleeson"
+          ],
+          "gold_doc_id": "doc50477",
+          "total_ms": 790.4607000000397
+        },
+        {
+          "question": "where does the term jack mormon come from",
+          "answer": "Jackson County, Missouri.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Jackson County, Missouri"
+          ],
+          "gold_doc_id": "doc43460",
+          "total_ms": 607.2675999998864
+        },
+        {
+          "question": "who drives the number 95 car in nascar",
+          "answer": "Michael McDowell",
+          "em": 0.0,
+          "f1": 0.8,
+          "ground_truths": [
+            "Michael Christopher McDowell"
+          ],
+          "gold_doc_id": "doc71032",
+          "total_ms": 524.158400000033
+        },
+        {
+          "question": "who played shmuel in the boy in the striped pyjamas",
+          "answer": "Jack Scanlon",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Jack Scanlon"
+          ],
+          "gold_doc_id": "doc34360",
+          "total_ms": 732.4140999999145
+        },
+        {
+          "question": "what album is sacrifice by elton john on",
+          "answer": "Sleeping with the Past",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Sleeping with the Past.",
+            "Sleeping with the Past"
+          ],
+          "gold_doc_id": "doc56421",
+          "total_ms": 638.0304999997861
+        },
+        {
+          "question": "what is the largest bill in american money",
+          "answer": "$100",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "$100"
+          ],
+          "gold_doc_id": "doc57962",
+          "total_ms": 522.6161999999022
+        },
+        {
+          "question": "who killed missy in a bend in the road",
+          "answer": "Brian.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Brian",
+            "Sarah's brother, Brian"
+          ],
+          "gold_doc_id": "doc99135",
+          "total_ms": 629.5512000001509
+        },
+        {
+          "question": "which is the default file extension for an audio file in windows media player",
+          "answer": "WMA",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "Windows Playlist (WPL)"
+          ],
+          "gold_doc_id": "doc70752",
+          "total_ms": 679.8605999997562
+        },
+        {
+          "question": "what are the roles of international monetary fund",
+          "answer": "Global monetary cooperation, financial stability, international trade facilitation, employment promotion, economic growth, poverty reduction.",
+          "em": 0.0,
+          "f1": 0.3333333333333333,
+          "ground_truths": [
+            "foster global monetary cooperation",
+            "secure financial stability",
+            "to foster global monetary cooperation",
+            "reduce poverty around the world",
+            "facilitate international trade"
+          ],
+          "gold_doc_id": "doc72616",
+          "total_ms": 858.7793000001511
+        },
+        {
+          "question": "where did the allies go after north africa",
+          "answer": "Italy",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Italy",
+            "the Italian Campaign"
+          ],
+          "gold_doc_id": "doc9633",
+          "total_ms": 625.7454000001417
+        },
+        {
+          "question": "where does a roadrunner live in the desert",
+          "answer": "Arid lowland or mountainous shrubland.",
+          "em": 0.0,
+          "f1": 0.5714285714285715,
+          "ground_truths": [
+            "mountainous shrubland",
+            "arid lowland"
+          ],
+          "gold_doc_id": "doc92430",
+          "total_ms": 578.2260000000861
+        },
+        {
+          "question": "who is the president of usa right now",
+          "answer": "Donald Trump",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Donald Trump"
+          ],
+          "gold_doc_id": "doc53646",
+          "total_ms": 551.8555999997261
+        },
+        {
+          "question": "who is given credit for the gnu initiative",
+          "answer": "Richard Stallman",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Richard Stallman"
+          ],
+          "gold_doc_id": "doc28243",
+          "total_ms": 920.5319000002419
+        },
+        {
+          "question": "china in chinese is called zhongguo which means",
+          "answer": "\"Central state\"",
+          "em": 0.0,
+          "f1": 0.5,
+          "ground_truths": [
+            "Central States"
+          ],
+          "gold_doc_id": "doc41567",
+          "total_ms": 574.888699999974
+        },
+        {
+          "question": "where is gall bladder situated in human body",
+          "answer": "Beneath the liver.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "beneath the liver"
+          ],
+          "gold_doc_id": "doc53473",
+          "total_ms": 587.4878999998145
+        },
+        {
+          "question": "when did the age of new media began",
+          "answer": "1980s",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "the 1980s"
+          ],
+          "gold_doc_id": "doc112841",
+          "total_ms": 547.3611000002165
+        },
+        {
+          "question": "who is the king and queen of the netherlands",
+          "answer": "King Willem-Alexander and Queen Máxima.",
+          "em": 0.0,
+          "f1": 0.5714285714285715,
+          "ground_truths": [
+            "Queen Máxima of the Netherlands",
+            "King Willem-Alexander"
+          ],
+          "gold_doc_id": "doc72957",
+          "total_ms": 569.445000000087
+        },
+        {
+          "question": "where did this case of product tampering occur",
+          "answer": "Chicago",
+          "em": 0.0,
+          "f1": 0.5,
+          "ground_truths": [
+            "the Chicago metropolitan area"
+          ],
+          "gold_doc_id": "doc97401",
+          "total_ms": 651.3694999998734
+        },
+        {
+          "question": "what ethnic group celebrates its contribution to america in october",
+          "answer": "Filipino Americans",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Filipino Americans",
+            "Filipino American",
+            "Filipino"
+          ],
+          "gold_doc_id": "doc63998",
+          "total_ms": 689.3476999998711
+        },
+        {
+          "question": "how many characters are present in icd-10 codes",
+          "answer": "Seven characters.",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "7"
+          ],
+          "gold_doc_id": "doc36634",
+          "total_ms": 805.3844999999455
+        },
+        {
+          "question": "what is the meaning of the dragon boat festival",
+          "answer": "Commemoration of fealty and filial piety.",
+          "em": 0.0,
+          "f1": 0.7272727272727272,
+          "ground_truths": [
+            "commemorating fealty and filial piety"
+          ],
+          "gold_doc_id": "doc972",
+          "total_ms": 618.620600000213
+        },
+        {
+          "question": "who caused to build qutub minar in delhi",
+          "answer": "Qutab Ud-Din-Aibak",
+          "em": 0.0,
+          "f1": 0.0,
+          "ground_truths": [
+            "Iltutmish",
+            "Firoz Shah Tughlaq"
+          ],
+          "gold_doc_id": "doc115604",
+          "total_ms": 589.660399999957
+        },
+        {
+          "question": "how many seasons are there for lost girl",
+          "answer": "Five seasons.",
+          "em": 0.0,
+          "f1": 0.6666666666666666,
+          "ground_truths": [
+            "5",
+            "five"
+          ],
+          "gold_doc_id": "doc78188",
+          "total_ms": 635.7339999999567
+        },
+        {
+          "question": "where was the original flight of the phoenix filmed",
+          "answer": "Pilot Knob Mesa, California.",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "20th Century-Fox Studios",
+            "Buttercup Valley, Arizona",
+            "Pilot Knob Mesa, California"
+          ],
+          "gold_doc_id": "doc56687",
+          "total_ms": 688.9725000000908
+        },
+        {
+          "question": "who plays addison shepherd on grey's anatomy",
+          "answer": "Kathleen Erin Walsh",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Kathleen Erin Walsh"
+          ],
+          "gold_doc_id": "doc13925",
+          "total_ms": 557.0189000000028
+        },
+        {
+          "question": "what flag is red and has a gold star",
+          "answer": "Flag of Vietnam",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "flag of Vietnam",
+            "Vietnam",
+            "The flag of Vietnam"
+          ],
+          "gold_doc_id": "doc43951",
+          "total_ms": 600.0997999999527
+        },
+        {
+          "question": "what time do tam tams start in montreal",
+          "answer": "10:30am",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "around 10:30am",
+            "10:30am"
+          ],
+          "gold_doc_id": "doc100242",
+          "total_ms": 547.976600000311
+        },
+        {
+          "question": "hazels boyfriend in the fault in our stars",
+          "answer": "Augustus Waters",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Augustus Waters"
+          ],
+          "gold_doc_id": "doc70871",
+          "total_ms": 758.0295000002479
+        },
+        {
+          "question": "when does season 5 of ruby come out",
+          "answer": "October 14, 2017",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "October 14, 2017",
+            "October 14, 2017"
+          ],
+          "gold_doc_id": "doc7251",
+          "total_ms": 727.1058999999696
+        },
+        {
+          "question": "when did disney art of animation resort open",
+          "answer": "May 31, 2012",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "May 31, 2012"
+          ],
+          "gold_doc_id": "doc55908",
+          "total_ms": 647.7717000002485
+        },
+        {
+          "question": "who is the originator of the plan-do-check-act model of performance improvement",
+          "answer": "W. Edwards Deming",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "W. Edwards Deming"
+          ],
+          "gold_doc_id": "doc102220",
+          "total_ms": 580.4971999996269
+        },
+        {
+          "question": "who commissioned the first christmas card in 1943",
+          "answer": "Sir Henry Cole",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "Sir Henry Cole"
+          ],
+          "gold_doc_id": "doc64330",
+          "total_ms": 549.6199000003799
+        },
+        {
+          "question": "who was the top scorer in 2014 world cup",
+          "answer": "James Rodríguez",
+          "em": 1.0,
+          "f1": 1.0,
+          "ground_truths": [
+            "James Rodríguez"
+          ],
+          "gold_doc_id": "doc83363",
+          "total_ms": 633.4767999996984
+        }
+      ]
+    }
+  }
+}

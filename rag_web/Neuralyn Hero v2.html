@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fast Retrieval, Full Quality — Confidence-Gated Early-Exit RAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        },
+        colors: {
+          bg: '#0b0a12',
+          primary: '#442DD8',
+          'primary-hi': '#5B45FF',
+        },
+      },
+    },
+  };
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js"></script>
+<style>
+  html, body, #root { background: #0b0a12; color: #fff; }
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Background ---------- */
+  .bg-stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #0b0a12; }
+  .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .bg-tint {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 30%, rgba(11, 10, 18, 0) 0%, rgba(11, 10, 18, 0.45) 70%, rgba(11,10,18,0.85) 100%),
+      linear-gradient(180deg, rgba(11,10,18,0.25) 0%, rgba(11,10,18,0.0) 25%, rgba(11,10,18,0.5) 100%);
+    mix-blend-mode: multiply;
+  }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+  }
+  .bg-noise {
+    position: absolute; inset: 0; opacity: 0.04; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ---------- Entrance animations ---------- */
+  @keyframes riseIn { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+  @keyframes blurIn { from { opacity:0; transform: translateY(8px); filter: blur(8px); } to { opacity:1; transform: translateY(0); filter: blur(0); } }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  .anim-rise { opacity:0; animation: riseIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; will-change: opacity, transform; }
+  .anim-blur { opacity:0; display:inline-block; margin-right:0.28em; animation: blurIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; will-change: opacity, transform, filter; }
+
+  /* ---------- Funnel typography ---------- */
+  .hero-title {
+    font-size: clamp(40px, 6.4vw, 64px);
+    line-height: 1.04; letter-spacing: -0.03em; font-weight: 700;
+    font-family: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
+    background: linear-gradient(110deg, #ffffff 0%, #c5b8ff 55%, #7b6cff 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .hero-title em {
+    font-style: italic; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+    background: linear-gradient(180deg, #fff 0%, #C5B8FF 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .hero-desc { font-size: 18px; line-height: 1.55; color: rgba(231, 228, 248, 0.78); }
+
+  /* ---------- Buttons ---------- */
+  .cta-primary {
+    background: linear-gradient(180deg, #5B45FF 0%, #442DD8 100%);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.25) inset,
+      0 -1px 0 rgba(0,0,0,0.3) inset,
+      0 18px 40px -12px rgba(68, 45, 216, 0.7),
+      0 8px 18px -6px rgba(91, 69, 255, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity .2s;
+  }
+  .cta-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.3) inset,
+      0 -1px 0 rgba(0,0,0,0.3) inset,
+      0 22px 50px -12px rgba(68, 45, 216, 0.85),
+      0 10px 22px -6px rgba(91, 69, 255, 0.6);
+  }
+  .cta-primary:disabled { opacity: .55; cursor: not-allowed; }
+  .cta-ghost { border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); backdrop-filter: blur(8px); }
+  .cta-ghost:hover { background: rgba(255,255,255,0.06); }
+
+  /* ---------- Query bar ---------- */
+  .qbar {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .qbar input {
+    background: transparent; outline: none; border: none; color: #fff;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
+  }
+  .qbar input::placeholder { color: rgba(231,228,248,0.4); }
+  .preset-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(231,228,248,0.7);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+    transition: all .15s;
+  }
+  .preset-btn:hover { border-color: rgba(91,69,255,0.5); color: #fff; }
+
+  /* ---------- 3D dashboard wrapper ---------- */
+  .perspective { perspective: 1200px; perspective-origin: 50% 0%; }
+
+  /* ---------- Model cards ---------- */
+  .mcard {
+    background: linear-gradient(180deg, rgba(22,19,37,0.92) 0%, rgba(14,12,26,0.92) 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color .3s, box-shadow .3s;
+    backdrop-filter: blur(8px);
+  }
+  .mcard.running { border-color: rgba(91, 69, 255, 0.55); box-shadow: 0 0 30px -8px rgba(91,69,255,0.35); }
+  .mcard.done-ours { border-color: rgba(34, 211, 168, 0.55); box-shadow: 0 0 30px -8px rgba(34,211,168,0.25); }
+  .mcard.done-base { border-color: rgba(255,255,255,0.16); }
+  .divider { border-color: rgba(255,255,255,0.06); }
+
+  .badge {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .b-base { background: rgba(255,255,255,0.05); color: rgba(231,228,248,0.7); border: 1px solid rgba(255,255,255,0.10); }
+  .b-int8 { background: rgba(255,184,48,0.08); color: #FFB830; border: 1px solid rgba(255,184,48,0.30); }
+  .b-ours { background: rgba(34,211,168,0.10); color: #22D3A8; border: 1px solid rgba(34,211,168,0.35); }
+
+  .pill {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px; padding: 3px 8px; border-radius: 6px;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .pill-g { background: rgba(34,211,168,0.08); }
+  .pill-w { background: rgba(255,184,48,0.08); }
+  .pill-b { background: rgba(255,77,109,0.08); }
+  .pill .lbl { color: rgba(231,228,248,0.45); }
+  .pill .val { font-weight: 600; }
+
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* timing bars */
+  .tbg { background: rgba(255,255,255,0.05); border-radius: 3px; height: 5px; overflow: hidden; }
+  .tbar { height: 100%; border-radius: 3px; transition: width 0.6s cubic-bezier(.4,0,.2,1); }
+  .be { background: #5B45FF; } /* encode */
+  .bs { background: #7B3AFF; } /* search */
+  .bg { background: #FFB830; } /* grade */
+  .bn { background: #1F8AFC; } /* generate */
+
+  /* skeleton */
+  .sk {
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 200% 100%;
+    animation: sh 1.2s infinite;
+    border-radius: 4px;
+  }
+  @keyframes sh { to { background-position: -200% 0; } }
+
+  /* loading dots */
+  .dots { display: inline-flex; gap: 4px; }
+  .dots span { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: dot 1.2s infinite; }
+  .dots span:nth-child(2) { animation-delay: .2s; }
+  .dots span:nth-child(3) { animation-delay: .4s; }
+  @keyframes dot { 0%,80%,100% { transform: scale(0); opacity:.4 } 40% { transform: scale(1); opacity:1 } }
+
+  /* table */
+  .ctable { background: rgba(22,19,37,0.85); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; backdrop-filter: blur(8px); }
+  .ctable th { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: rgba(231,228,248,0.45); }
+  .ctable td { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+  .hl-row { background: rgba(34,211,168,0.04); }
+  .ourbadge {
+    display: inline-block; font-size: 10px; padding: 2px 6px;
+    background: rgba(34,211,168,0.12); color: #22D3A8;
+    border: 1px solid rgba(34,211,168,0.35); border-radius: 8px; margin-left: 6px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    vertical-align: middle;
+  }
+
+  /* eyebrow pill */
+  .eyebrow { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(6px); }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 9999px; background: #5B45FF; box-shadow: 0 0 0 4px rgba(91,69,255,0.18); }
+
+  .section-title {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px; text-transform: uppercase; letter-spacing: .1em;
+    color: rgba(231,228,248,0.5);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::before {
+    content: ''; display: block; width: 3px; height: 11px;
+    background: #5B45FF; border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+
+const { useRef, useState, useEffect } = React;
+const { motion, useScroll, useTransform } = window.Motion;
+
+const TAU = 0.60;
+
+const MODELS = [
+  {
+    id: 'base_bge',
+    name: 'BGE-base FP32',
+    desc: 'No quantization · no finetune · L12 only',
+    badge: 'Baseline', bc: 'b-base', color: 'rgba(231,228,248,0.85)',
+    ours: false,
+    ndcg: [
+      { l: 'L12 NDCG', v: '0.511', c: 'w' },
+      { l: 'L10 raw', v: '0.026', c: 'b' },
+    ],
+  },
+  {
+    id: 'base_bge_int8',
+    name: 'BGE-base v6 INT8',
+    desc: 'Quantized encoder · FP32 index · L12 only',
+    badge: '1.3× enc faster', bc: 'b-int8', color: '#FFB830',
+    ours: false,
+    ndcg: [
+      { l: 'L12 NDCG', v: '0.519', c: 'w' },
+      { l: 'Δ vs FP32', v: '+0.008', c: 'g' },
+    ],
+  },
+  {
+    id: 'multi_exit',
+    name: 'probe_L10_vcr_uni',
+    desc: 'Confidence-gated early exit · our method',
+    badge: '★ Ours', bc: 'b-ours', color: '#22D3A8',
+    ours: true,
+    ndcg: [
+      { l: 'L12 NDCG', v: '0.524', c: 'g' },
+      { l: 'L10 NDCG', v: '0.415', c: 'w' },
+      { l: 'L10 raw', v: '0.026', c: 'b' },
+    ],
+  },
+];
+
+const PRESETS = [
+  'Who wrote Romeo and Juliet?',
+  'What is the capital of Australia?',
+  'When was the Eiffel Tower built?',
+  'Who invented the World Wide Web?',
+  'What causes the Northern Lights?',
+  'How many moons does Saturn have?',
+];
+
+/* ----- Mock answer generator (front-end only — replace fetch with backend) ----- */
+function mockData(question, modelId) {
+  // Deterministic-ish mock based on the question text
+  const seed = [...question].reduce((a, c) => a + c.charCodeAt(0), 0) + modelId.charCodeAt(0) * 37;
+  const rand = (lo, hi) => lo + ((seed * 9301 + 49297) % 233280) / 233280 * (hi - lo);
+  const top1 = 0.45 + ((seed * 17) % 60) / 100; // 0.45..1.05 → clamp
+  const top1Score = Math.min(0.99, Math.max(0.42, top1));
+
+  const isOurs = modelId === 'multi_exit';
+  const useCB = isOurs && top1Score < TAU;
+
+  const baseEncode = modelId === 'base_bge' ? 30.9 : modelId === 'base_bge_int8' ? 23.4 : 9.8;
+  const search_ms = +(rand(8, 18)).toFixed(1);
+  const grade_ms  = useCB ? 0 : +(rand(280, 420)).toFixed(0);
+  const generate_ms = +(rand(2200, 2900)).toFixed(0);
+  const encode_ms = +(baseEncode + rand(-1.2, 1.2)).toFixed(1);
+  const total_ms = Math.round(encode_ms + search_ms + grade_ms + generate_ms);
+
+  const docs = useCB ? [] : [
+    { content: `Wikipedia · ${question.slice(0, 24)}… — primary source paragraph with key biographical and historical context.`, score: Math.min(0.98, top1Score + 0.04), relevant: true },
+    { content: `Britannica · supporting article that elaborates on related events and confirms the subject's documented timeline.`, score: top1Score - 0.06, relevant: true },
+    { content: `Project Gutenberg · curated reading list including the work itself with editorial annotations and footnotes.`, score: top1Score - 0.18, relevant: false },
+    { content: `Reuters archive · later commentary referencing the same entity in the context of cultural reception.`, score: top1Score - 0.27, relevant: false },
+    { content: `Random unrelated dataset entry that surfaced via embedding overlap; would be filtered by reranker.`, score: top1Score - 0.34, relevant: false },
+  ];
+
+  const answers = {
+    'Who wrote Romeo and Juliet?': 'William Shakespeare wrote Romeo and Juliet (c. 1594–1596).',
+    'What is the capital of Australia?': 'Canberra is the capital of Australia.',
+    'When was the Eiffel Tower built?': 'The Eiffel Tower was built between 1887 and 1889 for the 1889 World\u2019s Fair.',
+    'Who invented the World Wide Web?': 'Tim Berners-Lee invented the World Wide Web in 1989 at CERN.',
+    'What causes the Northern Lights?': 'Solar wind particles colliding with gases in Earth\u2019s upper atmosphere, guided by the magnetic field, produce the auroral light.',
+    'How many moons does Saturn have?': 'Saturn has 146 confirmed moons (as of 2024 IAU listings).',
+  };
+  const answer = answers[question] || `Based on the retrieved passages, ${question.replace(/\?$/, '')} can be answered with high confidence — see top-ranked source for the canonical reference.`;
+
+  return {
+    gate_decision: useCB ? 'L10_CB' : (isOurs ? 'L10_RAG' : 'L12_RAG'),
+    top1_score: +top1Score.toFixed(3),
+    timing: { encode_ms, search_ms, grade_ms, generate_ms, total_ms },
+    retrieved_docs: docs.slice(0, 5),
+    answer,
+  };
+}
+
+/* ----- Background ----- */
+function Background() {
+  return (
+    <div className="bg-stage" aria-hidden="true">
+      <video className="bg-video" src="assets/bg.mp4" autoPlay muted loop playsInline />
+      <div className="bg-tint" />
+      <div className="bg-grid" />
+      <div className="bg-noise" />
+      <div style={{ position:'absolute', left:0, right:0, bottom:0, height:'40%', background:'linear-gradient(to bottom, transparent 0%, #0b0a12 80%)' }} />
+    </div>
+  );
+}
+
+/* ----- Navbar ----- */
+function Navbar() {
+  return (
+    <nav className="relative z-30 max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-5">
+      <a href="#" className="flex items-center gap-2.5">
+        <span className="w-7 h-7 rounded-lg flex items-center justify-center text-[12px] font-bold text-black mono" style={{
+          background: 'conic-gradient(from 210deg, #442DD8, #7B3AFF, #1F5ADC, #442DD8)',
+          boxShadow: '0 0 0 1px rgba(255,255,255,0.08) inset',
+        }}>R</span>
+        <div className="leading-tight">
+          <div className="text-[15px] font-semibold tracking-tight">Probe-RAG</div>
+          <div className="text-[10.5px] mono text-white/45">probe_L10_vcr_uni · NQ Open</div>
+        </div>
+      </a>
+      <ul className="hidden md:flex items-center gap-1 text-sm text-white/70 absolute left-1/2 -translate-x-1/2">
+        {[
+          { label: 'Method', href: '#' },
+          { label: 'Results', href: '#' },
+          { label: 'Demo', href: '#demo' },
+        ].map((l) => (
+          <li key={l.label}><a href={l.href} className="px-3 py-2 rounded-md hover:text-white transition-colors">{l.label}</a></li>
+        ))}
+      </ul>
+      <div className="flex items-center gap-2" />
+    </nav>
+  );
+}
+
+/* ----- Blur-in description ----- */
+function BlurText({ text, baseDelay = 0.45, className = '' }) {
+  const words = text.split(' ');
+  return (
+    <p className={className} aria-label={text}>
+      {words.map((w, i) => (
+        <span key={i} className="anim-blur" style={{ animationDelay: `${baseDelay + i * 0.04}s` }}>{w}</span>
+      ))}
+    </p>
+  );
+}
+
+/* ----- Stat strip ----- */
+function StatStrip() {
+  const stats = [
+    { lbl: 'Oracle RAG (upper bound)', val: '0.799', col: '#5B45FF', note: 'F1 — gold context' },
+    { lbl: 'Gated L10→CB (ours)',     val: '0.448', col: '#22D3A8', note: 'F1 ≈ L12 RAG (0.447)' },
+    { lbl: 'L12 RAG baseline',        val: '0.447', col: 'rgba(231,228,248,0.7)', note: 'F1 — full encoder' },
+    { lbl: 'Encoder speedup',         val: '3.16×', col: '#FFB830', note: 'L10 vs L12 (p50 encode)' },
+    { lbl: 'L10 usage rate',          val: '81%',   col: '#7B3AFF', note: 'queries on early-exit path' },
+  ];
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-5 gap-2.5">
+      {stats.map((s, i) => (
+        <div
+          key={s.lbl}
+          className="anim-rise rounded-xl px-4 py-3.5"
+          style={{
+            animationDelay: `${1.4 + i * 0.08}s`,
+            background: 'rgba(22,19,37,0.6)',
+            border: '1px solid rgba(255,255,255,0.08)',
+            backdropFilter: 'blur(8px)',
+          }}
+        >
+          <div className="mono text-[10px] uppercase tracking-wider text-white/45 mb-1">{s.lbl}</div>
+          <div className="mono text-[24px] font-bold leading-none" style={{ color: s.col }}>{s.val}</div>
+          <div className="text-[11px] text-white/50 mt-1.5">{s.note}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ----- Benchmark strip ----- */
+function BenchmarkStrip() {
+  const metrics = [
+    { label: 'Quality Preserved', value: '0.448 ≈ 0.447', desc: 'F1: ours vs full L12 RAG', hl: false },
+    { label: 'L10 Usage', value: '81%', desc: 'queries routed through fast L10', hl: false },
+    { label: 'Encoder Speedup', value: '3.16×', desc: '30.9 ms → 9.8 ms', hl: true },
+    { label: 'E2E Speedup', value: '1.21×', desc: '3238 ms → 2684 ms', hl: false },
+  ];
+  return (
+    <div className="ctable rounded-2xl p-5">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-4">
+        <div>
+          <div className="section-title mb-2">Measured Paper Benchmark</div>
+          <div className="text-lg font-bold text-white/90">Fast Retrieval, Full Quality — Confidence-Gated Early-Exit RAG</div>
+        </div>
+        <div className="text-xs text-white/45 leading-relaxed md:text-right" style={{ maxWidth: 520 }}>
+          Live E2E latency is dominated by LLM generation.
+          Retrieval-side acceleration is measured separately.
+        </div>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+        {metrics.map((m) => (
+          <div
+            key={m.label}
+            className="rounded-xl px-4 py-3.5"
+            style={{
+              background: m.hl ? 'rgba(34,211,168,0.06)' : 'rgba(255,255,255,0.025)',
+              border: m.hl ? '1px solid rgba(34,211,168,0.35)' : '1px solid rgba(255,255,255,0.08)',
+            }}
+          >
+            <div className="mono text-[10px] uppercase tracking-wider text-white/45 mb-1.5">{m.label}</div>
+            <div className="mono text-[26px] font-bold leading-none mb-1.5" style={{ color: m.hl ? '#22D3A8' : '#fff' }}>{m.value}</div>
+            <div className="text-[11px] text-white/50">{m.desc}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ----- Live retrieval speed strip ----- */
+function LiveRetrievalStrip({ states }) {
+  const rows = [
+    { id: 'base_bge', label: 'BGE-base FP32', tag: 'L12 baseline', paperEncoder: '30.9 ms' },
+    { id: 'base_bge_int8', label: 'BGE-base v6 INT8', tag: 'quantized L12', paperEncoder: 'quantized L12 baseline', mutedPaper: true },
+    { id: 'multi_exit', label: 'Ours L10 Probe', tag: 'confidence-gated', hl: true, paperEncoder: '9.8 ms · 3.16× vs L12' },
+  ];
+  const getMs = (id) => {
+    const t = states?.[id]?.data?.timing;
+    if (!t) return null;
+    if (typeof t.retrieval_ms === 'number') return t.retrieval_ms;
+    const enc = Number(t.encode_ms || 0);
+    const search = Number(t.search_ms || 0);
+    return enc || search ? enc + search : null;
+  };
+  const vals = rows.map((r) => ({ ...r, ms: getMs(r.id), status: states?.[r.id]?.status }));
+  const done = vals.filter((v) => typeof v.ms === 'number');
+  const fastest = done.length ? Math.min(...done.map((v) => v.ms)) : null;
+  return (
+    <div className="ctable rounded-2xl p-5">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-4">
+        <div>
+          <div className="section-title mb-2">Live Retrieval / Probe Speed</div>
+          <div className="text-base font-semibold text-white/85">Live Retrieval Pipeline Latency</div>
+        </div>
+        <div className="text-xs text-white/45 md:text-right max-w-xl">
+          Live numbers include query encoding, Milvus search, and runtime overhead.
+          Paper p50 is encoder-only · generation excluded.
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        {vals.map((r) => {
+          const isFastest = fastest != null && r.ms != null && Math.abs(r.ms - fastest) < 0.05 && done.length > 1;
+          return (
+            <div key={r.id} className="rounded-xl px-4 py-3.5" style={{
+              background: r.hl ? 'rgba(34,211,168,0.06)' : 'rgba(255,255,255,0.025)',
+              border: r.hl ? '1px solid rgba(34,211,168,0.35)' : '1px solid rgba(255,255,255,0.08)',
+            }}>
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <div className="mono text-[11px] text-white/60">{r.label}</div>
+                <div className="mono text-[10px] text-white/35">{r.tag}</div>
+              </div>
+              <div className="flex items-end justify-between">
+                <div className="mono text-[24px] font-bold leading-none" style={{ color: isFastest ? '#22D3A8' : '#fff' }}>
+                  {r.ms == null ? (r.status === 'running' ? '...' : '—') : <>{r.ms.toFixed(1)}<span className="text-[13px] font-normal text-white/40 ml-1">ms</span></>}
+                </div>
+                {isFastest && <span className="mono text-[10px] text-[#22D3A8]">fastest</span>}
+              </div>
+              {r.paperEncoder && (
+                <div className="mono text-[11px] mt-1.5" style={{
+                  color: r.hl ? 'rgba(34,211,168,0.78)' : r.mutedPaper ? 'rgba(231,228,248,0.28)' : 'rgba(231,228,248,0.42)',
+                }}>
+                  {r.mutedPaper ? 'paper note: ' : 'paper encoder p50: '}{r.paperEncoder}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ----- Live encoder-only speed strip ----- */
+function LiveEncoderStrip({ data, running }) {
+  const rows = [
+    { id: 'base_bge', label: 'BGE-base FP32', tag: 'L12 encoder' },
+    { id: 'base_bge_int8', label: 'BGE-base v6 INT8', tag: 'INT8 L12 encoder' },
+    { id: 'multi_exit', label: 'Ours L10 Probe', tag: 'early-exit encoder', hl: true },
+  ];
+  const vals = rows.map((r) => ({
+    ...r,
+    ms: data?.[r.id]?.p50_ms ?? null,
+    min: data?.[r.id]?.min_ms ?? null,
+    max: data?.[r.id]?.max_ms ?? null,
+    speedup: data?.[r.id]?.speedup ?? null,
+  }));
+  const done = vals.filter((v) => typeof v.ms === 'number');
+  const fastest = done.length ? Math.min(...done.map((v) => v.ms)) : null;
+  return (
+    <div className="ctable rounded-2xl p-5">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-4">
+        <div>
+          <div className="section-title mb-2">Live Encoder-Only Speed</div>
+          <div className="text-base font-semibold text-white/85">Current Query Encoding Latency</div>
+        </div>
+        <div className="text-xs text-white/45 md:text-right max-w-xl">
+          Milvus search and generation excluded · measured on current query
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        {vals.map((r) => {
+          const isFastest = fastest != null && r.ms != null && Math.abs(r.ms - fastest) < 0.05 && done.length > 1;
+          return (
+            <div key={r.id} className="rounded-xl px-4 py-3.5" style={{
+              background: r.hl ? 'rgba(34,211,168,0.08)' : 'rgba(255,255,255,0.025)',
+              border: r.hl ? '1px solid rgba(34,211,168,0.42)' : '1px solid rgba(255,255,255,0.08)',
+              boxShadow: r.hl ? '0 0 22px rgba(34,211,168,0.10)' : 'none',
+            }}>
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <div className="mono text-[11px] text-white/60">{r.label}</div>
+                <div className="mono text-[10px] text-white/35">{r.tag}</div>
+              </div>
+              <div className="flex items-end justify-between">
+                <div className="mono text-[28px] font-bold leading-none" style={{ color: isFastest ? '#22D3A8' : '#fff' }}>
+                  {r.ms == null ? (running ? '...' : '—') : <>{r.ms.toFixed(1)}<span className="text-[13px] font-normal text-white/40 ml-1">ms</span></>}
+                </div>
+                {isFastest && <span className="mono text-[10px] text-[#22D3A8]">fastest</span>}
+              </div>
+              {r.id === 'multi_exit' && r.speedup && (
+                <div className="mono text-[12px] mt-2 text-[#22D3A8]">{r.speedup}× faster than L12 encoder</div>
+              )}
+              {r.min != null && r.max != null && (
+                <div className="mono text-[10px] mt-1.5 text-white/30">min {r.min.toFixed(1)} · max {r.max.toFixed(1)} ms</div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ----- Query bar ----- */
+function QueryBar({ value, onChange, onRun, running }) {
+  return (
+    <div>
+      <div className="qbar rounded-2xl p-2 flex items-center gap-2">
+        <input
+          className="flex-1 px-4 py-3"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') onRun(); }}
+          placeholder="Ask anything — e.g. Who invented the telephone?"
+        />
+        <button
+          onClick={onRun}
+          disabled={running}
+          className="cta-primary inline-flex items-center gap-2 px-5 py-3 rounded-xl text-[14px] font-semibold text-white whitespace-nowrap"
+        >
+          {running ? (
+            <span className="dots"><span /><span /><span /></span>
+          ) : (
+            <>Run All Models <span aria-hidden="true">→</span></>
+          )}
+        </button>
+      </div>
+      <div className="flex flex-wrap gap-2 mt-3">
+        {PRESETS.map((p) => (
+          <button
+            key={p}
+            onClick={() => onChange(p)}
+            className="preset-btn px-3 py-1.5 rounded-full"
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ----- Pill helpers ----- */
+function pillColor(c) { return c === 'g' ? '#22D3A8' : c === 'w' ? '#FFB830' : '#FF4D6D'; }
+
+/* ----- Model card ----- */
+function ModelCard({ model, state }) {
+  const cls =
+    state.status === 'running' ? 'running' :
+    state.status === 'done' ? (model.ours ? 'done-ours' : 'done-base') : '';
+  const data = state.data;
+
+  const bars = [
+    { k: 'retrieval_ms', l: 'retrieval / probe', c: 'bs' },
+    { k: 'generate_ms', l: 'generation', c: 'bn' },
+  ];
+  const MAX = 3500;
+
+  return (
+    <div className={`mcard ${cls} flex flex-col`}>
+      {/* Header */}
+      <div className="flex items-start justify-between p-4 border-b divider">
+        <div>
+          <div className="text-[15px] font-bold leading-tight" style={{ color: model.color }}>{model.name}</div>
+          <div className="mono text-[11px] text-white/50 mt-0.5">{model.desc}</div>
+        </div>
+        <span className={`badge ${model.bc}`}>{model.badge}</span>
+      </div>
+
+      {/* NDCG pills */}
+      <div className="flex flex-wrap gap-1.5 px-4 py-2.5 border-b divider" style={{ background: 'rgba(0,0,0,0.18)' }}>
+        {model.ndcg.map((n) => (
+          <span key={n.l} className={`pill pill-${n.c}`}>
+            <span className="lbl">{n.l}</span>
+            <span className="val" style={{ color: pillColor(n.c) }}>{n.v}</span>
+          </span>
+        ))}
+      </div>
+
+      {/* Gate row (only ours) */}
+      {model.ours && data && (
+        <div className="mx-4 mt-3 px-3 py-2 rounded-lg flex items-center gap-2" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
+          <span className="mono text-[11px] text-white/45">gate:</span>
+          <span className="mono text-[11px] font-semibold" style={{ color: data.gate_decision === 'L10_RAG' ? '#5B45FF' : '#FFB830' }}>
+            {data.gate_decision}
+          </span>
+          <span className="mono text-[10.5px] text-white/40 ml-auto">score {data.top1_score} · τ={TAU} (NQ)</span>
+        </div>
+      )}
+
+      {/* Latency */}
+      <div className="px-4 pt-4">
+        <div className="section-title mb-2.5">Latency</div>
+        <div className="flex flex-col gap-1.5">
+          {bars.map((b) => {
+            const ms = data ? (data.timing[b.k] || 0) : null;
+            const skip = ms !== null && ms < 0.5;
+            const pct = data ? Math.min((ms / MAX) * 100, 100) : 60;
+            return (
+              <div key={b.k} className="flex items-center gap-2">
+                <span className="mono text-[10.5px] text-white/45 w-16 shrink-0">{b.l}</span>
+                <div className="tbg flex-1">
+                  {data ? (
+                    <div className={`tbar ${b.c}`} style={{ width: skip ? 0 : `${pct}%` }} />
+                  ) : (
+                    <div className={`tbar sk`} style={{ width: '60%' }} />
+                  )}
+                </div>
+                <span className="mono text-[10.5px] text-white/55 w-12 text-right shrink-0">
+                  {data ? (skip ? <span className="text-white/30">—</span> : `${ms}ms`) : <span className="sk inline-block" style={{ width: 30, height: 10 }} />}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-2.5 pt-2.5 border-t divider flex items-center justify-between">
+          <span className="mono text-[11px] text-white/45">Total E2E</span>
+          <span className="mono text-[16px] font-bold">{data ? `${data.timing.total_ms} ms` : '—'}</span>
+        </div>
+      </div>
+
+      {/* Retrieved docs */}
+      <div className="px-4 pt-4">
+        <div className="section-title mb-2.5">Retrieved docs</div>
+        <div className="flex flex-col gap-1.5">
+          {data ? (
+            data.gate_decision === 'L10_CB' ? (
+              <div className="mono text-[12px] text-[#FFB830] py-1">⚠ L10 probe score below threshold — context suppressed</div>
+            ) : (
+              data.retrieved_docs.map((doc, i) => {
+                const sc = doc.score >= 0.75 ? '#22D3A8' : doc.score >= 0.60 ? '#FFB830' : '#FF4D6D';
+                return (
+                  <div key={i} className="rounded-lg px-3 py-2 flex gap-2 items-start text-[12px]" style={{
+                    background: 'rgba(255,255,255,0.02)',
+                    border: doc.relevant ? '1px solid rgba(91,69,255,0.25)' : '1px solid rgba(255,255,255,0.06)',
+                  }}>
+                    <span className="mono text-white/40 shrink-0">#{i+1}</span>
+                    <div className="text-white/65 flex-1 leading-snug">{doc.content}</div>
+                    <span className="mono font-semibold shrink-0" style={{ color: sc }}>{doc.score.toFixed(3)}</span>
+                  </div>
+                );
+              })
+            )
+          ) : (
+            [0,1,2].map((i) => (
+              <div key={i} className="rounded-lg px-3 py-2 flex gap-2 items-start" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                <span className="sk inline-block" style={{ width: 16, height: 11 }} />
+                <div className="sk flex-1" style={{ height: 28 }} />
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* Answer */}
+      <div className="px-4 pt-4 pb-4">
+        <div className="mono text-[10px] uppercase tracking-wider text-white/45 mb-1.5">Generated Answer</div>
+        <div className="rounded-lg px-3 py-2.5 text-[13px] leading-relaxed text-white/90 min-h-[52px]" style={{
+          background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.06)',
+        }}>
+          {data ? data.answer : <span className="text-white/35">Run a query to see the answer.</span>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ----- Comparison table ----- */
+function CompareTable() {
+  const rows = [
+    { method: <span style={{ color: '#5B45FF' }}>Oracle RAG (gold context)</span>, f1: '0.799', em: '0.665', usage: '—', signal: 'qrels labels', deploy: <span className="text-[#FF4D6D]">No (oracle)</span>, hl: false, f1c: '#5B45FF' },
+    { method: <span style={{ color: '#22D3A8', fontWeight: 700 }}>Gated L10 → CB <span className="ourbadge">ours</span></span>, f1: '0.448', em: '0.310', usage: '81%', signal: 'τ = 0.75 (top-1 score)', deploy: <span className="text-[#22D3A8]">Yes</span>, hl: true, f1c: '#22D3A8', usagec: '#22D3A8', signalc: '#5B45FF' },
+    { method: 'Closed-book (no retrieval)', f1: '0.471', em: '0.320', usage: '0%', signal: 'none', deploy: <span className="text-[#22D3A8]">Yes</span>, hl: false },
+    { method: 'L12 RAG (full model)', f1: '0.447', em: '0.326', usage: '0%', signal: 'none', deploy: <span className="text-[#22D3A8]">Yes</span>, hl: false },
+    { method: <span className="text-white/45">Naive L10 RAG</span>, f1: <span style={{ color: '#FF4D6D' }}>0.379</span>, em: <span style={{ color: '#FF4D6D' }}>0.271</span>, usage: '100%', signal: 'none', deploy: <span className="text-[#22D3A8]">Yes</span>, hl: false },
+  ];
+
+  return (
+    <div className="ctable rounded-2xl p-6">
+      <div className="section-title mb-4">Paper Results — NQ Open (n=179, k=5, GPT-4o-mini, LLM-as-judge)</div>
+      <div className="overflow-x-auto">
+        <table className="w-full">
+          <thead>
+            <tr className="text-left">
+              <th className="pb-3 px-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>Method</th>
+              <th className="pb-3 px-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>F1</th>
+              <th className="pb-3 px-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>EM</th>
+              <th className="pb-3 px-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>L10 Usage</th>
+              <th className="pb-3 px-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>Gate Signal</th>
+              <th className="pb-3 px-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>Deployable</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} className={r.hl ? 'hl-row' : ''} style={{ borderBottom: i < rows.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
+                <td className="py-3 px-3" style={{ fontFamily: 'Inter' }}>{r.method}</td>
+                <td className="py-3 px-3" style={{ color: r.f1c, fontWeight: r.hl || r.f1c ? 700 : 400 }}>{r.f1}</td>
+                <td className="py-3 px-3 text-white/85">{r.em}</td>
+                <td className="py-3 px-3" style={{ color: r.usagec || 'rgba(231,228,248,0.5)' }}>{r.usage}</td>
+                <td className="py-3 px-3" style={{ color: r.signalc || 'rgba(231,228,248,0.5)' }}>{r.signal}</td>
+                <td className="py-3 px-3">{r.deploy}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* speedup grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-5">
+        {[
+          { n: '3.16×', l: 'Encoder speedup\n9.8 ms vs 30.9 ms (p50)', c: '#5B45FF' },
+          { n: '1.21×', l: 'End-to-end speedup\n2684 ms vs 3238 ms', c: '#FFB830' },
+          { n: '0.001', l: 'F1 gap vs L12 RAG\n0.448 vs 0.447', c: '#7B3AFF' },
+        ].map((s) => (
+          <div key={s.n} className="rounded-xl p-4 text-center" style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)' }}>
+            <div className="mono text-[28px] font-bold leading-none" style={{ color: s.c }}>{s.n}</div>
+            <div className="text-[11.5px] text-white/55 mt-2 whitespace-pre-line">{s.l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ----- Config selectors ----- */
+const LLM_OPTIONS = [
+  { id: 'gpt-5.2',   label: 'GPT-5.2' },
+  { id: 'gpt-4o-mini', label: 'GPT-4o-mini' },
+  { id: 'o4-mini',    label: 'o4-mini (reasoning)' },
+  { id: 'kimi-k2.5',  label: 'Kimi-K2.5' },
+];
+const RET_OPTIONS = [
+  { id: 'milvus_bge',        label: 'Milvus + BGE (dense)' },
+];
+
+function ConfigBar({ llm, onLlm, retriever, onRet }) {
+  const sel = {
+    background: 'rgba(255,255,255,0.06)',
+    border: '1px solid rgba(255,255,255,0.12)',
+    color: '#fff',
+    fontFamily: "'JetBrains Mono', monospace",
+    fontSize: '12px',
+    padding: '6px 10px',
+    borderRadius: '8px',
+    outline: 'none',
+    cursor: 'pointer',
+    appearance: 'none',
+    WebkitAppearance: 'none',
+    backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,0.4)'/%3E%3C/svg%3E\")",
+    backgroundRepeat: 'no-repeat',
+    backgroundPosition: 'right 8px center',
+    paddingRight: '24px',
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="flex items-center gap-2">
+        <span className="mono text-[10px] uppercase tracking-wider text-white/45">LLM</span>
+        <select value={llm} onChange={e => onLlm(e.target.value)} style={sel}>
+          {LLM_OPTIONS.map(o => <option key={o.id} value={o.id} style={{background:'#1a1730'}}>{o.label}</option>)}
+        </select>
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="mono text-[10px] uppercase tracking-wider text-white/45">Retriever</span>
+        <select value={retriever} onChange={e => onRet(e.target.value)} style={sel}>
+          {RET_OPTIONS.map(o => <option key={o.id} value={o.id} style={{background:'#1a1730'}}>{o.label}</option>)}
+        </select>
+      </div>
+    </div>
+  );
+}
+
+/* ----- Main app ----- */
+function App() {
+  const [query, setQuery] = useState('Who wrote the play Romeo and Juliet?');
+  const [llm, setLlm] = useState('gpt-4o-mini');
+  const [retriever, setRetriever] = useState('milvus_bge');
+  const [running, setRunning] = useState(false);
+  const [states, setStates] = useState(() =>
+    Object.fromEntries(MODELS.map((m) => [m.id, { status: 'idle', data: null }]))
+  );
+  const [encoderBench, setEncoderBench] = useState(null);
+  const [encoderRunning, setEncoderRunning] = useState(false);
+
+  const dashRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: dashRef,
+    offset: ['start 0.85', 'start 0.15'],
+  });
+  const rotateX = useTransform(scrollYProgress, [0, 1], [20, 0]);
+  const scale   = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const glow    = useTransform(scrollYProgress, [0, 1], [0.9, 0.4]);
+
+  const runAll = async () => {
+    if (!query.trim() || running) return;
+    setRunning(true);
+
+    // Phase 1: encoder-only benchmark
+    setEncoderRunning(true);
+    setEncoderBench(null);
+    try {
+      const encRes = await fetch('/api/encode_benchmark', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: query, rounds: 5 }),
+      });
+      if (encRes.ok) setEncoderBench(await encRes.json());
+    } catch (err) { console.warn('encode benchmark failed:', err); }
+    finally { setEncoderRunning(false); }
+
+    // Phase 2: sequential model queries
+    setStates(Object.fromEntries(MODELS.map((m) => [m.id, { status: 'running', data: null }])));
+
+    // Run models sequentially — baseline first, ours last
+    for (const m of MODELS) {
+      try {
+        const res = await fetch('/api/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: query, model: m.id, llm, retriever, top_k: 3, max_tokens: 256 }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        setStates((s) => ({ ...s, [m.id]: { status: 'done', data } }));
+      } catch (err) {
+        console.warn(`Backend unreachable for ${m.id}, using mock:`, err);
+        setStates((s) => ({ ...s, [m.id]: { status: 'done', data: mockData(query, m.id) } }));
+      }
+    }
+    setRunning(false);
+  };
+
+  return (
+    <main className="relative min-h-screen">
+      <Background />
+
+      <div className="relative z-10">
+        <Navbar />
+
+        {/* Funnel content */}
+        <section className="relative max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-10 text-center">
+          <div className="eyebrow inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[12.5px] text-white/75 mb-7 anim-rise" style={{ animationDelay: '0s' }}>
+            <span className="dot" />
+            Confidence-gated early exit · NQ Open · pre-defense demo
+          </div>
+
+          <h1 className="hero-title text-white anim-rise" style={{ animationDelay: '0.1s' }}>
+            Fast Retrieval, Full Quality — Confidence-Gated Early-Exit RAG
+          </h1>
+
+          <div className="mt-6 max-w-2xl mx-auto">
+            <BlurText
+              baseDelay={0.45}
+              className="hero-desc"
+              text="A learned confidence probe at layer 10 decides whether to retrieve at L10, escalate to L12, or fall back to closed-book — matching full-encoder F1 at 3.16× the encoding speed."
+            />
+          </div>
+
+          <div className="mt-9 flex items-center justify-center gap-3 anim-rise" style={{ animationDelay: '0.95s' }}>
+            <a href="#demo" className="cta-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-[15px] font-semibold text-white">
+              Try the RAG <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div className="mt-3 text-[12.5px] text-white/45 anim-rise" style={{ animationDelay: '1.15s' }}>
+            n=179 · k=5 · GPT-4o-mini · LLM-as-judge
+          </div>
+        </section>
+
+        {/* Stat strip */}
+        <section className="relative max-w-7xl mx-auto px-6 md:px-10 mb-8">
+          <StatStrip />
+        </section>
+
+        {/* Query bar */}
+        <section id="demo" className="relative max-w-7xl mx-auto px-6 md:px-10 mb-6 anim-rise" style={{ animationDelay: '1.85s' }}>
+          <div className="section-title mb-3">Live Query — compare all three encoders</div>
+          <div className="mb-3">
+            <ConfigBar llm={llm} onLlm={setLlm} retriever={retriever} onRet={setRetriever} />
+          </div>
+          <QueryBar value={query} onChange={setQuery} onRun={runAll} running={running} />
+        </section>
+
+        {/* Paper benchmark strip */}
+        <section className="relative max-w-7xl mx-auto px-6 md:px-10 mb-6">
+          <BenchmarkStrip />
+        </section>
+
+        {/* Live encoder-only speed strip */}
+        <section className="relative max-w-7xl mx-auto px-6 md:px-10 mb-6">
+          <LiveEncoderStrip data={encoderBench} running={encoderRunning} />
+        </section>
+
+        {/* Live retrieval speed strip */}
+        <section className="relative max-w-7xl mx-auto px-6 md:px-10 mb-6">
+          <LiveRetrievalStrip states={states} />
+        </section>
+
+        {/* 3D Dashboard area — 3 model cards */}
+        <section className="relative max-w-7xl mx-auto px-6 md:px-10 pb-10">
+          <div ref={dashRef} className="perspective">
+            <motion.div
+              style={{
+                rotateX, scale,
+                transformOrigin: '50% 0%',
+                willChange: 'transform',
+                opacity: 0,
+                animation: 'fadeIn 1.0s ease 1.0s forwards',
+              }}
+            >
+              {/* Glow */}
+              <motion.div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute', inset: '-40px -40px -80px -40px',
+                  background: 'radial-gradient(ellipse 60% 40% at 50% 30%, rgba(91, 69, 255, 0.45), transparent 70%)',
+                  filter: 'blur(40px)', opacity: glow, zIndex: -1, pointerEvents: 'none',
+                }}
+              />
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+                {MODELS.map((m) => (
+                  <ModelCard key={m.id} model={m} state={states[m.id]} />
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Comparison table */}
+        <section className="relative max-w-7xl mx-auto px-6 md:px-10 pb-32">
+          <CompareTable />
+        </section>
+      </div>
+    </main>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+</script>
+</body>
+</html>

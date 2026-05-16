@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neuralyn — Hero v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
+        },
+        colors: {
+          bg: '#0b0a12',
+          primary: '#442DD8',
+          'primary-hi': '#5B45FF',
+        },
+      },
+    },
+  };
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js"></script>
+<style>
+  html, body, #root { background: #0b0a12; color: #fff; }
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Dynamic background: drifting aurora blobs + grid + noise ---------- */
+  .bg-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #0b0a12;
+  }
+  .bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .bg-tint {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 30%, rgba(11, 10, 18, 0) 0%, rgba(11, 10, 18, 0.45) 70%, rgba(11,10,18,0.85) 100%),
+      linear-gradient(180deg, rgba(11,10,18,0.25) 0%, rgba(11,10,18,0.0) 25%, rgba(11,10,18,0.5) 100%);
+    mix-blend-mode: multiply;
+  }
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+  }
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.7;
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+  .blob-1 {
+    width: 620px; height: 620px;
+    left: -120px; top: -160px;
+    background: radial-gradient(circle, #442DD8 0%, transparent 60%);
+    animation: drift1 22s ease-in-out infinite alternate;
+  }
+  .blob-2 {
+    width: 540px; height: 540px;
+    right: -120px; top: -80px;
+    background: radial-gradient(circle, #1F5ADC 0%, transparent 60%);
+    animation: drift2 26s ease-in-out infinite alternate;
+  }
+  .blob-3 {
+    width: 720px; height: 720px;
+    left: 40%; top: 30%;
+    background: radial-gradient(circle, #7B3AFF 0%, transparent 60%);
+    animation: drift3 30s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(80px, 60px) scale(1.1); }
+  }
+  @keyframes drift2 {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(-100px, 90px) scale(1.05); }
+  }
+  @keyframes drift3 {
+    from { transform: translate(-50%, -50%) scale(1); }
+    to   { transform: translate(-46%, -54%) scale(1.08); }
+  }
+  .bg-noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ---------- Entrance animations (CSS) ---------- */
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blurIn {
+    from { opacity: 0; transform: translateY(8px); filter: blur(8px); }
+    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  .anim-rise {
+    opacity: 0;
+    animation: riseIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    will-change: opacity, transform;
+  }
+  .anim-blur {
+    opacity: 0;
+    display: inline-block;
+    margin-right: 0.28em;
+    animation: blurIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    will-change: opacity, transform, filter;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  /* ---------- Funnel typography ---------- */
+  .hero-title {
+    font-size: clamp(40px, 6.4vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    background: linear-gradient(180deg, #fff 0%, #C5B8FF 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+            color: transparent;
+  }
+  .hero-desc {
+    font-size: 18px;
+    line-height: 1.55;
+    color: rgba(231, 228, 248, 0.75);
+  }
+
+  /* Primary CTA */
+  .cta-primary {
+    background: linear-gradient(180deg, #5B45FF 0%, #442DD8 100%);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.25) inset,
+      0 -1px 0 rgba(0,0,0,0.3) inset,
+      0 18px 40px -12px rgba(68, 45, 216, 0.7),
+      0 8px 18px -6px rgba(91, 69, 255, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cta-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.3) inset,
+      0 -1px 0 rgba(0,0,0,0.3) inset,
+      0 22px 50px -12px rgba(68, 45, 216, 0.85),
+      0 10px 22px -6px rgba(91, 69, 255, 0.6);
+  }
+  .cta-ghost {
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .cta-ghost:hover { background: rgba(255,255,255,0.06); }
+
+  /* Logo marquee */
+  .logo-track {
+    display: flex;
+    gap: 64px;
+    width: max-content;
+    animation: marquee 36s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .logo-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  }
+
+  /* 3D dashboard wrapper */
+  .perspective {
+    perspective: 1200px;
+    perspective-origin: 50% 0%;
+  }
+  .dashboard-card {
+    transform-style: preserve-3d;
+    background: linear-gradient(180deg, #161325 0%, #0e0c1a 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.06) inset,
+      0 60px 120px -20px rgba(0,0,0,0.7),
+      0 30px 60px -10px rgba(68,45,216,0.35);
+    overflow: hidden;
+  }
+  .dash-divider { border-color: rgba(255,255,255,0.06); }
+
+  /* sparkline svgs */
+  .spark {
+    width: 100%;
+    height: 56px;
+    display: block;
+  }
+
+  /* row hover */
+  .row:hover { background: rgba(255,255,255,0.025); }
+
+  /* Subtle pill highlight */
+  .eyebrow {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(6px);
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 9999px;
+    background: #5B45FF;
+    box-shadow: 0 0 0 4px rgba(91,69,255,0.18);
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useRef } = React;
+const { motion, useScroll, useTransform } = window.Motion;
+
+/* -------- Dynamic background -------- */
+function Background() {
+  return (
+    <div className="bg-stage" aria-hidden="true">
+      <video
+        className="bg-video"
+        src="assets/bg.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+      />
+      <div className="bg-tint" />
+      <div className="bg-grid" />
+      <div className="bg-noise" />
+      {/* bottom fade so dashboard reads cleanly */}
+      <div
+        style={{
+          position: 'absolute', left: 0, right: 0, bottom: 0, height: '40%',
+          background: 'linear-gradient(to bottom, transparent 0%, #0b0a12 80%)',
+        }}
+      />
+    </div>
+  );
+}
+
+/* -------- Navbar (compact) -------- */
+function Navbar() {
+  return (
+    <nav className="relative z-30 max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-5">
+      <a href="#" className="flex items-center gap-2.5">
+        <span className="w-7 h-7 rounded-lg" style={{
+          background: 'conic-gradient(from 210deg, #442DD8, #7B3AFF, #1F5ADC, #442DD8)',
+          boxShadow: '0 0 0 1px rgba(255,255,255,0.08) inset',
+        }} />
+        <span className="text-[17px] font-semibold tracking-tight">Neuralyn</span>
+      </a>
+      <ul className="hidden md:flex items-center gap-1 text-sm text-white/70">
+        {['Product', 'Solutions', 'Customers', 'Pricing', 'Docs'].map((l) => (
+          <li key={l}><a href="#" className="px-3 py-2 rounded-md hover:text-white transition-colors">{l}</a></li>
+        ))}
+      </ul>
+      <div className="flex items-center gap-2">
+        <a href="#" className="hidden sm:inline-flex text-sm text-white/70 hover:text-white px-3 py-2 whitespace-nowrap">Sign in</a>
+        <a href="#" className="cta-primary inline-flex items-center text-sm font-medium px-4 py-2 rounded-lg text-white">
+          Start free
+        </a>
+      </div>
+    </nav>
+  );
+}
+
+/* -------- Blur-in description, word by word (CSS) -------- */
+function BlurText({ text, baseDelay = 0.45, className = '' }) {
+  const words = text.split(' ');
+  return (
+    <p className={className} aria-label={text}>
+      {words.map((w, i) => (
+        <span
+          key={i}
+          className="anim-blur"
+          style={{ animationDelay: `${baseDelay + i * 0.04}s` }}
+        >
+          {w}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/* -------- Logo wall -------- */
+const BRANDS = [
+  'Acme', 'Northwind', 'Helios', 'Rivendell', 'Quantica', 'Veridian', 'Lumen', 'Stratos', 'Halcyon', 'Foundry',
+];
+function BrandWordmark({ name }) {
+  return (
+    <div className="flex items-center gap-2 text-white/55 hover:text-white/90 transition-colors">
+      <span className="w-5 h-5 rounded-sm" style={{
+        background: 'linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.15))',
+        opacity: 0.5,
+      }} />
+      <span className="text-[19px] font-semibold tracking-tight">{name}</span>
+    </div>
+  );
+}
+function LogoWall() {
+  const list = [...BRANDS, ...BRANDS];
+  return (
+    <div className="logo-mask overflow-hidden">
+      <div className="logo-track">
+        {list.map((b, i) => (
+          <div key={i} className="shrink-0">
+            <BrandWordmark name={b} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* -------- Sparkline svg -------- */
+function Sparkline({ color = '#5B45FF', up = true }) {
+  const points = up
+    ? '0,40 16,38 32,32 48,30 64,22 80,24 96,16 112,14 128,8 144,6'
+    : '0,10 16,16 32,14 48,22 64,20 80,28 96,30 112,36 128,38 144,44';
+  return (
+    <svg viewBox="0 0 144 56" className="spark" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id={`g-${color}-${up}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity="0.4" />
+          <stop offset="100%" stopColor={color} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <polyline points={points} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <polygon points={`${points} 144,56 0,56`} fill={`url(#g-${color}-${up})`} />
+    </svg>
+  );
+}
+
+/* -------- Mini bar chart -------- */
+function MiniBars() {
+  const heights = [32, 48, 28, 60, 44, 72, 56, 84, 68, 92, 78, 100];
+  return (
+    <div className="flex items-end gap-1.5 h-16">
+      {heights.map((h, i) => (
+        <div
+          key={i}
+          className="w-2 rounded-t"
+          style={{
+            height: `${h}%`,
+            background: i === heights.length - 1
+              ? 'linear-gradient(180deg, #7B3AFF, #442DD8)'
+              : 'linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06))',
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* -------- Dashboard mock -------- */
+function Dashboard() {
+  const tableRows = [
+    { src: 'Stripe',     evt: 'invoice.paid',         val: '$12,480', delta: '+8.2%', t: '2m ago',  ok: true },
+    { src: 'HubSpot',    evt: 'deal.won',             val: '$48,000', delta: '+22.4%', t: '6m ago',  ok: true },
+    { src: 'Mixpanel',   evt: 'signup.qualified',     val: '1,204',   delta: '+3.1%',  t: '9m ago',  ok: true },
+    { src: 'Salesforce', evt: 'pipeline.stalled',     val: '$31,200', delta: '−4.8%',  t: '14m ago', ok: false },
+    { src: 'Postgres',   evt: 'mrr.snapshot',         val: '$284,910',delta: '+1.7%',  t: '21m ago', ok: true },
+  ];
+  return (
+    <div className="dashboard-card w-full">
+      <div className="grid" style={{ gridTemplateColumns: '220px 1fr' }}>
+        {/* Sidebar */}
+        <aside className="border-r dash-divider p-4 flex flex-col gap-1">
+          <div className="px-2 py-1.5 mb-2 flex items-center gap-2">
+            <span className="w-6 h-6 rounded-md" style={{
+              background: 'linear-gradient(135deg, #5B45FF, #1F5ADC)',
+            }} />
+            <span className="text-[13px] font-semibold tracking-tight">Neuralyn HQ</span>
+          </div>
+          {[
+            { l: 'Overview',  active: true },
+            { l: 'Pipelines', active: false },
+            { l: 'Sources',   active: false, badge: 12 },
+            { l: 'Cohorts',   active: false },
+            { l: 'Models',    active: false },
+            { l: 'Alerts',    active: false, badge: 3, alert: true },
+          ].map((it) => (
+            <button
+              key={it.l}
+              className={`flex items-center justify-between px-2.5 py-1.5 rounded-md text-[13px] ${
+                it.active ? 'bg-white/[0.07] text-white' : 'text-white/60 hover:text-white/90 hover:bg-white/[0.04]'
+              }`}
+            >
+              <span className="flex items-center gap-2">
+                <span className={`w-1.5 h-1.5 rounded-full ${it.active ? 'bg-[#5B45FF]' : 'bg-white/30'}`} />
+                {it.l}
+              </span>
+              {it.badge ? (
+                <span className={`text-[10px] px-1.5 py-[1px] rounded ${it.alert ? 'bg-rose-500/20 text-rose-300' : 'bg-white/10 text-white/70'}`}>
+                  {it.badge}
+                </span>
+              ) : null}
+            </button>
+          ))}
+          <div className="mt-auto pt-4 border-t dash-divider">
+            <div className="text-[11px] uppercase tracking-wider text-white/40 mb-2 px-2">Workspace</div>
+            <button className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] text-white/70 hover:bg-white/[0.04]">
+              <span className="w-5 h-5 rounded-full bg-white/10" />
+              Brooklyn S.
+            </button>
+          </div>
+        </aside>
+
+        {/* Right side */}
+        <div className="p-5 flex flex-col gap-5">
+          {/* Top bar */}
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-[11px] uppercase tracking-wider text-white/45">Overview</div>
+              <div className="text-[15px] font-semibold mt-0.5">This week · Jun 03 – Jun 09</div>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="text-[12px] px-2 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-white/65">Last 7d ▾</div>
+              <div className="text-[12px] px-2 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-white/65">USD ▾</div>
+              <div className="text-[12px] px-2.5 py-1 rounded-md bg-[#442DD8]/30 border border-[#5B45FF]/40 text-white">Export</div>
+            </div>
+          </div>
+
+          {/* KPI cards */}
+          <div className="grid grid-cols-3 gap-3">
+            {[
+              { label: 'Net Revenue',     val: '$284,910', delta: '+12.4%', up: true,  color: '#5B45FF' },
+              { label: 'Active Accounts', val: '1,284',    delta: '+3.8%',  up: true,  color: '#1F5ADC' },
+              { label: 'Churn (30d)',     val: '2.14%',    delta: '−0.6%',  up: false, color: '#22D3A8' },
+            ].map((k) => (
+              <div key={k.label} className="rounded-xl p-3.5 border dash-divider bg-white/[0.02]">
+                <div className="flex items-center justify-between">
+                  <div className="text-[11px] uppercase tracking-wider text-white/45">{k.label}</div>
+                  <div className={`text-[11px] font-medium ${k.up ? 'text-emerald-400' : 'text-rose-300'}`}>{k.delta}</div>
+                </div>
+                <div className="text-[22px] font-semibold mt-1.5 tracking-tight">{k.val}</div>
+                <div className="mt-2"><Sparkline color={k.color} up={k.up} /></div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bigger chart row */}
+          <div className="rounded-xl p-4 border dash-divider bg-white/[0.02]">
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <div className="text-[11px] uppercase tracking-wider text-white/45">Pipeline volume</div>
+                <div className="text-[14px] font-semibold mt-0.5">Events ingested · 12h window</div>
+              </div>
+              <div className="flex items-center gap-3 text-[11px] text-white/55">
+                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#5B45FF]" /> Pipeline A</span>
+                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-white/30" /> Pipeline B</span>
+              </div>
+            </div>
+            <MiniBars />
+          </div>
+
+          {/* Data table */}
+          <div className="rounded-xl border dash-divider bg-white/[0.02] overflow-hidden">
+            <div className="grid grid-cols-[120px_1fr_120px_90px_90px] px-4 py-2.5 text-[10.5px] uppercase tracking-wider text-white/40 border-b dash-divider">
+              <div>Source</div><div>Event</div><div>Value</div><div>Δ</div><div className="text-right">Time</div>
+            </div>
+            {tableRows.map((r, i) => (
+              <div key={i} className="row grid grid-cols-[120px_1fr_120px_90px_90px] px-4 py-2.5 text-[12.5px] border-b dash-divider last:border-b-0 transition-colors">
+                <div className="text-white/85 flex items-center gap-2">
+                  <span className={`w-1.5 h-1.5 rounded-full ${r.ok ? 'bg-emerald-400' : 'bg-rose-400'}`} />
+                  {r.src}
+                </div>
+                <div className="text-white/55 font-mono text-[12px]">{r.evt}</div>
+                <div className="text-white/90 font-medium">{r.val}</div>
+                <div className={r.ok ? 'text-emerald-400' : 'text-rose-300'}>{r.delta}</div>
+                <div className="text-white/45 text-right">{r.t}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* -------- Hero (the whole page) -------- */
+function Hero() {
+  const containerRef = useRef(null);
+  const dashRef = useRef(null);
+
+  // Drive the 3D flatten using the dashboard's own scroll position.
+  // start: when the dashboard top hits 70% of viewport (already visible & tilted)
+  // end:   when the dashboard top hits 10% of viewport (fully flat)
+  const { scrollYProgress } = useScroll({
+    target: dashRef,
+    offset: ['start 0.85', 'start 0.15'],
+  });
+
+  const rotateX = useTransform(scrollYProgress, [0, 1], [20, 0]);
+  const scale   = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const ty      = useTransform(scrollYProgress, [0, 1], [0, 0]);
+  const glow    = useTransform(scrollYProgress, [0, 1], [0.9, 0.4]);
+
+  return (
+    <main ref={containerRef} className="relative min-h-screen">
+      <Background />
+
+      <div className="relative z-10">
+        <Navbar />
+
+        {/* Funnel content */}
+        <section className="relative max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-10 text-center">
+          <div
+            className="eyebrow inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[12.5px] text-white/75 mb-7 anim-rise"
+            style={{ animationDelay: '0s' }}
+          >
+            <span className="dot" />
+            Corewave v3.2 · realtime ingestion is now GA
+          </div>
+
+          <h1
+            className="hero-title text-white anim-rise"
+            style={{ animationDelay: '0.1s' }}
+          >
+            Every signal in your business,
+            <br />
+            in <em>one clear overview.</em>
+          </h1>
+
+          <div className="mt-6 max-w-2xl mx-auto">
+            <BlurText
+              baseDelay={0.45}
+              className="hero-desc"
+              text="Neuralyn unifies revenue, product, and ops data into a single live view — so your team stops chasing dashboards and starts shipping decisions."
+            />
+          </div>
+
+          <div
+            className="mt-9 flex items-center justify-center gap-3 anim-rise"
+            style={{ animationDelay: '0.95s' }}
+          >
+            <a href="#" className="cta-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-[15px] font-semibold text-white">
+              Start free — no card
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#" className="cta-ghost inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-[15px] font-medium text-white/85">
+              Watch 90s tour
+            </a>
+          </div>
+
+          <div
+            className="mt-3 text-[12.5px] text-white/45 anim-rise"
+            style={{ animationDelay: '1.15s' }}
+          >
+            Free 14-day trial · SOC 2 Type II · cancel anytime
+          </div>
+        </section>
+
+        {/* Logo wall */}
+        <section
+          className="relative max-w-6xl mx-auto px-6 md:px-10 mt-2 mb-12 anim-rise"
+          style={{ animationDelay: '1.3s' }}
+        >
+          <div className="text-center text-[11.5px] uppercase tracking-[0.18em] text-white/40 mb-6">
+            Trusted by teams at the world's most data-driven companies
+          </div>
+          <LogoWall />
+        </section>
+
+        {/* 3D Dashboard */}
+        <section className="relative max-w-7xl mx-auto px-6 md:px-10 pb-32">
+          <div ref={dashRef} className="perspective">
+            <motion.div
+              style={{
+                rotateX,
+                scale,
+                y: ty,
+                transformOrigin: '50% 0%',
+                willChange: 'transform',
+                opacity: 0,
+                animation: 'fadeIn 1.0s ease 1.0s forwards',
+              }}
+            >
+              {/* Glow */}
+              <motion.div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  inset: '-40px -40px -80px -40px',
+                  background:
+                    'radial-gradient(ellipse 60% 40% at 50% 30%, rgba(91, 69, 255, 0.45), transparent 70%)',
+                  filter: 'blur(40px)',
+                  opacity: glow,
+                  zIndex: -1,
+                  pointerEvents: 'none',
+                }}
+              />
+              <Dashboard />
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Scroll spacer so flatten animation has runway */}
+        <div className="h-[60vh]" />
+      </div>
+    </main>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Hero />);
+</script>
+</body>
+</html>

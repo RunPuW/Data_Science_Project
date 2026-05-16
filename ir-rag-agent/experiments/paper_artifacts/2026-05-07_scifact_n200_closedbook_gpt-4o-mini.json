@@ -1,0 +1,2844 @@
+{
+  "config": {
+    "dataset": "scifact",
+    "n": 200,
+    "seed": 42,
+    "llm": "gpt-4o-mini",
+    "warmup": 0
+  },
+  "results": {
+    "CB": {
+      "agg": {
+        "n_warm": 188,
+        "em_mean": 0.5904255319148937,
+        "em_std": 0.49306834769062996,
+        "em_ci95": 0.07048298213689916,
+        "f1_mean": 0.5904255319148937,
+        "f1_std": 0.49306834769062996,
+        "f1_ci95": 0.07048298213689916
+      },
+      "records": [
+        {
+          "query_idx": 0,
+          "qid": "42",
+          "question": "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 2961.814400001458,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 1,
+          "qid": "501",
+          "question": "Headaches are not correlated with cognitive impairment.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 728.4421000003931,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 2,
+          "qid": "100",
+          "question": "All hematopoietic stem cells segregate their chromosomes randomly.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 692.3989999995683,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 3,
+          "qid": "1370",
+          "question": "Vitamin D deficiency is unrelated to birth weight.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 614.4072000024607,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 4,
+          "qid": "879",
+          "question": "Occupancy of ribosomes by IncRNAs do not make functional peptides.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 651.09830000074,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 5,
+          "qid": "218",
+          "question": "CX3CR1 on the Th2 cells promotes airway inflammation.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 554.3383000003814,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 6,
+          "qid": "1336",
+          "question": "UCB T cells reduce TCR diversity after transplantation.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 602.5908000010531,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 7,
+          "qid": "1379",
+          "question": "Women with a higher birth weight are more likely to develop breast cancer later in life.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1309.830599999259,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 8,
+          "qid": "539",
+          "question": "Hypoglycemia increases the risk of dementia.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 643.622100000357,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 9,
+          "qid": "113",
+          "question": "Angiotensin converting enzyme inhibitors are associated with increased risk for functional renal insufficiency.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 708.1302000005962,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 10,
+          "qid": "1202",
+          "question": "The center of the granuloma in an immune cell induces a pro-inflammatory immune response.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 614.2266999995627,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 11,
+          "qid": "118",
+          "question": "Antibiotic induced alterations in the gut microbiome reduce resistance against Clostridium difficile",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 634.6751999990374,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 12,
+          "qid": "1150",
+          "question": "Tetraspanin-3 is a causative factor in the development of acute myelogenous leukemia",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 716.0379999986617,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 13,
+          "qid": "343",
+          "question": "Diabetic patients with acute coronary syndrome experience increased short-term and long-term risk for bleeding events.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 575.0302000014926,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 14,
+          "qid": "982",
+          "question": "Proteins synthesized at the growth cone are ubiquitinated at a higher rate than proteins from the cell body.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 2184.4944000004034,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 15,
+          "qid": "261",
+          "question": "Chronic aerobic exercise alters endothelial function, improving vasodilating mechanisms mediated by NO.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1016.1624000029406,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 16,
+          "qid": "1137",
+          "question": "TNFAIP3 is a tumor suppressor in glioblastoma.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 764.013399999385,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 17,
+          "qid": "248",
+          "question": "Chenodeosycholic acid treatment increases whole-body energy expenditure.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 684.644600001775,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 18,
+          "qid": "50",
+          "question": "AIRE is expressed in some skin tumors.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 971.8518999980006,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 19,
+          "qid": "847",
+          "question": "New drugs for tuberculosis often do not penetrate the necrotic portion of a tuberculosis lesion in high concentrations.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 855.010699997365,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 20,
+          "qid": "1232",
+          "question": "The minor G allele of FOXO3 is related to more severe symptoms of Crohn's Disease.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 869.6887000005518,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 21,
+          "qid": "1088",
+          "question": "Silencing of Bcl2 is important for the maintenance and progression of tumors.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 622.083999998722,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 22,
+          "qid": "1107",
+          "question": "Subcutaneous fat depots undergo extensive browning processes after cold exposure.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 773.9622999979474,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 23,
+          "qid": "183",
+          "question": "Bone marrow cells contribute to adult macrophage compartments.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 584.9008000004687,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 24,
+          "qid": "903",
+          "question": "PD-1 triggering on monocytes reduces IL-10 production by monocytes.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 754.7881999998935,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 25,
+          "qid": "852",
+          "question": "Non-invasive ventilation use should be decreased if there is inadequate response to conventional treatment.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 601.9578000014008,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 26,
+          "qid": "811",
+          "question": "Mutant mice lacking SVCT2 have greatly increased ascorbic acid levels in both brain and adrenals.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 603.191499998502,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 27,
+          "qid": "219",
+          "question": "CX3CR1 on the Th2 cells suppresses airway inflammation.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 610.8289000003424,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 28,
+          "qid": "48",
+          "question": "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 744.5865999980015,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 29,
+          "qid": "1024",
+          "question": "Recurrent mutations occur frequently within CTCF anchor sites adjacent to oncogenes.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 582.960899999307,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 30,
+          "qid": "971",
+          "question": "Primary cervical cancer screening with HPV detection has higher longitudinal sensitivity than conventional cytology to detect cervical intraepithelial neoplasia grade 2.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 572.3875000003318,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 31,
+          "qid": "516",
+          "question": "High levels of CRP reduces the risk of exacerbations in chronic obstructive pulmonary disease (COPD).",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 601.7309999988356,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 32,
+          "qid": "208",
+          "question": "CHEK2 is not associated with breast cancer.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 627.6298999982828,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 33,
+          "qid": "436",
+          "question": "Free histones are degraded by a Rad53-dependent mechanism once DNA has been replicated.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 695.6006999971578,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 34,
+          "qid": "805",
+          "question": "Monoclonal antibody targeting of N-cadherin inhibits metastasis.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 957.3178999999072,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 35,
+          "qid": "338",
+          "question": "Dexamethasone decreases risk of postoperative bleeding.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 595.0593000015942,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 36,
+          "qid": "443",
+          "question": "GATA-3 is important for hematopoietic stem cell (HSC) function.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 603.2493999991857,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 37,
+          "qid": "784",
+          "question": "MicroRNA is involved in the regulation of Neural Stem Cell (NSC) differentiation and proliferation dynamic homeostasis",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 598.9552999999432,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 38,
+          "qid": "597",
+          "question": "Incidence rates of cervical cancer have decreased.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 987.1549000017694,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 39,
+          "qid": "904",
+          "question": "PDPN promotes efficient motility along stromal surfaces by activating the C-type lectin receptor to rearrange the actin cytoskeleton in dendritic cells.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 551.0232000015094,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 40,
+          "qid": "839",
+          "question": "Nanoparticles can be targeted against specific cell types by incorporating aptamers into lipid nanoparticles.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 560.3125000016007,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 41,
+          "qid": "1259",
+          "question": "The relationship between a breast cancer patient's capacity to metabolize tamoxifen and treatment outcome is dependent on the patient's genetic make-up.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 574.2659000025014,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 42,
+          "qid": "528",
+          "question": "Human T-lymphotropic virus type-I-associated myelopathy / tropical spastic paraparesis (HAM/TSP) patients produce Immunoglobulin G (IgG) antibodies which cross-react with an immunodominant epitope in Tax.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1408.6204000013822,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 43,
+          "qid": "721",
+          "question": "Lupus-prone mice infected with curliproducing bacteria have higher autoantibody titers compared to controls.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1817.606100001285,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 44,
+          "qid": "911",
+          "question": "PKG-la plays an essential role in expression of pain hypersensitivity in PGK-la knockout mice.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 582.2928999987198,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 45,
+          "qid": "743",
+          "question": "Macrolides protect against myocardial infarction.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 933.3052000001771,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 46,
+          "qid": "569",
+          "question": "In adult tissue, most T cells are memory T cells.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 978.1872999992629,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 47,
+          "qid": "808",
+          "question": "Most termination events in Okazaki fragments are sequence specific.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 538.3093999989796,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 48,
+          "qid": "3",
+          "question": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 659.8441999994975,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 49,
+          "qid": "967",
+          "question": "Pretreatment with the Arp2/3 inhibitor CK-666 affects lamelliopodia formation.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 608.2309999983408,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 50,
+          "qid": "124",
+          "question": "Antiretroviral therapy reduces rates of tuberculosis across a broad range of CD4 strata.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 672.3197999999684,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 51,
+          "qid": "1012",
+          "question": "Radioiodine treatment of non-toxic multinodular goitre reduces thyroid volume.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 601.1386999998649,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 52,
+          "qid": "742",
+          "question": "Macrolides have no protective effect against myocardial infarction.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1135.3828000028443,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 53,
+          "qid": "1368",
+          "question": "Vitamin D deficiency effects the term of delivery.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 614.1555000031076,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 54,
+          "qid": "1146",
+          "question": "Teaching hospitals do not provide better care than non-teaching hospitals.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1118.8074000019697,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 55,
+          "qid": "1130",
+          "question": "T regulatory cells (tTregs) lacking αvβ8 are more adept at suppressing pathogenic T-cell responses during active inflammation.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 840.5098000002909,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 56,
+          "qid": "1389",
+          "question": "mTORC2 regulates intracellular cysteine levels through xCT inhibition.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1276.0038999986136,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 57,
+          "qid": "230",
+          "question": "Carriers of the alcohol aldehyde dehydrogenase deficiency mutation drink less that non-carries.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 578.8901000014448,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 58,
+          "qid": "1089",
+          "question": "Smc5/6 engagment drives the activation of SUMO E3 ligase Mms21 by ATP-dependent remolding.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 655.0519000011263,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 59,
+          "qid": "249",
+          "question": "Chenodeosycholic acid treatment reduces whole-body energy expenditure.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 687.7243999988423,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 60,
+          "qid": "859",
+          "question": "Normal expression of RUNX1 has tumor-promoting effects.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 687.8347999991092,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 61,
+          "qid": "57",
+          "question": "APOE4 expression in iPSC-derived neurons increases AlphaBeta production and tau phosphorylation, delaying GABA neuron degeneration.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1194.8871000022336,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 62,
+          "qid": "1335",
+          "question": "UCB T cells maintain high TCR diversity after transplantation.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 887.1639999997569,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 63,
+          "qid": "133",
+          "question": "Assembly of invadopodia is triggered by focal generation of phosphatidylinositol-3,4-biphosphate and the activation of the nonreceptor tyrosine kinase Src.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 565.3268999994907,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 64,
+          "qid": "115",
+          "question": "Anthrax spores can be disposed of easily after they are dispersed.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 813.690899998619,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 65,
+          "qid": "1270",
+          "question": "The risk of male prisoners harming themselves is ten times that of female prisoners.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 723.5871000011684,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 66,
+          "qid": "1020",
+          "question": "Rapid up-regulation and higher basal expression of interferon-induced genes increase survival of granule cell neurons that are infected by West Nile virus.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 964.0470999984245,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 67,
+          "qid": "636",
+          "question": "Inositol lipid 3-phosphatase PTEN converts Ptdlns(3,4)P 2 into phosphatidylinositol 4-phosphate.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1208.1491999997525,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 68,
+          "qid": "513",
+          "question": "High cardiopulmonary fitness causes increased mortality rate.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 623.7656999983301,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 69,
+          "qid": "589",
+          "question": "In young and middle-aged adults, current or remote uses of ADHD medications do not increase the risk of serious cardiovascular events.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 607.426000002306,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 70,
+          "qid": "759",
+          "question": "Mathematical models predict that using Artemisinin-based combination therapy over nongametocytocidal drugs have a dramatic impact in reducing malaria transmission.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1019.0201999976125,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 71,
+          "qid": "922",
+          "question": "Patients in stable partnerships have a faster progression from HIV to AIDS.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 778.2504999995581,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 72,
+          "qid": "1121",
+          "question": "Synaptic activity enhances local release of brain derived neurotrophic factor from postsynaptic dendrites.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 643.9508000003116,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 73,
+          "qid": "380",
+          "question": "Enhanced early production of inflammatory chemokines improves viral control in the lung.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 671.3913999992656,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 74,
+          "qid": "593",
+          "question": "Incidence of heart failure decreased by 10% in women since 1979.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 610.0690000021132,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 75,
+          "qid": "1185",
+          "question": "The US health care system can save up to $750 million if 7% of patients waiting for kidney transplants participate in the optimized national kidney paired donation program.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 595.2326000005996,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 76,
+          "qid": "770",
+          "question": "Metastatic colorectal cancer treated with a single agent fluoropyrimidines resulted in reduced efficacy and lower quality of life when compared with oxaliplatin-based chemotherapy in elderly patients.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 780.4371000020183,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 77,
+          "qid": "936",
+          "question": "Peroxynitrite is required for nitration of TCR/CD8.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1517.7607000005082,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 78,
+          "qid": "1021",
+          "question": "Rapid up-regulation and higher basal expression of interferon-induced genes reduce survival of granule cell neurons that are infected by West Nile virus.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 607.2198000001663,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 79,
+          "qid": "212",
+          "question": "CR is associated with higher methylation age.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 715.077900000324,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 80,
+          "qid": "130",
+          "question": "Articles published in open access format are more likely to be cited than traditional journals.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 763.2306000014069,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 81,
+          "qid": "960",
+          "question": "Polymeal nutrition reduces cardiovascular mortality.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 579.0969000008772,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 82,
+          "qid": "1262",
+          "question": "The repair of Cas9-induced double strand breaks in human DNA is error-prone.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 591.675599996961,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 83,
+          "qid": "475",
+          "question": "Glycolysis is one of the primary glycometabolic pathways in cells.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 813.7343999987934,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 84,
+          "qid": "619",
+          "question": "Increased vessel density along with a reduction in fibrosis decreases the efficacy of chemotherapy treatments.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 716.398600001412,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 85,
+          "qid": "781",
+          "question": "Mice that lack Interferon-γ or its receptor exhibit high resistance to experimental autoimmune myocarditis.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1020.9539000024961,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 86,
+          "qid": "1029",
+          "question": "Reduced responsiveness to interleukin-2 in regulatory T cells is associated with greater resistance to autoimmune diseases such as Type 1 Diabetes.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 625.7593000009365,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 87,
+          "qid": "536",
+          "question": "Hypocretin neurones induce panicprone state in rats.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 544.3314000003738,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 88,
+          "qid": "171",
+          "question": "Basophils counteract disease development in patients with systemic lupus erythematosus (SLE).",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 625.7760999978927,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 89,
+          "qid": "1319",
+          "question": "Transplanted human glial cells can differentiate within the host animal.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 610.8682999984012,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 90,
+          "qid": "793",
+          "question": "Mitochondria are uninvolved in apoptosis.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 584.3042000014975,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 91,
+          "qid": "327",
+          "question": "Deletion of αvβ8 does not result in a spontaneous inflammatory phenotype.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1118.6935000005178,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 92,
+          "qid": "1187",
+          "question": "The YAP1 and TEAD complex tanslocates into the nucleus where it interacts with transcription factors and DNA-binding proteins that modulate target gene transcription.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 536.5978999980143,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 93,
+          "qid": "49",
+          "question": "ADAR1 binds to Dicer to cleave pre-miRNA.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1005.3956000010658,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 94,
+          "qid": "180",
+          "question": "Blocking the interaction between TDP-43 and respiratory complex I proteins ND3 and ND6 leads to increased TDP-43-induced neuronal loss.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 971.661799998401,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 95,
+          "qid": "1339",
+          "question": "Ultrasound guidance significantly raises the number of traumatic procedures when attempting needle insertion.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 628.2494000006409,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 96,
+          "qid": "239",
+          "question": "Cellular aging closely links to an older appearance.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1144.4893000007141,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 97,
+          "qid": "1225",
+          "question": "The locus rs647161 is associated with colorectal carcinoma.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 594.0455999989354,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 98,
+          "qid": "1385",
+          "question": "cSMAC formation enhances weak ligand signalling.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 778.9324000004854,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 99,
+          "qid": "1271",
+          "question": "The severity of cardiac involvement in amyloidosis can be described by the degree of transmurality of late gadolinium enhancement in MRI.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 621.554000001197,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 100,
+          "qid": "1110",
+          "question": "Suboptimal nutrition is not predictive of chronic disease",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 692.129399998521,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 101,
+          "qid": "845",
+          "question": "Neutrophil extracellular traps (NETs) are released by ANCA-stimulated neutrophils.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 697.5151000006008,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 102,
+          "qid": "880",
+          "question": "Occupancy of ribosomes by IncRNAs mirror 5 0-UTRs",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 637.7858000014385,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 103,
+          "qid": "295",
+          "question": "Crosstalk between dendritic cells (DCs) and innate lymphoid cells (ILCs) is important in the regulation of intestinal homeostasis.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 778.0653999980132,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 104,
+          "qid": "1273",
+          "question": "The sliding activity of kinesin-8 protein Kip3 promotes bipolar spindle assembly.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 602.1401999969385,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 105,
+          "qid": "921",
+          "question": "Participating in six months of physical activity improves cognitive functioning.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1171.0512999998173,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 106,
+          "qid": "1086",
+          "question": "Sildenafil improves erectile function in men who experience sexual dysfunction as a result of the use of SSRI antidepressants.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 564.47610000032,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 107,
+          "qid": "729",
+          "question": "Lymphadenopathy is observed in knockin mouse lacking the SHP-2 MAPK pathway.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 816.6625000012573,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 108,
+          "qid": "525",
+          "question": "Histone demethylase recruitment and a transient decrease in histone methylation is necessary for ligand-dependent induction of transcription by nuclear receptors.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 857.351300001028,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 109,
+          "qid": "141",
+          "question": "Auditory entrainment is strengthened when people see congruent visual and auditory information.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 634.8678999966069,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 110,
+          "qid": "957",
+          "question": "Podocytes are motile and migrate in the presence of injury.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1140.298599999369,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 111,
+          "qid": "578",
+          "question": "In mouse models, the loss of CSF1R facilitates MOZ-TIF2-induced leuekmogenesis.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 602.5565000018105,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 112,
+          "qid": "56",
+          "question": "APOE4 expression in iPSC-derived neurons increases AlphaBeta production and tau phosphorylation causing GABA neuron degeneration.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 699.1596000007121,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 113,
+          "qid": "613",
+          "question": "Increased microtubule acetylation repairs LRRK2 Roc-COR domain mutation induced locomotor deficits.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 654.0434999988065,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 114,
+          "qid": "1180",
+          "question": "The PRR MDA5 is a sensor of RNA virus infection.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 713.6671999978716,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 115,
+          "qid": "718",
+          "question": "Low nucleosome occupancy correlates with low methylation levels across species.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 709.8132999999507,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 116,
+          "qid": "216",
+          "question": "CX3CR1 on the Th2 cells impairs T cell survival",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1149.2847000008624,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 117,
+          "qid": "641",
+          "question": "Insomnia can be effectively treated with cognitive behavioral therapy.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 596.3403999994625,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 118,
+          "qid": "1221",
+          "question": "The genomic aberrations found in matasteses are very similar to those found in the primary tumor.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 659.5625999980257,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 119,
+          "qid": "274",
+          "question": "Combination nicotine replacement therapies with varenicline or bupropion lead to significantly higher long-term abstinence rates at 52 weeks than varenicline monotherapy.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 946.6358999998192,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 120,
+          "qid": "279",
+          "question": "Commelina yellow mottle virus' (ComYMV) genome consists of 7489 baise pairs.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 917.6824999995006,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 121,
+          "qid": "993",
+          "question": "Pyridostatin destabilizes the G - quadruplex in the telomeric region.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 681.2228000017058,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 122,
+          "qid": "275",
+          "question": "Combining phosphatidylinositide 3-kinase and MEK 1/2 inhibitors is effective at treating KRAS mutant tumors.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 897.6581999995688,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 123,
+          "qid": "823",
+          "question": "N348I mutations cause resistance to zidovudine (AZT).",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 648.7159000025713,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 124,
+          "qid": "598",
+          "question": "Incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 591.6777999991609,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 125,
+          "qid": "1019",
+          "question": "Rapid phosphotransfer rates govern fidelity in two component systems",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 636.1944999989646,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 126,
+          "qid": "1359",
+          "question": "Varenicline monotherapy is more effective after 12 weeks of treatment compared to combination nicotine replacement therapies with varenicline or bupropion.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1143.5315999988234,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 127,
+          "qid": "1132",
+          "question": "TCR/CD3 microdomains are a required to induce the immunologic synapse to activate T cells.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 580.3023999978905,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 128,
+          "qid": "148",
+          "question": "Autophagy declines in aged organisms.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1064.336399998865,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 129,
+          "qid": "1274",
+          "question": "The tip of the inner tube of the toxic type VI secretion system (T6SS) antibacterial effector in Escherichia coli (E. coli) carries toxic effector proteins.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 569.9409000008018,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 130,
+          "qid": "1049",
+          "question": "Ribosomopathies have a low degree of cell and tissue specific pathology.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 617.6369000022532,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 131,
+          "qid": "540",
+          "question": "Hypothalamic glutamate neurotransmission is crucial to energy balance.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1079.1224999993574,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 132,
+          "qid": "415",
+          "question": "Female carriers of the Apolipoprotein E4 (APOE4) allele have increased risk for dementia.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 623.3716000024287,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 133,
+          "qid": "1266",
+          "question": "The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 597.3690999999235,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 134,
+          "qid": "129",
+          "question": "Articles published in open access format are less likely to be cited than traditional journals.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 657.5097999993886,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 135,
+          "qid": "298",
+          "question": "Cytochrome c is released from the mitochondrial intermembrane space to cytosol during apoptosis.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1003.9818000004743,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 136,
+          "qid": "728",
+          "question": "Ly6C hi monocytes have a lower inflammatory capacity than Ly6C lo monocytes.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 669.5047000030172,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 137,
+          "qid": "549",
+          "question": "IRG1 has antiviral effects against neurotropic viruses.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 667.5962999979674,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 138,
+          "qid": "137",
+          "question": "Asymptomatic visual impairment screening in elderly populations does not lead to improved vision.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 730.8408000026247,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 139,
+          "qid": "744",
+          "question": "Macropinocytosis contributes to a cell's supply of amino acids via the intracellular uptake of protein.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 579.3530999981158,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 140,
+          "qid": "185",
+          "question": "Breast cancer development is determined exclusively by genetic factors.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 2138.0681000009645,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 141,
+          "qid": "1041",
+          "question": "Replacement of histone H2A with H2A.Z slows gene activation in yeasts by stabilizing +1 nucleosomes.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "SUPPORT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 2106.2792999982776,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 142,
+          "qid": "882",
+          "question": "Omnivores produce less trimethylamine N-oxide from dietary I-carnitine than vegetarians.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1364.2524999995658,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 143,
+          "qid": "70",
+          "question": "Activation of PPM1D suppresses p53 function.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1113.2954999993672,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 144,
+          "qid": "521",
+          "question": "High-sensitivity cardiac troponin T (HSCT-T) dosage may not be diagnostic if the onset of symptoms occurs less than 3 hours before acute myocardial injury (AMI).",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 647.8733000003558,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 145,
+          "qid": "693",
+          "question": "Leuko-reduced blood reduces infectious complications in red blood cell transfusion.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 594.534299998486,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 146,
+          "qid": "723",
+          "question": "Ly49Q directs the organization of neutrophil migration to inflammation sites by regulating membrane raft functions.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1066.4709000011499,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 147,
+          "qid": "146",
+          "question": "Autologous transplantation of mesenchymal stem cells has lower rates of rejection than induction therapy with anti-interleukin-2 receptor antibodies.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 638.8713000014832,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 148,
+          "qid": "756",
+          "question": "Many proteins in human cells can be post-translationally modified at lysine residues via acetylation.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 611.9003999992856,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 149,
+          "qid": "1298",
+          "question": "Thigh-length graduated compression stockings (GCS) did not reduce deep vein thrombosis in patients admitted to hospital who are immobile because of acute stroke.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 631.9411000004038,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 150,
+          "qid": "1352",
+          "question": "Upregulation of mosGCTL-1 is induced upon infection with West Nile virus.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 938.979599999584,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 151,
+          "qid": "674",
+          "question": "LDL cholesterol has no involvement in the development of cardiovascular disease.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 683.0445999985386,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 152,
+          "qid": "1290",
+          "question": "There is an inverse relationship between hip fractures and statin use.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1032.2028000009595,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 153,
+          "qid": "233",
+          "question": "Cell autonomous sex determination in somatic cells does not occur in Galliformes.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 715.9076999996614,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 154,
+          "qid": "1216",
+          "question": "The extracellular domain of TMEM27 is cleaved in human beta cells.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1118.91789999936,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 155,
+          "qid": "692",
+          "question": "Leuko-increased blood increases infectious complications in red blood cell transfusion.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 686.2599000014598,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 156,
+          "qid": "1320",
+          "question": "Transplanted human glial progenitor cells are incapable of forming a neural network with host animals' neurons.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 824.2556000004697,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 157,
+          "qid": "236",
+          "question": "Cell autonomous sex determination in somatic cells occurs in Passeriformes.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 775.5543999992369,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 158,
+          "qid": "5",
+          "question": "1/2000 in UK have abnormal PrP positivity.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 679.2462000012165,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 159,
+          "qid": "533",
+          "question": "Hyperfibrinogenemia increases rates of femoropopliteal bypass thrombosis.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 606.8132000000332,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 160,
+          "qid": "1140",
+          "question": "Taking 400mg of α-tocopheryl acetate helps to prevent prostate cancer.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 698.3383999977377,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 161,
+          "qid": "873",
+          "question": "Obesity is determined solely by environmental factors.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 669.5459000002302,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 162,
+          "qid": "386",
+          "question": "Errors in peripheral IV drug administration are most common during bolus administration and multiple-step medicine preparations.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 644.3327000015415,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 163,
+          "qid": "832",
+          "question": "NFAT4 activation requires IP3R-mediated Ca2+ mobilization.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1607.1090000004915,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 164,
+          "qid": "1337",
+          "question": "Ubiquitin ligase UBC13 generates a K63-linked polyubiquitin moiety at PCNA K164.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 618.9464999988559,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 165,
+          "qid": "314",
+          "question": "Deamination of cytidine to uridine on the minus strand of viral DNA results in catastrophic G-to-A mutations in the viral genome.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 613.4352000008221,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 166,
+          "qid": "1104",
+          "question": "Stroke patients with prior use of direct oral anticoagulants have a lower risk of in-hospital mortality than stroke patients with prior use of warfarin.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 585.0859999991371,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 167,
+          "qid": "1382",
+          "question": "aPKCz causes tumour enhancement by affecting glutamine metabolism.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1101.345200000651,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 168,
+          "qid": "1163",
+          "question": "The DdrB protein from Deinococcus radiodurans is an alternative SSB.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 626.3451999984682,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 169,
+          "qid": "985",
+          "question": "Pseudogene PTENP1 regulates the expression of PTEN by functioning as an miRNA decoy.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 667.9986999988614,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 170,
+          "qid": "431",
+          "question": "FoxO3a activation in neuronal death is mediated by reactive oxygen species (ROS).",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 625.1821000005293,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 171,
+          "qid": "385",
+          "question": "Epigenetic modulating agents (EMAs) modulate antitumor immune response in a cancer model system.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 802.1155999995244,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 172,
+          "qid": "143",
+          "question": "Autologous transplantation of mesenchymal stem cells causes fewer opportunistic infections than induction therapy with anti-interleukin-2 receptor antibodies.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 731.3409999987925,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 173,
+          "qid": "53",
+          "question": "ALDH1 expression is associated with poorer prognosis in breast cancer.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 581.9621999980882,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 174,
+          "qid": "54",
+          "question": "AMP-activated protein kinase (AMPK) activation increases inflammation-related fibrosis in the lungs.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 696.0337000018626,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 175,
+          "qid": "837",
+          "question": "NR5A2 is important in development of endometrial tissues.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 835.8205000004091,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 176,
+          "qid": "1144",
+          "question": "Taxation of sugar-sweetened beverages had no effect on the incidence rate of type II diabetes in India.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1018.069400000968,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 177,
+          "qid": "142",
+          "question": "Autologous transplantation of mesenchymal stem cells causes a higher rate of opportunistic infections than induction therapy with anti-interleukin-2 receptor antibodies.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 688.4217999977409,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 178,
+          "qid": "1062",
+          "question": "S-nitrosylated GAPDH physiologically transnitrosylates histone deacetylases.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1002.1352999974624,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 179,
+          "qid": "1303",
+          "question": "Tirasemtiv has no effect on fast-twitch muscle.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 704.6783000005234,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 180,
+          "qid": "163",
+          "question": "Bariatric surgery has a positive impact on mental health.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 730.887800000346,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 181,
+          "qid": "217",
+          "question": "CX3CR1 on the Th2 cells promotes T cell survival",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 814.7142999987409,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 182,
+          "qid": "399",
+          "question": "Exposure to fine particulate air pollution is relate to anxiety prevalence.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 771.632199997839,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 183,
+          "qid": "452",
+          "question": "Gene expression does not vary appreciably across genetically identical cells.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 724.369999999908,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 184,
+          "qid": "532",
+          "question": "Hyperfibrinogenemia decreases rates of femoropopliteal bypass thrombosis.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1337.4113999998372,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 185,
+          "qid": "51",
+          "question": "ALDH1 expression is associated with better breast cancer outcomes.",
+          "ground_truths": [
+            "CONTRADICT"
+          ],
+          "answer": "INSUFFICIENT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1087.0273000000452,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 186,
+          "qid": "179",
+          "question": "Birth-weight is positively associated with breast cancer.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "CONTRADICT",
+          "em": 0.0,
+          "f1": 0.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 1135.9679999986838,
+          "is_warmup": false
+        },
+        {
+          "query_idx": 187,
+          "qid": "1241",
+          "question": "The myocardial lineage develops from cardiac progenitors of mesodermal origin.",
+          "ground_truths": [
+            "SUPPORT"
+          ],
+          "answer": "SUPPORT",
+          "em": 1.0,
+          "f1": 1.0,
+          "task_type": "fact_checking",
+          "exit_mode": "CB",
+          "total_ms": 933.3824999994249,
+          "is_warmup": false
+        }
+      ]
+    }
+  }
+}

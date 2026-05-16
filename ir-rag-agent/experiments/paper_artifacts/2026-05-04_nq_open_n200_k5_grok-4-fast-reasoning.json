@@ -1,0 +1,35 @@
+{
+  "config": {
+    "dataset": "nq_open",
+    "n": 200,
+    "top_k": 5,
+    "seed": 42,
+    "llm": "grok-4-fast-reasoning",
+    "warmup_n": 20,
+    "exits": [
+      "L12",
+      "L10"
+    ]
+  },
+  "absorption": {
+    "delta_em_rel": NaN,
+    "delta_ndcg_rel": -0.20805497232296247,
+    "absorption": NaN,
+    "guard_status": "ok",
+    "absorption_mean": NaN,
+    "ci95_low": NaN,
+    "ci95_high": NaN,
+    "n_valid": 0,
+    "guard_warnings": {}
+  },
+  "results": {
+    "L12": {
+      "agg": {},
+      "records": []
+    },
+    "L10": {
+      "agg": {},
+      "records": []
+    }
+  }
+}

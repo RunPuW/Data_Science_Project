@@ -1,0 +1,2544 @@
+{
+  "config": {
+    "artifact": "F:\\536rag\\ir-rag-agent\\experiments\\paper_artifacts\\2026-05-04_nq_open_n200_k5_gpt-4o-mini.json",
+    "judge_model": "gpt-4o"
+  },
+  "p_abs_judge": {
+    "numerator": 77,
+    "denominator": 90,
+    "ratio": 0.8555555555555555,
+    "ci95": [
+      0.7683993769120605,
+      0.9136009299880774
+    ]
+  },
+  "p_strong_judge": {
+    "numerator": 5,
+    "denominator": 17,
+    "ratio": 0.29411764705882354
+  },
+  "p_abs_em": {
+    "numerator": 44,
+    "denominator": 55,
+    "ratio": 0.8
+  },
+  "per_query": {
+    "L12": {
+      "who was the main character in their eyes were watching god": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.5,
+        "answer": "Janey Crawford.",
+        "gold": "Janie Crawford"
+      },
+      "where are haploid cells found in the human body": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "In gametes.",
+        "gold": "sperm"
+      },
+      "when did the ship hector arrived in pictou": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1773"
+      },
+      "who came up with the idea of the transcontinental railroad": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "Dr. Hartwell Carver"
+      },
+      "where was a hologram for the king filmed": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.4444444444444445,
+        "answer": "Morocco, Egypt, Berlin, Düsseldorf.",
+        "gold": "Morocco"
+      },
+      "which battle ended britain's support for the south": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide this information.",
+        "gold": "Battle of Antietam"
+      },
+      "which body system differentiates a male from a female": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "Reproductive system.",
+        "gold": "the external genitalia"
+      },
+      "who sing say you won't let go": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "James Arthur"
+      },
+      "when was the first documented case of tool mark identification": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1835"
+      },
+      "book series about the end of the world": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Left Behind",
+        "gold": "Left Behind"
+      },
+      "who plays the dad in girl meets world": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Ben Savage",
+        "gold": "Ben Savage"
+      },
+      "what is the value of the currency in paraguay": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.20000000000000004,
+        "answer": "1 US dollar = 5,770 guaraníes.",
+        "gold": "126 PYG to 1 USD"
+      },
+      "who sings the song i want to go outside in the rain": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Milira"
+      },
+      "where are the mitochondria located in the sperm": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "In the midpiece.",
+        "gold": "midpiece"
+      },
+      "who sang the song tell me something good": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Rufus and Chaka Khan.",
+        "gold": "Rufus and Chaka Khan"
+      },
+      "a country having an island location and a country having continental location": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Micronesia; Madagascar",
+        "gold": "Australia"
+      },
+      "the fellowship of the ring director's cut length": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.22222222222222224,
+        "answer": "Approximately 30 minutes longer than the theatrical cut.",
+        "gold": "228 minutes"
+      },
+      "who played mark on the show the rifleman": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "Johnny Crawford",
+        "gold": "John Ernest Crawford"
+      },
+      "when did david akers kick the 63 yard field goal": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "September 9, 2012"
+      },
+      "where is simple squamous epithelium found in the body": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.7272727272727273,
+        "answer": "Capillaries, alveoli, glomeruli, outer layer of skin.",
+        "gold": "alveoli"
+      },
+      "what is the definition of the word hosanna": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "A cry expressing an appeal for divine help.",
+        "gold": "save, rescue, savior"
+      },
+      "where is the tibia and fibula bone located": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "Right leg.",
+        "gold": "leg"
+      },
+      "when did the sims 4 toddlers come out": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "January 2017"
+      },
+      "where does cleavage of the peptide bond by chymotrypsin occur": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Small intestine.",
+        "gold": "digestive systems"
+      },
+      "who has won the most world series in baseball": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "the New York Yankees"
+      },
+      "when does wonder woman come out on blue ray": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "September 19, 2017.",
+        "gold": "September 19, 2017"
+      },
+      "who took the first steps on the moon in 1969": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Neil Armstrong",
+        "gold": "Neil Armstrong"
+      },
+      "who won the mvp for the national league": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Giancarlo Stanton.",
+        "gold": "Stanton, Giancarlo"
+      },
+      "who inaugurated 'world teachers' day'": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "UNESCO"
+      },
+      "when did rob dyrdek's fantasy factory end": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "March 5, 2015"
+      },
+      "which layer of the meninges is connected to the brain": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Pia mater",
+        "gold": "pia mater"
+      },
+      "who played the wicked witch in wicked on broadway": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "Rachel Tucker.",
+        "gold": "Rachel Kelly Tucker"
+      },
+      "when does the new gotham season come out": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "September 21, 2017"
+      },
+      "who sang the song one of these nights": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Eagles",
+        "gold": "American rock band Eagles"
+      },
+      "when were the words under god added to the pledge": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5,
+        "answer": "June 14, 1954.",
+        "gold": "on Flag Day in 1954"
+      },
+      "who played big enos in smokey and the bandit": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Pat McCormick.",
+        "gold": "Pat McCormick"
+      },
+      "which mirror is used in vehicles for rear view": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "rear-view mirror"
+      },
+      "where does the red wolf live in the world": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "the southeastern United States"
+      },
+      "how many episodes of touching evil are there": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "16 episodes.",
+        "gold": "16"
+      },
+      "when did men's curling start in the olympics": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1924"
+      },
+      "when did the last volcano erupt in iceland": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide enough information.",
+        "gold": "2010"
+      },
+      "when boy meets girl waiting for a star to fall": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1988"
+      },
+      "who was an early advocate for using scientific methods based on inductive reasoning": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "William Whewell",
+        "gold": "Aristotle"
+      },
+      "when did lionel messi play his first game for barcelona": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "16 October 2004.",
+        "gold": "2002"
+      },
+      "region of antarctica where march of the penguins filmed": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Adélie Land",
+        "gold": "Dumont d'Urville in Adélie Land"
+      },
+      "who did america declare war on in ww1": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5,
+        "answer": "Germany and Austria-Hungary.",
+        "gold": "Austria-Hungary"
+      },
+      "who painted the ceiling of the florence cathedral": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Giorgio Vasari and Federico Zuccari.",
+        "gold": "Giorgio Vasari"
+      },
+      "who did johnny manziel play college football for": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Texas A&M University",
+        "gold": "Texas A&M"
+      },
+      "where did the battle of corinth take place": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Corinth, Mississippi.",
+        "gold": "in Corinth, Mississippi"
+      },
+      "why does cooling water run through the condenser": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "condense the steam"
+      },
+      "what is the purpose of a jake brake": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "To slow the vehicle.",
+        "gold": "slowing the vehicle"
+      },
+      "who was the aztec ruler when the spanish arrived": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Moctezuma II",
+        "gold": "Moctezuma II"
+      },
+      "what's the average lifespan of a basset hound": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Median 10–12 years"
+      },
+      "how many terms can a mayor serve in texas": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "Two consecutive terms.",
+        "gold": "two four-year terms"
+      },
+      "mention the chemical change that proinsulin undergo to be able to act as mature insulin": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Cleavage of C-peptide.",
+        "gold": "post translational modification"
+      },
+      "the witch and the hundred knight 2 us release": {
+        "judge_ok": false,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "March 2018.",
+        "gold": "March 27, 2018"
+      },
+      "who discovered the atom and in what year": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "early 1800s"
+      },
+      "who was the original host of what's my line": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "John Charles Daly.",
+        "gold": "John Daly"
+      },
+      "when was the suite life of zack and cody made": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "The show ended on September 1, 2008.",
+        "gold": "March 18, 2005"
+      },
+      "who gets first pick of fa cup games": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "BBC"
+      },
+      "who did dwight howard play for last year": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Atlanta Hawks"
+      },
+      "who does the voice of nelson on simpsons": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Nancy Jean Cartwright"
+      },
+      "another name for the torso is the blank region of the body": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "trunk",
+        "gold": "trunk"
+      },
+      "when did the word of wisdom become mandatory": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "February 1834"
+      },
+      "when is the running of the bulls held in spain": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "6–14 July.",
+        "gold": "6–14 July"
+      },
+      "when did the nba start playing zone defense": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "2002"
+      },
+      "where does the pulmonary trunk receive blood from": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "Right side of the heart.",
+        "gold": "the right ventricle"
+      },
+      "who scored the most points in a game nba history": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Wilt Chamberlain",
+        "gold": "Wilt Chamberlain"
+      },
+      "what is the meaning of the name comanche": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Enemy.",
+        "gold": "enemy"
+      },
+      "who won an oscar for schindler's list": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "Steven Zaillian"
+      },
+      "the duluth model is an intervention program that emphasizes": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "re-education"
+      },
+      "who sings the rap in baby by justin bieber": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Ludacris.",
+        "gold": "Ludacris"
+      },
+      "how many books are in the one piece series": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "77 volumes",
+        "gold": "83"
+      },
+      "when did sweet caroline start at red sox games": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1997"
+      },
+      "what was the lowest barometric pressure for hurricane irma": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "914 mbar (hPa)"
+      },
+      "who performed the halftime show at super bowl 51": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Lady Gaga"
+      },
+      "where was because i could not stop for death published": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1890"
+      },
+      "who was the buccaneers qb when they won the superbowl": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Brad Johnson",
+        "gold": "Brad Johnson"
+      },
+      "who played alex cross in along came a spider": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Morgan Freeman"
+      },
+      "authorities involved in formulating accounting standard in india": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "government department"
+      },
+      "when did the first movie of harry potter come out": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "16 November 2001.",
+        "gold": "16 November 2001"
+      },
+      "when did the prr first begin its passenger service between pittsburgh and philadelphia": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "by 1854"
+      },
+      "who is tinker air force base named after": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Major General Clarence L. Tinker"
+      },
+      "who plays poppy in the beat goes on": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Amanda Leighton"
+      },
+      "when did response to state of the union start": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "1966",
+        "gold": "in 1966"
+      },
+      "what are the names of the hunger games": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5714285714285715,
+        "answer": "The Hunger Games, Catching Fire, Mockingjay.",
+        "gold": "The Hunger Games"
+      },
+      "where is the inscription on the statue of liberty": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "On the tablet in Liberty's left hand.",
+        "gold": "The New Colossus"
+      },
+      "who is the young man in hawthorne's my kinsman major molineux": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not contain enough information.",
+        "gold": "Robin"
+      },
+      "how did leo dalton die in silent witness": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "Killed in an explosion.",
+        "gold": "in an explosion"
+      },
+      "when does thomas rhett's new album come out": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "September 8, 2017"
+      },
+      "what is the central idea of the poem the rime of ancient mariner": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6,
+        "answer": "Violation of nature and its psychological effects.",
+        "gold": "a violation of nature"
+      },
+      "when was south african youth day first celebrated": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1976"
+      },
+      "when was child benefit paid for the first child": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "1975"
+      },
+      "who is the lead singer of depeche mode": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5,
+        "answer": "Dave Gahan.",
+        "gold": "David Gahan"
+      },
+      "which animal is the carrier of the h1n1 virus": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Pigs.",
+        "gold": "Pig"
+      },
+      "architectural elements forming rib vaults eg wells cathedral": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "an armature of piped masonry"
+      },
+      "where does the last name baca come from": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "New Mexico"
+      },
+      "where was thomas and the magic railroad filmed": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "the Isle of Man"
+      },
+      "the rule of the three rightly guided caliphs was called": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "The Rashidun Caliphate.",
+        "gold": "Rashidun"
+      },
+      "created propaganda to support the war effort & encourage the sale of war bonds": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The War Advertising Board.",
+        "gold": "the government"
+      },
+      "who is dylan's father in bates motel": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "Caleb Calhoun.",
+        "gold": "Norma's brother, Caleb"
+      },
+      "when did lord howe island became a world heritage site": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "in 1982"
+      },
+      "when was harry potter and the philosophers stone published": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "1997",
+        "gold": "in 1997"
+      },
+      "who destroyed the first temple and exiled the two tribes of judah to babylon": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "Nebuchadnezzar II.",
+        "gold": "Nebuchadnezzar"
+      },
+      "who is the actor that plays sneaky pete": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Giovanni Ribisi.",
+        "gold": "Giovanni Ribisi"
+      },
+      "who sang smoke gets in your eyes first": {
+        "judge_ok": false,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Tamara Drasin.",
+        "gold": "Gertrude Niesen"
+      },
+      "which president supported the creation of the environmental protection agency (epa)": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Richard Nixon",
+        "gold": "Richard Nixon"
+      },
+      "where does the phrase dressed to the nines": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "Scots origin.",
+        "gold": "Scots in origin"
+      },
+      "when was the r10+20 summit in rio de janeiro held": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 1.0,
+        "answer": "June 13 to 22, 2012.",
+        "gold": "June 2012"
+      },
+      "where does the coral sea meet the pacific ocean": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "In the east.",
+        "gold": "in the east"
+      },
+      "when did hollywood become the centre of the film industry": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "1920s",
+        "gold": "1912"
+      },
+      "who was assassinated during a visit to sarajevo in bosnia": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.7499999999999999,
+        "answer": "Archduke Franz Ferdinand.",
+        "gold": "Archduke Franz Ferdinand of Austria"
+      },
+      "what is the main industry in the canadian shield": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Mining.",
+        "gold": "mining"
+      },
+      "where is the country music hall of fame located": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Nashville, Tennessee.",
+        "gold": "Nashville, Tennessee"
+      },
+      "what does the msc in msc cruises stand for": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Mediterranean Shipping Company S.A."
+      },
+      "who played jennifer in back to the future": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "Claudia Wells",
+        "gold": "Claudia Grace Wells"
+      },
+      "where did the idea of a unicorn come from": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.16666666666666666,
+        "answer": "Ancient seals, Greek accounts, and biblical references.",
+        "gold": "Greek writers of natural history"
+      },
+      "who sings two pints of lager and a packet of crisps": {
+        "judge_ok": false,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Splodgenessabounds.",
+        "gold": "Christian Henson"
+      },
+      "most home runs by 2 teammates in a season": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "115"
+      },
+      "who formed and first came to the colony of maryland": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "George Calvert.",
+        "gold": "the English"
+      },
+      "who introduced the first chrismas tree to the uk": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Charlotte of Mecklenburg-Strelitz.",
+        "gold": "Charlotte of Mecklenburg-Strelitz"
+      },
+      "who represents the insured in the investigation of a claim": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not contain enough information.",
+        "gold": "Public adjusters"
+      },
+      "how much is a 72 oz steak at the big texan": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "$72"
+      },
+      "who were the judges on dancing on ice 2014": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "Robin Cousins, Jason Gardiner, Karen Barber, Ashley Roberts.",
+        "gold": "Jason Gardiner"
+      },
+      "when did the lion king start on broadway": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "October 15, 1997.",
+        "gold": "Broadway"
+      },
+      "when does jo come in grey's anatomy": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "Season nine premiere.",
+        "gold": "season 9"
+      },
+      "who is edmund on days of our lives": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Adam Caine"
+      },
+      "where did the crown of thorns starfish come from": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Indo-Pacific"
+      },
+      "who did the voiceover in michael jackson's thriller": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Vincent Price"
+      },
+      "where is the suez canal located on a map": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Egypt"
+      },
+      "when does the next apollo book come out": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "May 1, 2018.",
+        "gold": "May 1, 2018"
+      },
+      "what is cain and abel software used for": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Password recovery.",
+        "gold": "password recovery"
+      },
+      "what episode of pll does jenna get her sight back": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "If These Dolls Could Talk"
+      },
+      "what is the meaning of lord shiva lingam": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.28571428571428575,
+        "answer": "Symbol of Shiva.",
+        "gold": "reminds of the Omnipotent Lord"
+      },
+      "how many players on the line of scrimmage in american football": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "At least seven players.",
+        "gold": "at least seven players"
+      },
+      "what is the setting of a dolls house": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "a Norwegian town circa 1879"
+      },
+      "what are the active materials of a lead acid battery": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Lead"
+      },
+      "yo la tengo theres a riot going on release date": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "March 16, 2018"
+      },
+      "how many strong verbs are there in german": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "More than 200.",
+        "gold": "more than 200"
+      },
+      "when was the first nuclear power plant opened": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "December 20, 1951"
+      },
+      "all the motor neurons that control the skeletal muscles are": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Somatic motor neurons.",
+        "gold": "efferent nerves"
+      },
+      "product-market fit means being in a good market with a product that can satisfy that market": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "True.",
+        "gold": "Mark Andreessen"
+      },
+      "the chinese dragons are protectors of how many seas diggy": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Four seas.",
+        "gold": "Four Seas"
+      },
+      "what was the real name of saudi arabia": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide this information.",
+        "gold": "the Saudi Arab kingdom"
+      },
+      "how many champions league trophies does arsenal have": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "13"
+      },
+      "who did the central powers defeat on the eastern front before concentrating back on france": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The Russians.",
+        "gold": "the Russian army"
+      },
+      "who is the actor who plays king joffrey": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Jack Gleeson",
+        "gold": "Jack Gleeson"
+      },
+      "where does the term jack mormon come from": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Nineteenth-century America.",
+        "gold": "Jackson County, Missouri"
+      },
+      "who drives the number 95 car in nascar": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "Michael McDowell",
+        "gold": "Michael Christopher McDowell"
+      },
+      "who played shmuel in the boy in the striped pyjamas": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Jack Scanlon.",
+        "gold": "Jack Scanlon"
+      },
+      "what album is sacrifice by elton john on": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Sleeping with the Past",
+        "gold": "Sleeping with the Past."
+      },
+      "what is the largest bill in american money": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "$100",
+        "gold": "$100"
+      },
+      "who killed missy in a bend in the road": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Brian"
+      },
+      "which is the default file extension for an audio file in windows media player": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "WMA",
+        "gold": "Windows Playlist (WPL)"
+      },
+      "what are the roles of international monetary fund": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.15384615384615383,
+        "answer": "Oversee exchange rates, provide short-term capital, promote economic growth, prevent financial crises, conduct economic surveillance, offer policy advice, and assist in macroeconomic stability.",
+        "gold": "foster global monetary cooperation"
+      },
+      "where did the allies go after north africa": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Italy.",
+        "gold": "Italy"
+      },
+      "where does a roadrunner live in the desert": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "mountainous shrubland"
+      },
+      "who is the president of usa right now": {
+        "judge_ok": false,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Donald Trump",
+        "gold": "Donald Trump"
+      },
+      "who is given credit for the gnu initiative": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Richard Stallman",
+        "gold": "Richard Stallman"
+      },
+      "china in chinese is called zhongguo which means": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.28571428571428575,
+        "answer": "\"Central state\" or \"middle nation.\"",
+        "gold": "Central States"
+      },
+      "where is gall bladder situated in human body": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Beneath the liver.",
+        "gold": "beneath the liver"
+      },
+      "when did the age of new media began": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Around 2004.",
+        "gold": "the 1980s"
+      },
+      "who is the king and queen of the netherlands": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5714285714285715,
+        "answer": "King Willem-Alexander and Queen Máxima.",
+        "gold": "Queen Máxima of the Netherlands"
+      },
+      "where did this case of product tampering occur": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not mention product tampering.",
+        "gold": "the Chicago metropolitan area"
+      },
+      "what ethnic group celebrates its contribution to america in october": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Filipino Americans",
+        "gold": "Filipino Americans"
+      },
+      "how many characters are present in icd-10 codes": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not specified.",
+        "gold": "7"
+      },
+      "what is the meaning of the dragon boat festival": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.7272727272727272,
+        "answer": "Celebration of fealty and filial piety.",
+        "gold": "commemorating fealty and filial piety"
+      },
+      "who caused to build qutub minar in delhi": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Qutb-ud-din Aybak.",
+        "gold": "Iltutmish"
+      },
+      "how many seasons are there for lost girl": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "Five seasons.",
+        "gold": "5"
+      },
+      "where was the original flight of the phoenix filmed": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.3333333333333333,
+        "answer": "California and Arizona.",
+        "gold": "20th Century-Fox Studios"
+      },
+      "who plays addison shepherd on grey's anatomy": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "Kate Walsh",
+        "gold": "Kathleen Erin Walsh"
+      },
+      "what flag is red and has a gold star": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Flag of Vietnam.",
+        "gold": "flag of Vietnam"
+      },
+      "what time do tam tams start in montreal": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "around 10:30am"
+      },
+      "hazels boyfriend in the fault in our stars": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Augustus Waters",
+        "gold": "Augustus Waters"
+      },
+      "when does season 5 of ruby come out": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "October 14, 2017.",
+        "gold": "October 14, 2017"
+      },
+      "when did disney art of animation resort open": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "May 31, 2012.",
+        "gold": "May 31, 2012"
+      },
+      "who is the originator of the plan-do-check-act model of performance improvement": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "W. Edwards Deming.",
+        "gold": "W. Edwards Deming"
+      },
+      "who commissioned the first christmas card in 1943": {
+        "judge_ok": false,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Sir Henry Cole.",
+        "gold": "Sir Henry Cole"
+      },
+      "who was the top scorer in 2014 world cup": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "James Rodríguez"
+      }
+    },
+    "L10": {
+      "who was the main character in their eyes were watching god": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Janie Crawford.",
+        "gold": "Janie Crawford"
+      },
+      "where are haploid cells found in the human body": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.25,
+        "answer": "In germ cells (gametes).",
+        "gold": "sperm"
+      },
+      "when did the ship hector arrived in pictou": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1773"
+      },
+      "who came up with the idea of the transcontinental railroad": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not specify who came up with the idea.",
+        "gold": "Dr. Hartwell Carver"
+      },
+      "where was a hologram for the king filmed": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.4444444444444445,
+        "answer": "Morocco, Egypt, Berlin, Düsseldorf.",
+        "gold": "Morocco"
+      },
+      "which battle ended britain's support for the south": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Battle of Antietam.",
+        "gold": "Battle of Antietam"
+      },
+      "which body system differentiates a male from a female": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "Reproductive system.",
+        "gold": "the external genitalia"
+      },
+      "who sing say you won't let go": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "James Arthur"
+      },
+      "when was the first documented case of tool mark identification": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1835"
+      },
+      "book series about the end of the world": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The Walking Dead",
+        "gold": "Left Behind"
+      },
+      "who plays the dad in girl meets world": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Ben Savage",
+        "gold": "Ben Savage"
+      },
+      "what is the value of the currency in paraguay": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.20000000000000004,
+        "answer": "1 US dollar = 5,770 guaraníes.",
+        "gold": "126 PYG to 1 USD"
+      },
+      "who sings the song i want to go outside in the rain": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Milira"
+      },
+      "where are the mitochondria located in the sperm": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "In the midpiece.",
+        "gold": "midpiece"
+      },
+      "who sang the song tell me something good": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Rufus and Chaka Khan.",
+        "gold": "Rufus and Chaka Khan"
+      },
+      "a country having an island location and a country having continental location": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Australia"
+      },
+      "where does the white witch live in narnia": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not specified.",
+        "gold": "her castle"
+      },
+      "the fellowship of the ring director's cut length": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.22222222222222224,
+        "answer": "Approximately 30 minutes longer than the theatrical cut.",
+        "gold": "228 minutes"
+      },
+      "who played mark on the show the rifleman": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "Johnny Crawford",
+        "gold": "John Ernest Crawford"
+      },
+      "when did david akers kick the 63 yard field goal": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "September 9, 2012"
+      },
+      "where is simple squamous epithelium found in the body": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.7272727272727273,
+        "answer": "Capillaries, alveoli, glomeruli, outer layer of skin.",
+        "gold": "alveoli"
+      },
+      "what is the definition of the word hosanna": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "A cry expressing an appeal for divine help.",
+        "gold": "save, rescue, savior"
+      },
+      "where is the tibia and fibula bone located": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "Right leg.",
+        "gold": "leg"
+      },
+      "when did the sims 4 toddlers come out": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "January 2017"
+      },
+      "where does cleavage of the peptide bond by chymotrypsin occur": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "In the intestine.",
+        "gold": "digestive systems"
+      },
+      "who has won the most world series in baseball": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "the New York Yankees"
+      },
+      "when does wonder woman come out on blue ray": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "September 19, 2017.",
+        "gold": "September 19, 2017"
+      },
+      "who took the first steps on the moon in 1969": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Neil Armstrong",
+        "gold": "Neil Armstrong"
+      },
+      "who won the mvp for the national league": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Stanton, Giancarlo"
+      },
+      "who inaugurated 'world teachers' day'": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "UNESCO"
+      },
+      "when did rob dyrdek's fantasy factory end": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "March 5, 2015"
+      },
+      "which layer of the meninges is connected to the brain": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Pia mater",
+        "gold": "pia mater"
+      },
+      "who played the wicked witch in wicked on broadway": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "Rachel Tucker.",
+        "gold": "Rachel Kelly Tucker"
+      },
+      "when does the new gotham season come out": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "September 21, 2017"
+      },
+      "who sang the song one of these nights": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Eagles",
+        "gold": "American rock band Eagles"
+      },
+      "when were the words under god added to the pledge": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5,
+        "answer": "June 14, 1954.",
+        "gold": "on Flag Day in 1954"
+      },
+      "who played big enos in smokey and the bandit": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Pat McCormick.",
+        "gold": "Pat McCormick"
+      },
+      "which mirror is used in vehicles for rear view": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5,
+        "answer": "Convex mirror.",
+        "gold": "rear-view mirror"
+      },
+      "where does the red wolf live in the world": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "the southeastern United States"
+      },
+      "how many episodes of touching evil are there": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "16 episodes.",
+        "gold": "16"
+      },
+      "when did men's curling start in the olympics": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1924"
+      },
+      "when did the last volcano erupt in iceland": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not contain enough information.",
+        "gold": "2010"
+      },
+      "when boy meets girl waiting for a star to fall": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1988"
+      },
+      "who was an early advocate for using scientific methods based on inductive reasoning": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "William Whewell",
+        "gold": "Aristotle"
+      },
+      "when did lionel messi play his first game for barcelona": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "6 March 2004.",
+        "gold": "2002"
+      },
+      "region of antarctica where march of the penguins filmed": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Dumont d'Urville Station.",
+        "gold": "Dumont d'Urville in Adélie Land"
+      },
+      "who did america declare war on in ww1": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5,
+        "answer": "Germany and Austria-Hungary.",
+        "gold": "Austria-Hungary"
+      },
+      "who painted the ceiling of the florence cathedral": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Giorgio Vasari and Federico Zuccari.",
+        "gold": "Giorgio Vasari"
+      },
+      "who did johnny manziel play college football for": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Texas A&M University",
+        "gold": "Texas A&M"
+      },
+      "where did the battle of corinth take place": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Corinth, Mississippi.",
+        "gold": "in Corinth, Mississippi"
+      },
+      "why does cooling water run through the condenser": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "condense the steam"
+      },
+      "what is the purpose of a jake brake": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "To slow the vehicle.",
+        "gold": "slowing the vehicle"
+      },
+      "who was the aztec ruler when the spanish arrived": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Moctezuma II.",
+        "gold": "Moctezuma II"
+      },
+      "what's the average lifespan of a basset hound": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Median 10–12 years"
+      },
+      "how many terms can a mayor serve in texas": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "Two consecutive terms.",
+        "gold": "two four-year terms"
+      },
+      "mention the chemical change that proinsulin undergo to be able to act as mature insulin": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Cleavage of the C-peptide.",
+        "gold": "post translational modification"
+      },
+      "the witch and the hundred knight 2 us release": {
+        "judge_ok": false,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "March 2018.",
+        "gold": "March 27, 2018"
+      },
+      "who discovered the atom and in what year": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "early 1800s"
+      },
+      "who was the original host of what's my line": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Gilbert Harding.",
+        "gold": "John Daly"
+      },
+      "when was the suite life of zack and cody made": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "March 18, 2005"
+      },
+      "who gets first pick of fa cup games": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "BBC"
+      },
+      "who did dwight howard play for last year": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide enough information.",
+        "gold": "Atlanta Hawks"
+      },
+      "who does the voice of nelson on simpsons": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Nancy Jean Cartwright"
+      },
+      "another name for the torso is the blank region of the body": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "trunk",
+        "gold": "trunk"
+      },
+      "when did the word of wisdom become mandatory": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide this information.",
+        "gold": "February 1834"
+      },
+      "when is the running of the bulls held in spain": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "6–14 July.",
+        "gold": "6–14 July"
+      },
+      "when did the nba start playing zone defense": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "2002"
+      },
+      "where does the pulmonary trunk receive blood from": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Right ventricle.",
+        "gold": "the right ventricle"
+      },
+      "who scored the most points in a game nba history": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Wilt Chamberlain",
+        "gold": "Wilt Chamberlain"
+      },
+      "what is the meaning of the name comanche": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Enemy.",
+        "gold": "enemy"
+      },
+      "who won an oscar for schindler's list": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "Steven Zaillian"
+      },
+      "the duluth model is an intervention program that emphasizes": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "re-education"
+      },
+      "who sings the rap in baby by justin bieber": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Ludacris"
+      },
+      "how many books are in the one piece series": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "77 volumes",
+        "gold": "83"
+      },
+      "when did sweet caroline start at red sox games": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1997"
+      },
+      "what was the lowest barometric pressure for hurricane irma": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "914 mbar (hPa)"
+      },
+      "who performed the halftime show at super bowl 51": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Lady Gaga"
+      },
+      "where was because i could not stop for death published": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1890"
+      },
+      "who was the buccaneers qb when they won the superbowl": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Brad Johnson.",
+        "gold": "Brad Johnson"
+      },
+      "who played alex cross in along came a spider": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Morgan Freeman"
+      },
+      "authorities involved in formulating accounting standard in india": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "government department"
+      },
+      "when did the first movie of harry potter come out": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "16 November 2001"
+      },
+      "when did the prr first begin its passenger service between pittsburgh and philadelphia": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not contain that information.",
+        "gold": "by 1854"
+      },
+      "who is tinker air force base named after": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Major General Clarence L. Tinker"
+      },
+      "who plays poppy in the beat goes on": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Amanda Leighton"
+      },
+      "when did response to state of the union start": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "1966",
+        "gold": "in 1966"
+      },
+      "what are the names of the hunger games": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5714285714285715,
+        "answer": "The Hunger Games, Catching Fire, Mockingjay.",
+        "gold": "The Hunger Games"
+      },
+      "where is the inscription on the statue of liberty": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "On the tabula ansata in her left hand.",
+        "gold": "The New Colossus"
+      },
+      "who is the young man in hawthorne's my kinsman major molineux": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Robin"
+      },
+      "how did leo dalton die in silent witness": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "Killed in an explosion.",
+        "gold": "in an explosion"
+      },
+      "when does thomas rhett's new album come out": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "September 8, 2017"
+      },
+      "what is the central idea of the poem the rime of ancient mariner": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6,
+        "answer": "Violation of nature and its psychological effects.",
+        "gold": "a violation of nature"
+      },
+      "when was south african youth day first celebrated": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "1976"
+      },
+      "when was child benefit paid for the first child": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "1975"
+      },
+      "who is the lead singer of depeche mode": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5,
+        "answer": "Dave Gahan.",
+        "gold": "David Gahan"
+      },
+      "which animal is the carrier of the h1n1 virus": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Pigs.",
+        "gold": "Pig"
+      },
+      "architectural elements forming rib vaults eg wells cathedral": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "an armature of piped masonry"
+      },
+      "where does the last name baca come from": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "New Mexico"
+      },
+      "where was thomas and the magic railroad filmed": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "the Isle of Man"
+      },
+      "the rule of the three rightly guided caliphs was called": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "The Rashidun Caliphate.",
+        "gold": "Rashidun"
+      },
+      "created propaganda to support the war effort & encourage the sale of war bonds": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Office of War Information (OWI) and War Advertising Board.",
+        "gold": "the government"
+      },
+      "who is dylan's father in bates motel": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "Caleb Calhoun.",
+        "gold": "Norma's brother, Caleb"
+      },
+      "when did lord howe island became a world heritage site": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.3333333333333333,
+        "answer": "Not mentioned in the context.",
+        "gold": "in 1982"
+      },
+      "when was harry potter and the philosophers stone published": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "1997",
+        "gold": "in 1997"
+      },
+      "who destroyed the first temple and exiled the two tribes of judah to babylon": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "Nebuchadnezzar II",
+        "gold": "Nebuchadnezzar"
+      },
+      "who is the actor that plays sneaky pete": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Giovanni Ribisi.",
+        "gold": "Giovanni Ribisi"
+      },
+      "who sang smoke gets in your eyes first": {
+        "judge_ok": false,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Tamara Drasin.",
+        "gold": "Gertrude Niesen"
+      },
+      "which president supported the creation of the environmental protection agency (epa)": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Richard Nixon",
+        "gold": "Richard Nixon"
+      },
+      "where does the phrase dressed to the nines": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "Scots origin.",
+        "gold": "Scots in origin"
+      },
+      "when was the r10+20 summit in rio de janeiro held": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "June 20-22, 2012.",
+        "gold": "June 2012"
+      },
+      "where does the coral sea meet the pacific ocean": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.4444444444444445,
+        "answer": "The Coral Sea is part of the South Pacific.",
+        "gold": "in the east"
+      },
+      "when did hollywood become the centre of the film industry": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "1920s",
+        "gold": "1912"
+      },
+      "who was assassinated during a visit to sarajevo in bosnia": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.7499999999999999,
+        "answer": "Archduke Franz Ferdinand.",
+        "gold": "Archduke Franz Ferdinand of Austria"
+      },
+      "what is the main industry in the canadian shield": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Mining.",
+        "gold": "mining"
+      },
+      "where is the country music hall of fame located": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Nashville, Tennessee.",
+        "gold": "Nashville, Tennessee"
+      },
+      "what does the msc in msc cruises stand for": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Mediterranean Shipping Company S.A."
+      },
+      "who played jennifer in back to the future": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "Claudia Wells",
+        "gold": "Claudia Grace Wells"
+      },
+      "where did the idea of a unicorn come from": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.12500000000000003,
+        "answer": "Ancient seals of the Indus Valley Civilization and accounts by ancient Greeks.",
+        "gold": "Greek writers of natural history"
+      },
+      "who sings two pints of lager and a packet of crisps": {
+        "judge_ok": false,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Splodgenessabounds.",
+        "gold": "Christian Henson"
+      },
+      "most home runs by 2 teammates in a season": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "115"
+      },
+      "who formed and first came to the colony of maryland": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "George Calvert.",
+        "gold": "the English"
+      },
+      "who introduced the first chrismas tree to the uk": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Charlotte of Mecklenburg-Strelitz.",
+        "gold": "Charlotte of Mecklenburg-Strelitz"
+      },
+      "who represents the insured in the investigation of a claim": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Public adjusters"
+      },
+      "how much is a 72 oz steak at the big texan": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "$72"
+      },
+      "who were the judges on dancing on ice 2014": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Jason Gardiner"
+      },
+      "when did the lion king start on broadway": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "October 15, 1997.",
+        "gold": "Broadway"
+      },
+      "when does jo come in grey's anatomy": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "Season nine premiere.",
+        "gold": "season 9"
+      },
+      "who is edmund on days of our lives": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Adam Caine"
+      },
+      "where did the crown of thorns starfish come from": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Indo-Pacific"
+      },
+      "who did the voiceover in michael jackson's thriller": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Vincent Price"
+      },
+      "where is the suez canal located on a map": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Egypt.",
+        "gold": "Egypt"
+      },
+      "when does the next apollo book come out": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "May 1, 2018.",
+        "gold": "May 1, 2018"
+      },
+      "what is cain and abel software used for": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Password recovery.",
+        "gold": "password recovery"
+      },
+      "what episode of pll does jenna get her sight back": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "If These Dolls Could Talk"
+      },
+      "what is the meaning of lord shiva lingam": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.28571428571428575,
+        "answer": "Symbol of Shiva.",
+        "gold": "reminds of the Omnipotent Lord"
+      },
+      "how many players on the line of scrimmage in american football": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "At least seven players.",
+        "gold": "at least seven players"
+      },
+      "what is the setting of a dolls house": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "a Norwegian town circa 1879"
+      },
+      "what are the active materials of a lead acid battery": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Lead"
+      },
+      "yo la tengo theres a riot going on release date": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "March 16, 2018"
+      },
+      "how many strong verbs are there in german": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not specified.",
+        "gold": "more than 200"
+      },
+      "when was the first nuclear power plant opened": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "December 20, 1951"
+      },
+      "all the motor neurons that control the skeletal muscles are": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Somatic motor neurons.",
+        "gold": "efferent nerves"
+      },
+      "product-market fit means being in a good market with a product that can satisfy that market": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "True.",
+        "gold": "Mark Andreessen"
+      },
+      "the chinese dragons are protectors of how many seas diggy": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Four seas.",
+        "gold": "Four Seas"
+      },
+      "what was the real name of saudi arabia": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "the Saudi Arab kingdom"
+      },
+      "how many champions league trophies does arsenal have": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "13"
+      },
+      "who did the central powers defeat on the eastern front before concentrating back on france": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Russia.",
+        "gold": "the Russian army"
+      },
+      "who is the actor who plays king joffrey": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Jack Gleeson",
+        "gold": "Jack Gleeson"
+      },
+      "where does the term jack mormon come from": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Nineteenth-century America.",
+        "gold": "Jackson County, Missouri"
+      },
+      "who drives the number 95 car in nascar": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.8,
+        "answer": "Michael McDowell",
+        "gold": "Michael Christopher McDowell"
+      },
+      "who played shmuel in the boy in the striped pyjamas": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Jack Scanlon",
+        "gold": "Jack Scanlon"
+      },
+      "what album is sacrifice by elton john on": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Sleeping with the Past",
+        "gold": "Sleeping with the Past."
+      },
+      "what is the largest bill in american money": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "$100 bill.",
+        "gold": "$100"
+      },
+      "who killed missy in a bend in the road": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "Brian"
+      },
+      "which is the default file extension for an audio file in windows media player": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "WMA",
+        "gold": "Windows Playlist (WPL)"
+      },
+      "what are the roles of international monetary fund": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.10526315789473684,
+        "answer": "Oversee exchange rates, provide short-term capital, promote economic stability, offer policy advice, and support economic growth.",
+        "gold": "foster global monetary cooperation"
+      },
+      "where did the allies go after north africa": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "The context does not provide that information.",
+        "gold": "Italy"
+      },
+      "where does a roadrunner live in the desert": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "mountainous shrubland"
+      },
+      "who is the president of usa right now": {
+        "judge_ok": false,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Donald Trump",
+        "gold": "Donald Trump"
+      },
+      "who is given credit for the gnu initiative": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Richard Stallman.",
+        "gold": "Richard Stallman"
+      },
+      "china in chinese is called zhongguo which means": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.28571428571428575,
+        "answer": "\"Central state\" or \"middle nation.\"",
+        "gold": "Central States"
+      },
+      "where is gall bladder situated in human body": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Beneath the liver.",
+        "gold": "beneath the liver"
+      },
+      "when did the age of new media began": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "the 1980s"
+      },
+      "who is the king and queen of the netherlands": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.5714285714285715,
+        "answer": "King Willem-Alexander and Queen Máxima.",
+        "gold": "Queen Máxima of the Netherlands"
+      },
+      "where did this case of product tampering occur": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "the Chicago metropolitan area"
+      },
+      "what ethnic group celebrates its contribution to america in october": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Filipino Americans",
+        "gold": "Filipino Americans"
+      },
+      "how many characters are present in icd-10 codes": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "7"
+      },
+      "what is the meaning of the dragon boat festival": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Commemoration of Qu Yuan's death.",
+        "gold": "commemorating fealty and filial piety"
+      },
+      "who caused to build qutub minar in delhi": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Qutb-ud-din Aybak.",
+        "gold": "Iltutmish"
+      },
+      "how many seasons are there for lost girl": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "answer": "Five seasons.",
+        "gold": "5"
+      },
+      "where was the original flight of the phoenix filmed": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.3333333333333333,
+        "answer": "California and Arizona.",
+        "gold": "20th Century-Fox Studios"
+      },
+      "who plays addison shepherd on grey's anatomy": {
+        "judge_ok": true,
+        "em": 0.0,
+        "f1": 0.4,
+        "answer": "Kate Walsh",
+        "gold": "Kathleen Erin Walsh"
+      },
+      "what flag is red and has a gold star": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "flag of Vietnam"
+      },
+      "what time do tam tams start in montreal": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "around 10:30am"
+      },
+      "hazels boyfriend in the fault in our stars": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Augustus Waters.",
+        "gold": "Augustus Waters"
+      },
+      "when does season 5 of ruby come out": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "October 14, 2017"
+      },
+      "when did disney art of animation resort open": {
+        "judge_ok": true,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "May 31, 2012.",
+        "gold": "May 31, 2012"
+      },
+      "who is the originator of the plan-do-check-act model of performance improvement": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "W. Edwards Deming"
+      },
+      "who commissioned the first christmas card in 1943": {
+        "judge_ok": false,
+        "em": 1.0,
+        "f1": 1.0,
+        "answer": "Sir Henry Cole.",
+        "gold": "Sir Henry Cole"
+      },
+      "who was the top scorer in 2014 world cup": {
+        "judge_ok": false,
+        "em": 0.0,
+        "f1": 0.0,
+        "answer": "Not enough information.",
+        "gold": "James Rodríguez"
+      }
+    }
+  }
+}

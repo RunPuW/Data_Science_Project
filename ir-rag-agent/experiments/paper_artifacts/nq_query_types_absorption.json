@@ -1,0 +1,98 @@
+[
+  {
+    "type": "CAUSAL",
+    "n": 3,
+    "n_l12_ok": 1,
+    "both_ok": 1,
+    "p_abs": 1.0,
+    "ci_lo": 0.20654329147389294,
+    "ci_hi": 1,
+    "strong_n": 0,
+    "strong_ok": 0,
+    "p_strong": null
+  },
+  {
+    "type": "DEFINITION",
+    "n": 12,
+    "n_l12_ok": 5,
+    "both_ok": 4,
+    "p_abs": 0.8,
+    "ci_lo": 0.3755282641185388,
+    "ci_hi": 0.9637768390302125,
+    "strong_n": 0,
+    "strong_ok": 0,
+    "p_strong": null
+  },
+  {
+    "type": "ENTITY_FACTOID",
+    "n": 33,
+    "n_l12_ok": 15,
+    "both_ok": 12,
+    "p_abs": 0.8,
+    "ci_lo": 0.5481406466534955,
+    "ci_hi": 0.9295257935638959,
+    "strong_n": 4,
+    "strong_ok": 1,
+    "p_strong": 0.25
+  },
+  {
+    "type": "LIST",
+    "n": 9,
+    "n_l12_ok": 3,
+    "both_ok": 2,
+    "p_abs": 0.6666666666666666,
+    "ci_lo": 0.2076549551264879,
+    "ci_hi": 0.9385096847238394,
+    "strong_n": 2,
+    "strong_ok": 0,
+    "p_strong": 0.0
+  },
+  {
+    "type": "NUMERIC",
+    "n": 14,
+    "n_l12_ok": 6,
+    "both_ok": 5,
+    "p_abs": 0.8333333333333334,
+    "ci_lo": 0.43649056343635395,
+    "ci_hi": 0.9699474141282697,
+    "strong_n": 1,
+    "strong_ok": 0,
+    "p_strong": 0.0
+  },
+  {
+    "type": "OTHER",
+    "n": 26,
+    "n_l12_ok": 10,
+    "both_ok": 10,
+    "p_abs": 1.0,
+    "ci_lo": 0.7224598312333834,
+    "ci_hi": 1,
+    "strong_n": 2,
+    "strong_ok": 0,
+    "p_strong": 0.0
+  },
+  {
+    "type": "PERSON_FACTOID",
+    "n": 46,
+    "n_l12_ok": 28,
+    "both_ok": 24,
+    "p_abs": 0.8571428571428571,
+    "ci_lo": 0.6850982695512267,
+    "ci_hi": 0.9430108706929821,
+    "strong_n": 6,
+    "strong_ok": 1,
+    "p_strong": 0.16666666666666666
+  },
+  {
+    "type": "TIME_SENSITIVE",
+    "n": 36,
+    "n_l12_ok": 14,
+    "both_ok": 10,
+    "p_abs": 0.7142857142857143,
+    "ci_lo": 0.4535045882751561,
+    "ci_hi": 0.882788120898909,
+    "strong_n": 2,
+    "strong_ok": 1,
+    "p_strong": 0.5
+  }
+]

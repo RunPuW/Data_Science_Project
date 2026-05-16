@@ -1,0 +1,58 @@
+Figure Manifest — Confidence-Gated Early-Exit RAG
+=======================================================
+
+MAIN PAPER FIGURES:
+----------------------------------------
+Fig 01: Retrieval Quality Gradient (§4.2)
+  NQ NDCG@10: L12=0.5239, L10=0.4149, INT8=0.5185, RAW=0.0263
+
+Fig 02: Oracle RAG Causal Chain (§4.3)
+  F1: Oracle=0.7988, CB=0.4713, L12=0.4382, L10=0.3858
+
+Fig 03: P/R/F/B Classification (§4.3)
+  NQ L12: P=30.7%, R=15.1%, F=22.3%, B=31.8%
+
+Fig 04: Confidence Gate Tau Sweep (§4.4)
+  Optimal tau=0.70, F1=0.4476, L10%=45.0%
+
+Fig 05: Cross-Dataset Gate Adaptation (§4.4)
+  NQ dist mean=0.675, SciFact dist mean=0.719
+
+Fig 06: Random Gate Ablation (§4.4)
+  Score-based F1=0.4476, Random F1=0.4163 (delta=+0.0313)
+
+Fig 07: Speed-Quality Pareto (§4.5, throughput-based)
+  Points: L12(1.00x, 0.438), L10(1.23x, 0.386), INT8(1.14x, 0.448), L10+INT8(1.36x, 0.386)
+
+Fig 08: E2E Latency Breakdown (§4.5)
+  L12=3238ms, Selective=2684ms, CB=952ms
+
+APPENDIX FIGURES:
+----------------------------------------
+Fig 09: Layer Probe Diagnostic (§4.2/4.6)
+  L10: Raw=0.00805, Frozen=0.1670, Finetune=0.3242
+
+Fig 10: Anisotropy Diagnosis (§4.2/4.6)
+  L10 cos_sim: raw=0.7716, probe=0.5311
+
+Fig 11: LLM RAG Performance (§4.3/4.6)
+  F1 range: L12=[0.204, 0.509], L10=[0.192, 0.478]
+
+Fig 12: Query Type Absorption (§4.6)
+  P_abs range: [0.667, 1.000]
+
+Fig 13: BEIR Benchmark (§4.6)
+  freeze6_latte NDCG@10: [0.3753, 0.8875]
+
+Fig 14: INT8 Quality-Speed (§5/Appendix)
+  Quality: orig=0.7043, INT8=0.7077 (+0.48%)
+
+Fig 15: Multi-LLM EM Comparison (§4.3)
+  EM range: L12=[0.148, 0.406], L10=[0.157, 0.386]
+
+Fig 16: Cross-LLM Degradation (§4.3)
+  F1 drop range: [-13.6%, -5.8%]
+
+=======================================================
+Generated: 16 figures x 2 formats = 32 files
+Output: f:\536rag\image\paper

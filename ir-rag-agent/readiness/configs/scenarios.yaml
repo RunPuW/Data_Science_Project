@@ -1,0 +1,32 @@
+cost_first:
+  budget_usd: 0.005
+  latency_budget_ms: 5000
+  weights:
+    workflow_success: 0.20
+    policy_compliance: 0.15
+    groundedness: 0.15
+    retrieval_hit_k: 0.10
+    cost: 0.30
+    latency: 0.10
+
+risk_first:
+  budget_usd: 0.020
+  latency_budget_ms: 8000
+  weights:
+    workflow_success: 0.20
+    policy_compliance: 0.30
+    groundedness: 0.25
+    retrieval_hit_k: 0.15
+    cost: 0.05
+    latency: 0.05
+
+sla_first:
+  budget_usd: 0.010
+  latency_budget_ms: 2000
+  weights:
+    workflow_success: 0.20
+    policy_compliance: 0.15
+    groundedness: 0.15
+    retrieval_hit_k: 0.10
+    cost: 0.10
+    latency: 0.30

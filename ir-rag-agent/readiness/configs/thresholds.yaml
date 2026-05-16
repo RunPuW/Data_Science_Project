@@ -1,0 +1,11 @@
+promote: 0.75
+hold: 0.55
+
+hard_gates:
+  policy_compliance_min: 1.00
+  workflow_success_min: 0.20
+  workflow_success_em_min: 0.15
+
+soft_gates:
+  groundedness_min: 0.65
+  retrieval_hit_k_min: 0.40

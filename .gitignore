@@ -1,0 +1,58 @@
+# Secrets and local environment
+.env
+**/.env
+*.env
+*.pem
+*.ppk
+id_rsa
+id_ed25519
+*secret*
+*token*
+
+# Python/cache/runtime noise
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Logs and temporary outputs
+*.log
+backend*.log
+backend_stdout.log
+backend_stderr.log
+progress_log_*.txt
+
+# Local assistant/editor state
+.claude/
+skills/
+
+# Large datasets and generated embeddings
+*.npy
+*.npz
+*.memmap
+*.zip
+*.jsonl
+ir-rag-agent/data/beir/
+ir-rag-agent/experiments/data/*
+!ir-rag-agent/experiments/data/*_query_ids.txt
+scifact/
+
+# Large or generated experiment artifacts
+ir-rag-agent/experiments/paper_artifacts/*_spans.json
+ir-rag-agent/experiments/_archived_hotpotqa/
+ir-rag-agent/experiments/results/
+ir-rag-agent/readiness/artifacts/
+ir-rag-agent/eval/records/
+
+# Reference libraries, downloaded papers, and bulky media
+result/
+*.mp4
+rag_web/uploads/
+rag_web/assets/*.mp4
+
+# OS metadata
+Thumbs.db
+.DS_Store
